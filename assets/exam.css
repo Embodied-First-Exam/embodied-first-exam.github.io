@@ -229,7 +229,7 @@ main { min-height: 70vh; }
   mask-image: radial-gradient(ellipse 600px 70% at var(--cx) 48%, #000 40%, transparent 100%); }
 .hero-main { position: relative; z-index: 2; flex: 1; display: flex; align-items: center; width: 100%; max-width: var(--maxw); margin: 0 auto;
   padding: clamp(92px, 12vh, 136px) var(--gutter) 28px; pointer-events: none; }
-.hero-copy { max-width: 600px; pointer-events: auto; }
+.hero-copy { max-width: 600px; min-width: 0; pointer-events: auto; }   /* a flex item: never wider than the screen because of a long unbroken line inside (e.g. What's new rows) */
 .hero-q { margin: 0 0 20px; max-width: 680px; font: 500 clamp(17px, 1.6vw, 22px)/1.4 var(--display); letter-spacing: -.01em; color: var(--ink-2); }
 .hero-q span, .hero-q em { display: block; }
 @media (min-width: 760px) { .hero-q span, .hero-q em { white-space: nowrap; } }
