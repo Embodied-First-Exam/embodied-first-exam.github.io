@@ -50,7 +50,7 @@
    "analysis",
    "real robot"
   ],
-  "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/hold_16x.mp4?v=f479c628",
-  "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/hold_16x.jpg?v=8b6fd4e0"
+  "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/hold_32x_hd.mp4?v=1f123099",
+  "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/hold_32x_hd.jpg?v=41b88231"
  }
 ]
