@@ -108,7 +108,7 @@ export function homeSearch(el, ex) {
     drop.innerHTML = (rows.length ? rows.map(({ t, n }, i) => {
       const s = suites[t.suite], name = S.at(keyOf(t))?.n || t.title;
       return `<a class="hs-row" role="option" id="hs-o${i}" href="${page('tasks/')}?task=${encodeURIComponent(keyOf(t))}">
-        <b>${esc(name)}</b><small>${s ? `<span class="code-mark">${esc(s.code)}</span>` : ''}${esc(s?.name || t.suite)}${name.toLowerCase() !== t.title.toLowerCase() ? ` · ${esc(t.title)}` : ''}${n > 1 ? ` · ${n} tasks` : ''}</small></a>`;
+        <b>${esc(name)}</b><small>${s?.code ? `<span class="code-mark">${esc(s.code)}</span>` : ''}${esc(s?.name || t.suite)}${name.toLowerCase() !== t.title.toLowerCase() ? ` · ${esc(t.title)}` : ''}${n > 1 ? ` · ${n} tasks` : ''}</small></a>`;
     }).join('') : '<div class="hs-note">No task matches.</div>')
       + `<a class="hs-all" href="${all()}">${res.hits.length ? `See all ${int(res.hits.length)} tasks` : 'Search on the Tasks page'} <span class="arr">→</span></a>`;
     show(true);

@@ -247,6 +247,7 @@ function mixColor(color, share) {
 }
 
 function codeMark(s, dash = false) {
+  if (!s?.code) return '';   // held-out suites carry no code
   return `<span class="code-mark${dash ? ' dash' : ''}" title="${esc(s.name)}">${esc(s.code)}</span>`;
 }
 
@@ -538,7 +539,7 @@ function suiteCard(ex, s) {
   const robot = s.robots?.[0]?.name || '';
   const more = (s.robots?.length || 0) > 1 ? ` and ${s.robots.length - 1} more` : '';
   return `<a class="suite-card" href="${exam('suite/')}${s.id}/">
-    <div class="media">${cover ? poster(cover, cropFor(s.id, cover.task)) : `<div class="placeholder-art"><span>${esc(s.code)}</span>${s.real ? '' : '<small>no pictures yet</small>'}</div>`}${hoverVideo(s, cropFor(s.id, cover?.task))}${releaseTag(s)}</div>
+    <div class="media">${cover ? poster(cover, cropFor(s.id, cover.task)) : `<div class="placeholder-art">${s.code ? `<span>${esc(s.code)}</span>` : ''}${s.real ? '' : '<small>no pictures yet</small>'}</div>`}${hoverVideo(s, cropFor(s.id, cover?.task))}${releaseTag(s)}</div>
     <div class="body"><h4>${esc(s.name)}${nameTag(s)}</h4><p>${esc(s.blurb || '')}</p>
       <div class="meta">${s.heldout ? `${int(s.instances)} task${s.instances === 1 ? '' : 's'}` : `${tasksTests(s.instances, s.task_dirs)} · ${s.robots_label ? esc(s.robots_label) : `${esc(robot)}${more}`}`}</div></div></a>`;
 }
@@ -853,7 +854,7 @@ function openTask(ex, t, runs) {
     if (mine.length) $('#drawer-links')?.insertAdjacentHTML('afterbegin', mine.map((r) => `<a class="btn small primary" href="${exam('run/')}?r=${encodeURIComponent(r.slug)}">Watch ${esc(settingOf(r))} (${runMode(r.task)}) <span class="arr">→</span></a>`).join(''));
   });
   // [task search] the Task Atlas part of the drawer (summary, task type and capability, steps, related tasks): search.js
-  import('./search.js?v=2e053108').then((m) => m.drawerAtlas?.(t, { tasks: loadTasks, open: (k) => loadTasks().then((all) => {
+  import('./search.js?v=8de7c83b').then((m) => m.drawerAtlas?.(t, { tasks: loadTasks, open: (k) => loadTasks().then((all) => {
     const x = all.find((y) => `${y.suite}/${y.id}` === k);
     if (x) { openTask(ex, x, runs); $('#drawer').scrollTop = 0; }
   }) })).catch((e) => console.error(e));
@@ -932,7 +933,7 @@ function taskBrowser(el, ex, tasks, opts = {}) {
     if (state.result && resultOf(t) !== state.result) return false;
     if (state.q) {
       const s = ex._suites[t.suite];
-      const hay = `${t.title} ${t.sentence} ${t.family} ${s?.name} ${s?.code} ${t.id}`.toLowerCase();
+      const hay = `${t.title} ${t.sentence} ${t.family} ${s?.name} ${s?.code || ''} ${t.id}`.toLowerCase();
       if (!state.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
     }
     return true;
@@ -972,7 +973,7 @@ function taskBrowser(el, ex, tasks, opts = {}) {
   });
   draw();
   // [task search] tasks whose title is only a code get the Atlas short name as their title (search.js); then redraw
-  import('./search.js?v=2e053108').then((m) => m.nameCodedTasks?.(tasks)).then((n) => n && draw()).catch((e) => console.error(e));
+  import('./search.js?v=8de7c83b').then((m) => m.nameCodedTasks?.(tasks)).then((n) => n && draw()).catch((e) => console.error(e));
   const want = wantedTask(index);
   if (want && index.has(want) && !ex._suites[index.get(want).suite]?.heldout) openTask(ex, index.get(want), runs);   // a held-out task has no drawer
 }
@@ -1111,7 +1112,7 @@ function heroWall(ex) {
     const video = t.video && !phone && !still ? `<video muted loop playsinline preload="none" data-src="${esc(site(t.video))}"${crop}></video>` : '';
     return `<a class="wt" data-suite="${esc(t.suite)}" href="${exam('tasks/')}?task=${encodeURIComponent(`${t.suite}/${t.id}`)}" tabindex="-1">
       <img src="${esc(site(t.poster))}" alt="" loading="lazy" decoding="async"${crop}>${video}
-      <span class="tag">${esc(s?.code || '')}</span><span class="ttl">${esc(s?.name || '')} · ${esc(t.title)}</span></a>`;
+      ${s?.code ? `<span class="tag">${esc(s.code)}</span>` : ''}<span class="ttl">${esc(s?.name || '')} · ${esc(t.title)}</span></a>`;
   };
   const durs = [92, 76, 100, 84, 108, 72, 96, 80];
   let lead = new Set([seq[0], seq[1]]);
@@ -1270,7 +1271,7 @@ function headWall(ex) {
     const crop = cropFor(t.suite, t.id) ? ` class="${cropFor(t.suite, t.id)}"` : '';
     return `<a class="wt" href="${exam('tasks/')}?task=${encodeURIComponent(`${t.suite}/${t.id}`)}" tabindex="-1">
       <img src="${esc(site(t.poster))}" alt="" loading="lazy" decoding="async"${crop}>
-      <span class="tag">${esc(s?.code || '')}</span><span class="ttl">${esc(s?.name || '')} · ${esc(t.title)}</span></a>`;
+      ${s?.code ? `<span class="tag">${esc(s.code)}</span>` : ''}<span class="ttl">${esc(s?.name || '')} · ${esc(t.title)}</span></a>`;
   };
   const durs = [150, 124, 168, 136, 176, 118];
   head.insertAdjacentHTML('afterbegin', `<div class="head-paper" aria-hidden="true"></div><div class="head-deco" aria-hidden="true">
@@ -1943,7 +1944,7 @@ function gallery(el, ex) {
   if (!el) return;
   const item = (s) => {
     const cover = coverOf(s), demo = demoOf(s), crop = cropFor(s.id, cover?.task);
-    const img = cover ? `<img src="${esc(site(cover.poster))}" alt="" loading="lazy" decoding="async"${crop ? ` class="${crop}"` : ''}>` : `<div class="placeholder-art"><span>${esc(s.code)}</span>${s.real ? '' : '<small>no pictures yet</small>'}</div>`;
+    const img = cover ? `<img src="${esc(site(cover.poster))}" alt="" loading="lazy" decoding="async"${crop ? ` class="${crop}"` : ''}>` : `<div class="placeholder-art">${s.code ? `<span>${esc(s.code)}</span>` : ''}${s.real ? '' : '<small>no pictures yet</small>'}</div>`;
     return `<a class="g-item" href="${exam('suite/')}${esc(s.id)}/" data-suite="${esc(s.id)}" aria-haspopup="dialog"><div class="img">${img}${hoverVideo(s, crop)}${releaseTag(s)}</div><b>${esc(s.name)}${nameTag(s)}</b>
       <span>${int(s.instances)} tasks · ${esc(bodyLabel(ex, s))}</span></a>`;
   };
@@ -2005,7 +2006,7 @@ function suiteDialog(ex, s, opener) {
   const ext = [['Paper', L.paper], ['Website', L.website || L.project_page || L.project || L.site], ['Code', L.repository]]
     .filter(([, v]) => v).map(([label, v]) => `<a class="btn small" href="${esc(v)}" target="_blank" rel="noopener">${label} ↗</a>`).join('');
   const media = demo ? `<video src="${esc(site(demo.video))}"${demo.poster ? ` poster="${esc(site(demo.poster))}"` : ''} muted loop playsinline controls${still ? ' preload="metadata"' : ' autoplay'}${crop ? ` class="${crop}"` : ''}></video>`
-    : cover ? poster(cover, crop) : `<div class="placeholder-art"><span>${esc(s.code)}</span>${s.real ? '' : '<small>no pictures yet</small>'}</div>`;
+    : cover ? poster(cover, crop) : `<div class="placeholder-art">${s.code ? `<span>${esc(s.code)}</span>` : ''}${s.real ? '' : '<small>no pictures yet</small>'}</div>`;
   const robots = (s.robots || []).map((r) => r.name).filter(Boolean);
   // the numbers big; the robots and the simulator (its name, without the notes in brackets) as text beside them
   const nums = [[int(s.instances), `task${s.instances === 1 ? '' : 's'}`], [int(s.task_dirs), `test${s.task_dirs === 1 ? '' : 's'}`],
@@ -2148,7 +2149,7 @@ async function home(ex) {
   }
   getJSON('data/tasks.json').then((tasks) => budgets($('#budgets'), tasks)).catch(() => budgets($('#budgets'), []));
   // the task search (a small box under the title) and the task sphere: modules of their own, loaded when needed
-  import('./search.js?v=2e053108').then((m) => m.homeSearch?.($('#home-search'), ex)).catch((e) => console.error(e));
+  import('./search.js?v=8de7c83b').then((m) => m.homeSearch?.($('#home-search'), ex)).catch((e) => console.error(e));
   import('./sphere.js?v=8f724915').then((m) => m.homeSphere?.($('#sphere'), ex)).catch((e) => console.error(e));
 }
 
@@ -2257,7 +2258,7 @@ async function suitePage(ex) {
   $('#suite-head').innerHTML = `
     <div class="suite-hero">
       <div>
-        <p class="kicker">${codeMark(s)} &nbsp;${s.example ? 'example task' : s.heldout ? 'a held-out suite' : s.real ? 'a real-world suite' : 'a suite of the exam'} · ${esc(bodyLabel(ex, s))}</p>
+        <p class="kicker">${s.code ? `${codeMark(s)} &nbsp;` : ''}${s.example ? 'example task' : s.heldout ? 'a held-out suite' : s.real ? 'a real-world suite' : 'a suite of the exam'} · ${esc(bodyLabel(ex, s))}</p>
         <h1 style="margin:10px 0 0;font:800 clamp(40px,5.6vw,76px)/.95 var(--display);letter-spacing:-.035em">${esc(s.name)}${nameTag(s)}</h1>
         <p class="lead" style="margin:16px 0 0;font-size:18px;color:var(--ink-2)">${esc(s.blurb || '')}</p>
         <p class="desc">${prose(s.description || '')}</p>
@@ -2355,7 +2356,7 @@ function realRobot(sec, videos) {
 async function tasksPage(ex) {
   // [task search] search.js draws this page's search, filters and ranking (taskBrowser stays for a suite's page, and
   // here if the module fails to load); app.js lends it the cards, the results and the drawer.
-  const mod = import('./search.js?v=2e053108').then((m) => { m.loadSearch(); return m; });
+  const mod = import('./search.js?v=8de7c83b').then((m) => { m.loadSearch(); return m; });
   const tasks = await loadTasks();
   const m = await mod.catch((e) => { console.error(e); });
   if (!m?.tasksSearch) return taskBrowser($('#tasks'), ex, tasks);

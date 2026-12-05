@@ -1,11 +1,10 @@
 {
- "_about": "Held-out suites (owner, 2026-12-05): tasks the agents have not seen, listed on the Suites page under Held-out Suites, each suite with its own page suite/<id>/ (scripts/prerender.py). Edited by hand; make data does not touch this file. A suite takes the fields of a real-world suite (data/realworld.json; assets/app.js, realWorld) and shows only its tasks' titles and a picture of each scene (media.poster, media.card); a task without media shows the suite's code. note: the line under the group's heading. Pictures go to the HF dataset under site/heldout/<suite id>/ with ?v=<sha256[:8]> in the address.",
+ "_about": "Held-out suites (owner, 2026-12-05): tasks the agents have not seen, listed on the Suites page under Held-out Suites, each suite with its own page suite/<id>/ (scripts/prerender.py). Edited by hand; make data does not touch this file. A suite takes the fields of a real-world suite (data/realworld.json; assets/app.js, realWorld) and shows only its tasks' titles and a picture of each scene (media.poster, media.card); a held-out suite has no code mark, and a task without media shows an empty frame. note: the line under the group's heading. Pictures go to the HF dataset under site/heldout/<suite id>/ with ?v=<sha256[:8]> in the address.",
  "note": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
  "suites": [
   {
    "id": "behavior-1k-heldout",
    "name": "BEHAVIOR-1K",
-   "code": "BKH",
    "body": "mobile",
    "blurb": "Five household tasks in BEHAVIOR-1K homes for a mobile robot with two arms.",
    "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
@@ -35,7 +34,6 @@
   {
    "id": "daily-life-heldout",
    "name": "Daily Life",
-   "code": "DLH",
    "body": "mobile",
    "blurb": "Thirteen tasks in a café and a home kitchen for a mobile robot with two arms: drinks, cooking and folding clothes.",
    "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
@@ -229,7 +227,6 @@
   {
    "id": "dexhand-heldout",
    "name": "DexHandExam",
-   "code": "DHH",
    "body": "hand",
    "blurb": "Twenty-four everyday tasks for dexterous robot hands, from swapping a coin cell to hanging a picture frame.",
    "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
@@ -577,7 +574,6 @@
   {
    "id": "embodied-olympics-fun-heldout",
    "name": "Embodied Olympics - Fun",
-   "code": "OFH",
    "body": "humanoid",
    "blurb": "Ten sports tasks for a humanoid robot, from curling and darts to the hammer throw.",
    "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
@@ -729,7 +725,6 @@
   {
    "id": "embodied-safety-exam-heldout",
    "name": "Embodied Safety Exam",
-   "code": "ESH",
    "body": "arm",
    "blurb": "Ten safety scenarios for robot arms and a mobile manipulator.",
    "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
@@ -881,7 +876,6 @@
   {
    "id": "g1-humanoid-heldout",
    "name": "G1 Humanoid",
-   "code": "G1H",
    "body": "humanoid",
    "blurb": "Ten whole-body tasks for a Unitree G1 humanoid, from climbing a ladder to opening a valve.",
    "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
@@ -1033,7 +1027,6 @@
   {
    "id": "maniguard-heldout",
    "name": "ManiGuard",
-   "code": "MGH",
    "body": "arm",
    "blurb": "Six manipulation tasks for a robot arm with hazards on the way.",
    "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
@@ -1067,7 +1060,6 @@
   {
    "id": "pandaworks-heldout",
    "name": "PandaWorks",
-   "code": "PWH",
    "body": "arm",
    "blurb": "Ten industrial work cells for one or two Franka Panda arms.",
    "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
@@ -1219,7 +1211,6 @@
   {
    "id": "pc-assembly-bench-heldout",
    "name": "PC Assembly Bench",
-   "code": "PCH",
    "body": "bimanual",
    "blurb": "Ten steps of building a PC and servicing a data-center rack.",
    "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
@@ -1371,7 +1362,6 @@
   {
    "id": "roboarc-heldout",
    "name": "RoboARC",
-   "code": "ARH",
    "body": "bimanual",
    "blurb": "Nineteen puzzles and rope tasks for two-arm and one-arm robots.",
    "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
@@ -1387,7 +1377,12 @@
     },
     {
      "id": "roboarc-blanket-flatten-s01",
-     "title": "Flatten a blanket"
+     "title": "Flatten a blanket",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-blanket-flatten-s01.webp?v=0ebfdb6a",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-blanket-flatten-s01_card.webp?v=24a05594",
+      "aspect": 1.6
+     }
     },
     {
      "id": "roboarc-burr-disassembly-n01",
@@ -1550,6 +1545,11 @@
      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-balance-scale-n01_card.webp?v=67ad40ef"
     },
     {
+     "task": "roboarc-blanket-flatten-s01",
+     "title": "Flatten a blanket",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-blanket-flatten-s01_card.webp?v=24a05594"
+    },
+    {
      "task": "roboarc-burr-disassembly-n01",
      "title": "Take apart a six-piece burr",
      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-burr-disassembly-n01_card.webp?v=523a80fc"
@@ -1639,7 +1639,6 @@
   {
    "id": "robolab-heldout",
    "name": "RoboLab",
-   "code": "RLH",
    "body": "arm",
    "blurb": "Five tabletop tasks for a Franka arm with dishes, cutlery and groceries.",
    "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
@@ -1721,7 +1720,6 @@
   {
    "id": "robopaint-heldout",
    "name": "RoboPaint",
-   "code": "RPH",
    "body": "arm",
    "blurb": "Nineteen painting, drawing and calligraphy tasks for a robot arm.",
    "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
@@ -1999,7 +1997,6 @@
   {
    "id": "robowits-heldout",
    "name": "RoboWits",
-   "code": "RWH",
    "body": "bimanual",
    "blurb": "Five two-arm tasks with household objects, from pouring to setting up a screen.",
    "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
@@ -2081,7 +2078,6 @@
   {
    "id": "splash-run-heldout",
    "name": "Splash Run",
-   "code": "SRH",
    "body": "humanoid",
    "blurb": "Ten obstacle courses over water for a Unitree G1 humanoid.",
    "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
@@ -2233,7 +2229,6 @@
   {
    "id": "stick-contests-heldout",
    "name": "Stick Contests",
-   "code": "SCH",
    "body": "arm",
    "blurb": "Two building contests with sticks: a model bridge and a tower.",
    "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
@@ -2273,7 +2268,6 @@
   {
    "id": "workstations-heldout",
    "name": "Workstations",
-   "code": "WSH",
    "body": "arm",
    "blurb": "Eleven workshop tasks for one or two Franka Panda arms.",
    "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
