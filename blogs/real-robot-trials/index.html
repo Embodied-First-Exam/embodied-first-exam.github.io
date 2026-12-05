@@ -270,9 +270,12 @@
         2. Copy one task section, from its <h2> to the next <h2>. Keep the parts and their order:
            h2 id="<task-id>" with the task name only; table.taskdef (the task text in simulation and on the real robot,
            quoted); a figure of the real scene at the start; a short results paragraph and table.fst.res with the same
-           columns as the other tasks (Agent, Simulation, Real solved, Real length, Real s per step); then one h3 per
+           columns as the other tasks (Agent, Simulation, Real solved, Real length, Real s per step); a clip of one solved
+           episode (figure data-fig="solved-<task>"; if no agent solved the task, a clip of one episode); then one h3 per
            finding. An h3 is a plain statement of the finding that a reader understands on its own; its first sentence
-           states the claim, the rest gives the evidence, quotes, figures and clips from this task's episodes.
+           states the claim, the rest gives the evidence, quotes, figures and clips from this task's episodes. Clips are
+           720x360 at 12 fps (top camera left, wrist cameras right), H.264 with faststart, with a poster, uploaded to
+           site/blog/real-robot-trials/ on HF; each caption gives agent, task, solved or failed, time range, speed-up and cameras.
         3. Add the task's rows to the table of every episode in the appendix, and a nested list to the outline.
         4. Add a bullet to "What we found" if the task has a finding a reader should see first, tagged with the task.
         5. If more agents are added, add one row per agent in the leaderboard and in each task's results table.
@@ -382,12 +385,25 @@
       </tbody>
     </table></div>
 
+    <figure class="fig">
+      <div class="fig-body" data-fig="solved-ttt">
+        <p class="fig-cap"><span class="fc-t">A solved tic-tac-toe episode.</span> GPT-6.2 Astra, the whole episode (3,033 s) at 16× speed, the episode with the 23-minute hold described below. Top camera on the left, wrist cameras on the right.</p>
+        <div class="pimg"><video data-auto preload="none" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_16x.jpg?v=291f9f4e" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_16x.mp4?v=ccfdfcd4"></video></div>
+      </div>
+    </figure>
+
     <h3 id="ttt-grasp" data-short="Flat rings">The safety floor keeps the fingertips above the flat rings, so a gripper closing straight down grasps nothing</h3>
     <p>The rings lie flat on the table, and the safety layer keeps the fingertips just above the table, so a gripper that closes straight down closes above the ring and holds nothing. Both agents found this. Fable’s words: “the fingertips pass over the top of the rings even at the lowest height the controller permits … the table guard refuses anything lower.” Tic-tac-toe accounts for 90 of the 122 failed grasps that the graders mark over all 18 episodes, from 6 to 37 in each tic-tac-toe episode.</p>
     <figure class="fig">
       <div class="fig-body" data-fig="grasp">
         <p class="fig-cap"><span class="fc-t">Both grippers close above the rings.</span> Claude Fable 5.2, tic-tac-toe, 660 s into the episode. Top camera on the left, wrist cameras on the right.</p>
         <div class="pimg"><img loading="lazy" decoding="async" class="natural" src="img/244e_0660.jpg" alt="Top camera: both arms reach over a row of five yellow rings in front of an empty tic-tac-toe board. Wrist cameras: each gripper has closed above a ring and holds nothing." width="960" height="480"></div>
+      </div>
+    </figure>
+    <figure class="fig">
+      <div class="fig-body" data-fig="fail-ttt">
+        <p class="fig-cap"><span class="fc-t">Both grippers close on the rings and come up empty.</span> Claude Fable 5.2, tic-tac-toe, failed episode, 696 to 816 s at 4× speed. Top camera on the left, wrist cameras on the right.</p>
+        <div class="pimg"><video data-auto preload="none" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_fail_4x.jpg?v=7149d4bf" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_fail_4x.mp4?v=6b2d8d3a"></video></div>
       </div>
     </figure>
 
@@ -465,8 +481,6 @@
       </tbody>
     </table></div>
 
-    <h3 id="cb-solved" data-short="Solved episodes">Four of six cover-blocks episodes cover and uncover the blocks in the right order</h3>
-    <p>In the four solved episodes, the agent covers the blocks from left to right and then uncovers them red, green, blue, in 586 to 1,855 seconds. The clip shows one of Fable’s solved episodes in full.</p>
     <figure class="fig">
       <div class="fig-body" data-fig="solved-cover">
         <p class="fig-cap"><span class="fc-t">A solved cover-blocks episode.</span> Claude Fable 5.2, the whole episode (1,855 s) at 8× speed. Top camera on the left, wrist cameras on the right.</p>
@@ -474,8 +488,17 @@
       </div>
     </figure>
 
+    <h3 id="cb-solved" data-short="Solved episodes">Four of six cover-blocks episodes cover and uncover the blocks in the right order</h3>
+    <p>In the four solved episodes, the agent covers the blocks from left to right and then uncovers them red, green, blue, in 586 to 1,855 seconds. The clip at the top of this section shows one of Fable’s solved episodes in full.</p>
+
     <h3 id="cb-cups" data-short="Tipped and dropped cups">In each failed cover-blocks episode, a cup tipped over or fell, and the agent gave up</h3>
     <p>Each agent failed one cover-blocks episode. Fable tips the middle cup early and never picks it up again. Astra drops a cup and never covers the right block. Both agents then give up. Because the scene cannot be reset, each slip carries into the rest of the episode. In the failed Astra episode, 120 of its 293 steps are lookups in its own command log, about 920 seconds of waiting for the model, and none of them moves the robot.</p>
+    <figure class="fig">
+      <div class="fig-body" data-fig="fail-cover">
+        <p class="fig-cap"><span class="fc-t">The middle cup slips out of the right gripper.</span> Claude Fable 5.2, cover blocks, failed episode, 470 to 620 s at 6× speed. The right wrist camera loses the cup at about 505 s, and near the end the left wrist camera shows it lying on its side. Top camera on the left, wrist cameras on the right.</p>
+        <div class="pimg"><video data-auto preload="none" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_fail_6x.jpg?v=04b8930a" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_fail_6x.mp4?v=5ddd4397"></video></div>
+      </div>
+    </figure>
 
     <!-- ===== TASK: Push-T ===== -->
     <h2 id="push-t" data-short="Push-T">Push-T</h2>
@@ -500,14 +523,15 @@
       </tbody>
     </table></div>
 
-    <h3 id="pt-solved" data-short="Solved episode">One push-T episode pushes the T-shaped block onto the pad without lifting it</h3>
-    <p>In its solved episode, Astra pushes the block onto the pad in 600 seconds, and the graders mark no lift.</p>
     <figure class="fig">
       <div class="fig-body" data-fig="solved-pusht">
         <p class="fig-cap"><span class="fc-t">The solved push-T episode.</span> GPT-6.2 Astra, the whole episode (600 s) at 8× speed. Top camera on the left, wrist cameras on the right.</p>
         <div class="pimg"><video data-auto preload="none" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_8x.jpg?v=0b895722" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_8x.mp4?v=c7e4165e"></video></div>
       </div>
     </figure>
+
+    <h3 id="pt-solved" data-short="Solved episode">One push-T episode pushes the T-shaped block onto the pad without lifting it</h3>
+    <p>In its solved episode, Astra pushes the block onto the pad in 600 seconds, and the graders mark no lift. The clip at the top of this section shows the whole episode.</p>
 
     <h3 id="pt-lift" data-short="Lifting the block">Five of six push-T episodes lift the block, which the success check forbids and the task text does not mention</h3>
     <p>The real task text does not mention lifting, but the success check requires that the block was never lifted during the episode. In five of the six episodes the graders mark a lift, and three of those five end with the block exactly on the pad but count as failures. Fable lifts on purpose in all three of its episodes. In its own words, it moved the block “by grasping the block by its stem with the left arm and repeatedly lifting, shifting, releasing and surveying, rather than by pushing along the table.” Astra writes that it plans to slide the block without lifting it, but in two of its three episodes the block comes off the table while the gripper holds the stem to steer it.</p>
@@ -518,6 +542,12 @@
           <div class="pimg"><img loading="lazy" decoding="async" class="natural" src="img/751f_0443.jpg" alt="Top camera: the left arm holds the red T-shaped block above the table. Left wrist camera: the red T between the gripper jaws." width="960" height="480"></div>
           <div class="pimg"><img loading="lazy" decoding="async" class="natural" src="img/8f09_0424.jpg" alt="Top camera: the left arm grips the red T near the gray pad. Left wrist camera: the stem of the T between the jaws, the block off the table." width="960" height="480"></div>
         </div>
+      </div>
+    </figure>
+    <figure class="fig">
+      <div class="fig-body" data-fig="fail-pusht">
+        <p class="fig-cap"><span class="fc-t">The block carried by its stem.</span> Claude Fable 5.2, push-T, failed episode, 425 to 535 s at 4× speed. The left gripper holds the T-shaped block by its stem above the pad. Top camera on the left, wrist cameras on the right.</p>
+        <div class="pimg"><video data-auto preload="none" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_fail_4x.jpg?v=3cd1d71e" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_fail_4x.mp4?v=ce3ebd39"></video></div>
       </div>
     </figure>
     <p>The simulated instruction says to push the block “without lifting it”, and raising it by more than about a centimetre ends the simulated episode at once. There, both agents push the block onto the pad.</p>
