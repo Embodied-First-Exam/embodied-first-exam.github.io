@@ -89,25 +89,35 @@ const loadExam = () => (examData ??= getJSON('data/exam.json').then((ex) => { fo
 const loadTasks = () => (taskData ??= getJSON('data/tasks.json'));
 /** The real-world suites (data/realworld.json, edited by hand; `make data` leaves it alone): tasks set up on real robots, each
  *  suite with the fields of an exam.json suite and its tasks (`tasks`) with those of a tasks.json task, plus `twin` (the
- *  simulated task), `setup` (from the task's SOP, the panel's Setup section), media `note` and `card` (the picture on the
- *  task's card: its SOP layout), `teaser` (the suite's cover: a real-robot clip, or its simulation twin's video),
+ *  simulated task), `setup` and `sop` (the task's SOP text and picture, the panel's Setup section), `media` (its real-robot
+ *  clip: `note`, and `cover`, the clip on its card), `teaser` (the suite's cover: a real-robot clip, or its simulation twin's video),
  *  `origin_label` (the Origin line) and `results_note` (in place of the results;
  *  without it the suite page has no Results section) (owner, 2026-12-05: a Real-world group on the Suites page,
  *  in the suites' own layout). A suite's counts, bodies and previews follow from its tasks, so a new task
  *  with its video is one entry of its suite's `tasks`, and a new suite one entry of `suites`. Added to the exam's suites only
  *  on the Suites page and on their own suite pages: the exam's totals, the leaderboard, the Tasks page and the home page
  *  stay as they are. */
-async function realWorld(ex) {
+async function realWorld(ex, sims = []) {
   if (ex._real) return ex._real;
   let d = {};
   try { d = await getJSON('data/realworld.json'); } catch (e) { console.warn('realworld', e); }
+  const sim = new Map(sims.map((x) => [`${x.suite}/${x.id}`, x]));
+  // a task's cover, on its card and atop its panel: its real-robot clip, else its simulation twin's video, else its SOP
+  // picture (owner, 2026-12-05; data/realworld.json _covers). `sims`: the exam's tasks, given on a suite's page
+  const cover = (t) => {
+    const tw = t.twin && sim.get(t.twin.task)?.media, sop = t.sop || {};
+    if (t.media?.video) return { ...t.media, card: t.media.cover?.poster || t.media.poster };
+    if (tw?.video) return { poster: tw.poster, video: tw.video, aspect: tw.aspect, motion: true, sim: true, card: tw.poster,
+      note: `the simulation twin, ${t.twin.title || t.twin.task}, in simulation` };
+    return sop.poster ? { poster: sop.poster, card: sop.card, aspect: sop.aspect, note: sop.note, sop: true } : t.media;
+  };
   const list = (d.suites || []).filter((s) => s?.id && !ex._suites[s.id]).map((s) => {
-    const tasks = (s.tasks || []).map((t) => ({ ...t, suite: s.id, body: t.body || s.body }));
-    const shown = tasks.filter((t) => t.media?.video);
+    const tasks = (s.tasks || []).map((t) => ({ ...t, media: cover(t), suite: s.id, body: t.body || s.body }));
+    const shown = tasks.filter((t) => t.media?.video && !t.media.sim);
     const bodies = {};
     for (const t of tasks) bodies[t.body] = (bodies[t.body] || 0) + 1;
     return { ...s, real: true, tasks, bodies, instances: tasks.length, task_dirs: tasks.reduce((n, t) => n + (t.modes?.length || 1), 0),
-      preview: s.preview || [...shown, ...tasks.filter((t) => t.media?.poster && !t.media.video)]
+      preview: s.preview || [...shown, ...tasks.filter((t) => t.media?.poster && !shown.includes(t))]
         .map((t) => ({ task: t.id, title: t.title, poster: t.media.card || t.media.poster, video: t.media.video })),
       // no On a real robot section on a real-world suite's page (owner, 2026-12-05): its videos are in the task panels
       real_robot: [] };
@@ -818,7 +828,7 @@ function openTask(ex, t, runs) {
     <div id="drawer-atlas"></div>
     ${res ? `<h3>Results</h3><div class="lbh-task" style="--ncol:${cols.length}"><div class="lbh-res lbh-rh"><span></span><span>Model</span>${cols.map((m) => `<span><i class="sw ${RK[m]}"></i>${{ standard: 'Standard', 'realtime': 'Realtime', privileged: 'Privileged' }[m]}</span>`).join('')}</div>${res}</div>` : ''}
     ${allRuns.some((r) => t.results[r.id]?.s?.r) ? '<p class="board-foot">A standard trial marked with resets ran with resets allowed. It is reported apart and counts in no ranking (protocol §4.5).</p>' : ''}
-    ${t.setup ? `<h3>Setup <small>(from the task's SOP)</small></h3><p class="sentence setup" style="margin:0">${prose(t.setup)}</p>` : ''}
+    ${t.setup || t.sop ? `<h3>Setup <small>(from the task's SOP)</small></h3>${t.sop?.poster && !m.sop ? `<div class="media" style="margin:0 0 12px"><img src="${esc(site(t.sop.poster))}" alt=""><span class="note">${esc(t.sop.note || '')}</span></div>` : ''}${t.setup ? `<p class="sentence setup" style="margin:0">${prose(t.setup)}</p>` : ''}` : ''}
     <h3>About the task</h3><table class="facts-table"><tbody>${facts.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>
     <div id="drawer-related"></div>
     <div class="link-list" id="drawer-links"><a class="btn small" href="${exam('suite/')}${s.id}/">More from ${esc(s.name)} <span class="arr">→</span></a></div>`;
@@ -2204,7 +2214,9 @@ function suiteResults(el, ex, tasks, s = {}) {
 }
 
 async function suitePage(ex) {
-  await realWorld(ex);
+  // a real-world suite's page needs the exam's tasks first, for its tasks' simulation twins (realWorld)
+  const id = Q.get('id') || document.body.dataset.suite || '';
+  await realWorld(ex, id.endsWith('-real') ? await loadTasks() : []);
   const s = ex._suites[Q.get('id') || document.body.dataset.suite] || ranked(ex)[0];
   document.title = `${s.name} · Embodied First Exam`;
   { // search results show about 160 characters: cut the blurb at a word, never mid-word
