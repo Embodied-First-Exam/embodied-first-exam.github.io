@@ -73,6 +73,61 @@ function clips() {
   });
 }
 
+/** A step list beside a clip (div.steplog in div.vlog, blogs/real-robot-trials/): the agent's steps from data-steps (a JSON
+    of {steps: [{n, t, a, r, note, why}]}, t in episode seconds), cut to the clip's window data-t0..data-t1. The clip shows
+    episode time t0 + currentTime * data-x; the step running at that time is highlighted and scrolled into the list's view
+    (not the page's), and a click or Enter on a step seeks the clip to it. Loaded when the figure comes near the screen. */
+function stepLogs() {
+  const boxes = $$('.vlog .steplog[data-steps]');
+  if (!boxes.length) return;
+  const secs = (t) => `${Math.round(t).toLocaleString('en-US')} s`;
+  const fill = async (box) => {
+    const v = box.parentElement.querySelector('video');
+    if (!v) return;
+    const t0 = +box.dataset.t0 || 0, t1 = +(box.dataset.t1 || Infinity), x = +box.dataset.x || 1;
+    let all;
+    try { const r = await fetch(box.dataset.steps); if (!r.ok) throw new Error(r.status); all = (await r.json()).steps || []; } catch (e) { console.error(e); return; }
+    let i0 = 0;
+    all.forEach((s, i) => { if (s.t <= t0) i0 = i; });
+    const steps = all.slice(i0).filter((s) => s.t < t1);
+    if (!steps.length) return;
+    const whole = i0 === 0 && steps.length === all.length;
+    box.innerHTML = `<div class="sl-in"><div class="sl-head"><b>Agent steps</b><span>${whole ? `${all.length} steps` : `${steps.length} of ${all.length} steps`} · click one to jump</span></div>
+      <ol class="sl-list">${steps.map((s, k) => `<li data-k="${k}" tabindex="0"${s.r ? ' class="bad"' : ''}><span class="sl-n">step ${s.n}</span><span class="sl-t">${secs(s.t)}</span>`
+        + `<span class="sl-a">${esc(s.a)}</span>${s.note ? `<span class="sl-note"><span class="sl-k">note</span>${esc(s.note)}</span>` : ''}`
+        + `${s.why ? `<span class="sl-why"><span class="sl-k">reasoning</span>${esc(s.why)}</span>` : ''}</li>`).join('')}</ol></div>`;
+    const list = $('.sl-list', box), items = [...list.children];
+    let cur = -1, quietUntil = 0, raf = 0;
+    const sync = () => {
+      const t = t0 + (v.currentTime || 0) * x;
+      let k = 0;
+      while (k + 1 < steps.length && steps[k + 1].t <= t) k++;
+      if (k === cur) return;
+      items[cur]?.classList.remove('on'); items[k].classList.add('on'); cur = k;
+      if (Date.now() > quietUntil) {
+        const top = Math.max(0, items[k].offsetTop - list.clientHeight / 3);
+        list.scrollTo({ top, behavior: Math.abs(top - list.scrollTop) < 2 * list.clientHeight ? 'smooth' : 'auto' });   // a long jump (a seek) goes at once
+      }
+    };
+    const loop = () => { sync(); raf = v.paused ? 0 : requestAnimationFrame(loop); };
+    v.addEventListener('play', () => { if (!raf) loop(); });
+    ['timeupdate', 'seeked', 'loadedmetadata'].forEach((ev) => v.addEventListener(ev, sync));
+    // the reader scrolling the list holds the automatic scroll for a few seconds
+    ['wheel', 'touchstart'].forEach((ev) => list.addEventListener(ev, () => { quietUntil = Date.now() + 4000; }, { passive: true }));
+    const go = (li) => {
+      const s = steps[+li.dataset.k];
+      const at = Math.max(0, (s.t - t0) / x + 0.02);
+      v.currentTime = Number.isFinite(v.duration) ? Math.min(at, v.duration - 0.05) : at;
+      quietUntil = 0; sync();
+    };
+    list.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) go(li); });
+    list.addEventListener('keydown', (e) => { const li = e.target.closest('li'); if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); go(li); } });
+    sync();
+  };
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); fill(e.target); } }), { rootMargin: '600px 0px' });
+  boxes.forEach((b) => io.observe(b));
+}
+
 /** Every figure gets an Enlarge button (and opens on a click) that shows it full size in an overlay. */
 function zoomFigs() {
   const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
@@ -99,4 +154,5 @@ function zoomFigs() {
 
 toc();
 clips();
+stepLogs();
 zoomFigs();

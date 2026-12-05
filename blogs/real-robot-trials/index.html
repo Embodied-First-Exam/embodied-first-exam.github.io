@@ -191,10 +191,37 @@
   .wwf .tag { display: inline-block; margin-right: 6px; padding: 1px 8px; border: 1px solid var(--line-2); border-radius: 999px; font: 600 10.5px/1.6 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); vertical-align: 1px; }
   table.fst.taskdef th { width: 9.5rem; vertical-align: top; }
   table.fst.res { margin: 4px 0 8px; }
+  /* how the agent controls the robot, under the leaderboard */
+  .post h3.ctl-h { max-width: var(--col); margin: 30px auto 8px; }
+  .post p.ctl-p { max-width: var(--col); margin: 8px auto 12px; }
+  .tscroll.ctl { max-width: var(--col); margin: 6px auto 14px; }
+  /* a clip with the agent's steps beside it (below it on narrow screens); filled by stepLogs() in blog-post.js */
+  .vlog { display: grid; gap: 12px; margin: 6px 0 4px; }
+  .vlog .pimg { margin: 0; }
+  .steplog { position: relative; height: 260px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg, var(--surface)); overflow: hidden; }
+  @media (min-width: 900px) {
+    .vlog { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+    .steplog { height: auto; min-height: 200px; }
+  }
+  .steplog .sl-in { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .steplog .sl-head { display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px 6px; border-bottom: 1px solid var(--line); font: 600 10.5px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+  .steplog .sl-head span { font-weight: 400; letter-spacing: 0; text-transform: none; text-align: right; }
+  .steplog .sl-list { position: relative; flex: 1; min-height: 0; margin: 0; padding: 2px 0 40px; overflow-y: auto; list-style: none; overscroll-behavior: contain; }
+  .steplog li { margin: 0; padding: 6px 10px 7px 9px; border-left: 3px solid transparent; cursor: pointer; font: 400 12.5px/1.45 var(--body); color: var(--ink-2); }
+  .steplog li:hover { background: color-mix(in srgb, var(--ink-3) 9%, transparent); }
+  .steplog li:focus-visible { outline: 2px solid var(--std); outline-offset: -2px; }
+  .steplog li.on { border-left-color: var(--std); background: color-mix(in srgb, var(--std) 13%, transparent); color: var(--ink); }
+  .steplog .sl-n, .steplog .sl-t { font: 600 10.5px/1.4 var(--mono); color: var(--ink-3); }
+  .steplog .sl-t { margin-left: 8px; font-weight: 400; }
+  .steplog .sl-a { display: block; font: 400 11.5px/1.45 var(--mono); color: inherit; overflow-wrap: anywhere; }
+  .steplog li.bad .sl-a { color: var(--priv-ink); }
+  .steplog .sl-note, .steplog .sl-why { display: block; margin-top: 2px; }
+  .steplog .sl-why { color: var(--ink-3); font-style: italic; }
+  .steplog .sl-k { font: 600 9.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; font-style: normal; color: var(--ink-3); margin-right: 5px; }
 </style>
 <script>try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('exam-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
-<script type="module" src="../../assets/app.js?v=724d0d25"></script>
-<script type="module" src="../../assets/blog-post.js?v=5f4231e3"></script>
+<script type="module" src="../../assets/app.js?v=687a1ddd"></script>
+<script type="module" src="../../assets/blog-post.js?v=49ab9ad8"></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Embodied First Exam">
 <meta property="og:title" content="From Simulation to a Real Robot: Three RoboDojo Tasks, Two Agents">
@@ -261,7 +288,8 @@
 <article class="post">
     <!--
       HOW THIS POST IS BUILT, AND HOW TO ADD A TASK
-      Order: intro (two sentences) > leaderboard (table.lb) > note under it > "How the real-robot trials work" (details.more)
+      Order: intro (two sentences) > leaderboard (table.lb) > note under it > how the agent controls the robot in simulation
+      and on the real robot (h3#control, table, a note on the step lists) > "How the real-robot trials work" (details.more)
       > "What we found" (.wwf, one bullet per claim, each tagged with its task or "All tasks") > outline (.toc-top)
       > one h2 per task, all with the same template > appendix (details.more: every episode, limitations).
       To add a task:
@@ -277,7 +305,11 @@
            rendered from the episode log by its timestamps at 960x480, 30 fps (top camera 640x480 left, wrist cameras
            320x240 right), usually at 32x, H.264 High CRF 20 with faststart, with a poster, uploaded to site/blog/real-robot-trials/
            on HF under new names (add only); videos have controls. Each caption gives agent, task, solved or failed, time range,
-           speed-up, clip length and cameras. Check every frame for people before publishing (blank the strip in front of the
+           speed-up, clip length and cameras.
+           Each clip sits in div.vlog with a div.steplog beside it (data-steps: steps/<episode>.json from the episode log,
+           data-t0 and data-t1: the clip's window in episode seconds, data-x: its speed-up); stepLogs() in
+           assets/blog-post.js fills it. The step JSON keeps the command, the agent's note and the first sentence of the
+           provider's reasoning summary; check its text for names, the partner lab, hostnames, paths and accounts. Check every frame for people before publishing (blank the strip in front of the
            table if needed).
         3. Add the task's rows to the table of every episode in the appendix, and a nested list to the outline.
         4. Add a bullet to "What we found" if the task has a finding a reader should see first, tagged with the task.
@@ -304,10 +336,24 @@
     </table></div>
     <p class="tbl-note lb-note">Each cell gives the real-robot episodes solved out of 3, and below it the agent’s one simulated run of the task in the exam’s Standard Setting, where the agent sees only camera images and joint readings and cannot reset the scene. Each simulated result links to its replay. With 3 episodes per cell, one episode moves a cell by a third, so the table describes 18 episodes and does not rank the agents. People scored every real episode by hand from its recordings.</p>
 
+    <h3 class="ctl-h" id="control">The agent writes programs in simulation and controls the robot step by step on the real robot</h3>
+    <p class="ctl-p">In simulation, in the exam’s Standard Setting, the agent writes Python programs that send whole trajectories to the robot and can read the cameras between them: code as policy. On the real robot, it controls the arms directly: each model call returns one command, the robot carries it out, and the model sees new camera images before it decides the next one.</p>
+    <div class="tscroll ctl"><table class="fst tx">
+      <thead><tr><th></th><th>Simulation (Standard Setting)</th><th>Real robot</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">What the agent writes</th><td class="txt">Python programs, run in a shell, that call the robot service; each robot command is a trajectory of joint targets</td><td class="txt">one command per model call: a target pose for each gripper, open or close, a sequence of 1 to 4 of these, a replay of earlier camera frames, or a short lookup in its own command log, which returns text and moves nothing</td></tr>
+        <tr><th scope="row">How much one call does</th><td class="txt">a program can send many robot commands; in Fable’s simulated tic-tac-toe run one call sent 88, checking the camera between them while it waited for the opponent</td><td class="txt">at most 4 moves or gripper commands; each move must stay within 0.25 m and 0.8 rad of the current pose</td></tr>
+        <tr><th scope="row">Feedback</th><td class="txt">the program reads camera images and joint readings itself; the model reads the program’s output</td><td class="txt">new camera images after every command</td></tr>
+        <tr><th scope="row">Who closes the loop</th><td class="txt">the program between robot commands, and the model between calls</td><td class="txt">the model, at every step</td></tr>
+        <tr><th scope="row">A solved tic-tac-toe game</th><td class="txt">Astra: 73 tool calls, 11 of them robot commands; Fable: 34 tool calls, 212 robot commands</td><td class="txt">Astra: 190 and 280 model calls in its two solved episodes</td></tr>
+      </tbody>
+    </table></div>
+    <p class="ctl-p">Next to each clip below, a list shows the agent’s steps from the episode log: the command, the note the agent wrote with it, and, where the provider returned a reasoning summary for that step, its first sentence. The current step is highlighted while the clip plays; click a step to jump to it.</p>
+
     <details class="more" id="setup">
       <summary>How the real-robot trials work</summary>
       <p><b>The robot.</b> Two arms with parallel grippers share one rail. One camera looks down at the table and one camera sits on each wrist.</p>
-      <p><b>How the agent acts.</b> The agent works in steps. In each step the model is called once and returns one command: move the two grippers to new positions and orientations, in one move or a short sequence of moves, open or close them, replay earlier camera frames, or look up its own earlier commands. The robot carries out the command and the model gets new camera images. An episode ends when the agent declares the task done, when it gives up, or after one hour, and the hour includes the time the model spends thinking.</p>
+      <p><b>How the agent acts.</b> The agent works in steps. In each step the model is called once and returns one command: move the two grippers to new positions and orientations, in one move or a sequence of up to four moves and gripper commands, open or close them, replay earlier camera frames, or look up its own earlier commands. The robot carries out the command and the model gets new camera images. An episode ends when the agent declares the task done, when it gives up, or after one hour, and the hour includes the time the model spends thinking.</p>
       <p><b>The safety layer.</b> Each gripper must stay inside a box in front of its own arm, and the fingertips must stay just above the table. The safety layer refused 27 of Astra’s moves and 15 of Fable’s over the 18 episodes. Its messages name the limit and a legal alternative, given as the gripper’s position x, y, z and its tilt angles roll, pitch and yaw, for example “Nearest legal point is (0.408, -0.280, 0.120)” or “The same point is reachable with pitch +0.00 if you resend the same x, y, z, roll and yaw.” The agents usually corrected the move in the next step.</p>
       <p><b>Grading.</b> People graded each episode from its recordings. They marked each completed subtask and each failure, such as a dropped object, a lifted block, or a failed grasp, in which the gripper closes without holding the object.</p>
       <p><b>What differs from the simulated runs.</b> The simulated runs use the exam’s Standard Setting, which follows real-robot constraints: the agent sees only camera images and joint readings, and it cannot reset the scene. In simulation, each model runs inside a coding agent (GPT-6.2 Astra in Codex, Claude Fable 5.2 in Claude Code). It writes programs that move the simulated robot, receives a full instruction that states the rules of the task, and the robot waits while the model thinks. On the real robot, the same models are called directly with the robot’s commands, the task text is RoboDojo’s one-sentence task, and the clock runs while the model thinks. A difference between the simulated and the real result therefore combines three changes: the world, the way the agent acts, and the task text.</p>
@@ -315,8 +361,7 @@
         <thead><tr><th></th><th>Simulation</th><th>Real robot</th></tr></thead>
         <tbody>
           <tr><th scope="row">Robot</th><td class="txt">two simulated arms in the Isaac Sim simulator</td><td class="txt">two physical arms on one rail</td></tr>
-          <tr><th scope="row">Agent acts by</th><td class="txt">programs that send joint targets</td><td class="txt">one command per step that sets gripper positions and orientations</td></tr>
-          <tr><th scope="row">Task text</th><td class="txt">full instruction with the rules</td><td class="txt">one sentence</td></tr>
+                    <tr><th scope="row">Task text</th><td class="txt">full instruction with the rules</td><td class="txt">one sentence</td></tr>
           <tr><th scope="row">Perception</th><td class="txt">color, depth, camera poses</td><td class="txt">color images</td></tr>
           <tr><th scope="row">While the model thinks</th><td class="txt">the robot waits</td><td class="txt">the clock runs</td></tr>
           <tr><th scope="row">Runs per task</th><td class="txt">1 per agent</td><td class="txt">3 per agent</td></tr>
@@ -391,7 +436,7 @@
     <figure class="fig">
       <div class="fig-body" data-fig="solved-ttt">
         <p class="fig-cap"><span class="fc-t">A solved tic-tac-toe episode.</span> GPT-6.2 Astra, the whole episode (3,033 s) at 32× speed, a 95-second clip, the episode with the 23-minute hold described below. Top camera on the left, wrist cameras on the right; the strip in front of the table is blanked.</p>
-        <div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_32x_hd.jpg?v=68cff8ca" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_32x_hd.mp4?v=dbb98cd9"></video></div>
+        <div class="vlog"><div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_32x_hd.jpg?v=68cff8ca" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_32x_hd.mp4?v=dbb98cd9"></video></div><div class="steplog" data-steps="steps/4b5c.json?v=bee7b65a" data-t0="0" data-t1="3033.1" data-x="32"></div></div>
       </div>
     </figure>
 
@@ -406,7 +451,7 @@
     <figure class="fig">
       <div class="fig-body" data-fig="fail-ttt">
         <p class="fig-cap"><span class="fc-t">Both grippers close on the rings and come up empty.</span> Claude Fable 5.2, tic-tac-toe, failed episode, 696 to 816 s at 4× speed, a 30-second clip. Top camera on the left, wrist cameras on the right.</p>
-        <div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_fail_4x_hd.jpg?v=96f9408e" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_fail_4x_hd.mp4?v=79db75a1"></video></div>
+        <div class="vlog"><div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_fail_4x_hd.jpg?v=96f9408e" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_fail_4x_hd.mp4?v=79db75a1"></video></div><div class="steplog" data-steps="steps/244e.json?v=8a9d77bf" data-t0="696" data-t1="816" data-x="4"></div></div>
       </div>
     </figure>
 
@@ -439,7 +484,7 @@
     <figure class="fig">
       <div class="fig-body" data-fig="hold">
         <p class="fig-cap"><span class="fc-t">The left gripper holds one ring while the right arm keeps trying.</span> GPT-6.2 Astra, tic-tac-toe, 1,140 to 2,540 s at 32× speed, a 44-second clip. Top camera on the left, wrist cameras on the right; the strip in front of the table is blanked.</p>
-        <div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/hold_32x_hd.jpg?v=41b88231" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/hold_32x_hd.mp4?v=1f123099"></video></div>
+        <div class="vlog"><div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/hold_32x_hd.jpg?v=41b88231" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/hold_32x_hd.mp4?v=1f123099"></video></div><div class="steplog" data-steps="steps/4b5c.json?v=bee7b65a" data-t0="1140" data-t1="2540" data-x="32"></div></div>
       </div>
     </figure>
 
@@ -487,7 +532,7 @@
     <figure class="fig">
       <div class="fig-body" data-fig="solved-cover">
         <p class="fig-cap"><span class="fc-t">A solved cover-blocks episode.</span> Claude Fable 5.2, the whole episode (1,855 s) at 32× speed, a 58-second clip. Top camera on the left, wrist cameras on the right.</p>
-        <div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_32x_hd.jpg?v=ff0b2939" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_32x_hd.mp4?v=ed35775a"></video></div>
+        <div class="vlog"><div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_32x_hd.jpg?v=ff0b2939" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_32x_hd.mp4?v=ed35775a"></video></div><div class="steplog" data-steps="steps/770e.json?v=436c4161" data-t0="0" data-t1="1855.3" data-x="32"></div></div>
       </div>
     </figure>
 
@@ -499,7 +544,7 @@
     <figure class="fig">
       <div class="fig-body" data-fig="fail-cover">
         <p class="fig-cap"><span class="fc-t">The middle cup slips out of the right gripper.</span> Claude Fable 5.2, cover blocks, failed episode, 570 to 810 s at 32× speed, an 8-second clip. The right wrist camera loses the cup at about 630 s, and from about 707 s the left wrist camera shows it lying on its side. Top camera on the left, wrist cameras on the right.</p>
-        <div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_fail_32x_hd.jpg?v=6ee3978e" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_fail_32x_hd.mp4?v=f2c752b5"></video></div>
+        <div class="vlog"><div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_fail_32x_hd.jpg?v=6ee3978e" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_fail_32x_hd.mp4?v=f2c752b5"></video></div><div class="steplog" data-steps="steps/5522.json?v=ea65b8e3" data-t0="570" data-t1="810" data-x="32"></div></div>
       </div>
     </figure>
 
@@ -529,7 +574,7 @@
     <figure class="fig">
       <div class="fig-body" data-fig="solved-pusht">
         <p class="fig-cap"><span class="fc-t">The solved push-T episode.</span> GPT-6.2 Astra, the whole episode (600 s) at 32× speed, a 19-second clip. Top camera on the left, wrist cameras on the right.</p>
-        <div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_32x_hd.jpg?v=8206c915" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_32x_hd.mp4?v=37fa1be0"></video></div>
+        <div class="vlog"><div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_32x_hd.jpg?v=8206c915" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_32x_hd.mp4?v=37fa1be0"></video></div><div class="steplog" data-steps="steps/d199.json?v=7e2db951" data-t0="0" data-t1="600.3" data-x="32"></div></div>
       </div>
     </figure>
 
@@ -550,7 +595,7 @@
     <figure class="fig">
       <div class="fig-body" data-fig="fail-pusht">
         <p class="fig-cap"><span class="fc-t">The block carried by its stem.</span> Claude Fable 5.2, push-T, failed episode, 420 to 660 s at 32× speed, an 8-second clip. The left gripper holds the T-shaped block by its stem above the pad. Top camera on the left, wrist cameras on the right.</p>
-        <div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_fail_32x_hd.jpg?v=1cb4e246" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_fail_32x_hd.mp4?v=275103a9"></video></div>
+        <div class="vlog"><div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_fail_32x_hd.jpg?v=1cb4e246" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_fail_32x_hd.mp4?v=275103a9"></video></div><div class="steplog" data-steps="steps/751f.json?v=c9d99786" data-t0="420" data-t1="660" data-x="32"></div></div>
       </div>
     </figure>
     <p>The simulated instruction says to push the block “without lifting it”, and raising it by more than about a centimetre ends the simulated episode at once. There, both agents push the block onto the pad.</p>
