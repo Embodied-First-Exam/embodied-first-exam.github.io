@@ -39,5 +39,18 @@
   ],
   "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/embodied-olympics/clip_build.mp4?v=73e576d2",
   "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/embodied-olympics/clip_build.jpg?v=1c2af13a"
+ },
+ {
+  "slug": "real-robot-trials",
+  "title": "From Simulation to a Real Robot: What Changes for Coding Agents?",
+  "date": "2026-12-05",
+  "kind": "Analysis",
+  "summary": "Two coding agents that solve three RoboDojo tasks in simulation try them on a real two-arm robot, three times each: most failed episodes end at the grasp, waiting for the model takes most of each episode, and rules the task text leaves out decide outcomes.",
+  "tags": [
+   "analysis",
+   "real robot"
+  ],
+  "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/hold_16x.mp4?v=f479c628",
+  "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/hold_16x.jpg?v=8b6fd4e0"
  }
 ]
