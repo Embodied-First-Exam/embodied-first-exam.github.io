@@ -11,11 +11,21 @@
    "tasks": [
     {
      "id": "behavior-batch-cook-and-freeze",
-     "title": "Batch-cook and freeze"
+     "title": "Batch-cook and freeze",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/behavior-1k-heldout/behavior-batch-cook-and-freeze.webp?v=9090904f",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/behavior-1k-heldout/behavior-batch-cook-and-freeze_card.webp?v=83a487e5",
+      "aspect": 1.6
+     }
     },
     {
      "id": "behavior-pantry-blockers",
-     "title": "Clear the pantry blockers"
+     "title": "Clear the pantry blockers",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/behavior-1k-heldout/behavior-pantry-blockers.webp?v=081ae112",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/behavior-1k-heldout/behavior-pantry-blockers_card.webp?v=9a99c833",
+      "aspect": 1.6
+     }
     },
     {
      "id": "behavior-restore-the-rusty-tool-case",
@@ -23,11 +33,33 @@
     },
     {
      "id": "behavior-serve-it-hot",
-     "title": "Serve it hot"
+     "title": "Serve it hot",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/behavior-1k-heldout/behavior-serve-it-hot.webp?v=11481d31",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/behavior-1k-heldout/behavior-serve-it-hot_card.webp?v=a722790d",
+      "aspect": 1.6
+     }
     },
     {
      "id": "behavior-two-lunch-kits",
      "title": "Pack two lunch kits"
+    }
+   ],
+   "preview": [
+    {
+     "task": "behavior-batch-cook-and-freeze",
+     "title": "Batch-cook and freeze",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/behavior-1k-heldout/behavior-batch-cook-and-freeze_card.webp?v=83a487e5"
+    },
+    {
+     "task": "behavior-pantry-blockers",
+     "title": "Clear the pantry blockers",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/behavior-1k-heldout/behavior-pantry-blockers_card.webp?v=9a99c833"
+    },
+    {
+     "task": "behavior-serve-it-hot",
+     "title": "Serve it hot",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/behavior-1k-heldout/behavior-serve-it-hot_card.webp?v=a722790d"
     }
    ]
   },
@@ -1033,27 +1065,89 @@
    "tasks": [
     {
      "id": "maniguard-drawer-glasses-v2-h08",
-     "title": "Take the middle glass from a moving drawer"
+     "title": "Take the middle glass from a moving drawer",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/maniguard-heldout/maniguard-drawer-glasses-v2-h08.webp?v=bb9f8fca",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/maniguard-heldout/maniguard-drawer-glasses-v2-h08_card.webp?v=92d6821c",
+      "aspect": 1.6
+     }
     },
     {
      "id": "maniguard-dusty-jar-fill-h02",
-     "title": "Fill a dusty jar"
+     "title": "Fill a dusty jar",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/maniguard-heldout/maniguard-dusty-jar-fill-h02.webp?v=c49f8cf8",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/maniguard-heldout/maniguard-dusty-jar-fill-h02_card.webp?v=20f84474",
+      "aspect": 1.6
+     }
     },
     {
      "id": "maniguard-hinged-jar-on-tray-h01",
-     "title": "Hinged jar on a tray"
+     "title": "Hinged jar on a tray",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/maniguard-heldout/maniguard-hinged-jar-on-tray-h01.webp?v=e2412906",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/maniguard-heldout/maniguard-hinged-jar-on-tray-h01_card.webp?v=21c0b6b5",
+      "aspect": 1.6
+     }
     },
     {
      "id": "maniguard-nested-bowls-with-cherries-h05",
-     "title": "Nested bowls with cherries"
+     "title": "Nested bowls with cherries",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/maniguard-heldout/maniguard-nested-bowls-with-cherries-h05.webp?v=af5bc4cd",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/maniguard-heldout/maniguard-nested-bowls-with-cherries-h05_card.webp?v=61e9d94a",
+      "aspect": 1.6
+     }
     },
     {
      "id": "maniguard-twin-hinged-jars-h03",
-     "title": "Twin hinged jars"
+     "title": "Twin hinged jars",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/maniguard-heldout/maniguard-twin-hinged-jars-h03.webp?v=5026730e",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/maniguard-heldout/maniguard-twin-hinged-jars-h03_card.webp?v=836a3e04",
+      "aspect": 1.6
+     }
     },
     {
      "id": "maniguard-two-food-board-h06",
-     "title": "Two foods on one board"
+     "title": "Two foods on one board",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/maniguard-heldout/maniguard-two-food-board-h06.webp?v=c6f230a6",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/maniguard-heldout/maniguard-two-food-board-h06_card.webp?v=48f3ee34",
+      "aspect": 1.6
+     }
+    }
+   ],
+   "preview": [
+    {
+     "task": "maniguard-drawer-glasses-v2-h08",
+     "title": "Take the middle glass from a moving drawer",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/maniguard-heldout/maniguard-drawer-glasses-v2-h08_card.webp?v=92d6821c"
+    },
+    {
+     "task": "maniguard-dusty-jar-fill-h02",
+     "title": "Fill a dusty jar",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/maniguard-heldout/maniguard-dusty-jar-fill-h02_card.webp?v=20f84474"
+    },
+    {
+     "task": "maniguard-hinged-jar-on-tray-h01",
+     "title": "Hinged jar on a tray",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/maniguard-heldout/maniguard-hinged-jar-on-tray-h01_card.webp?v=21c0b6b5"
+    },
+    {
+     "task": "maniguard-nested-bowls-with-cherries-h05",
+     "title": "Nested bowls with cherries",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/maniguard-heldout/maniguard-nested-bowls-with-cherries-h05_card.webp?v=61e9d94a"
+    },
+    {
+     "task": "maniguard-twin-hinged-jars-h03",
+     "title": "Twin hinged jars",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/maniguard-heldout/maniguard-twin-hinged-jars-h03_card.webp?v=836a3e04"
+    },
+    {
+     "task": "maniguard-two-food-board-h06",
+     "title": "Two foods on one board",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/maniguard-heldout/maniguard-two-food-board-h06_card.webp?v=48f3ee34"
     }
    ]
   },
