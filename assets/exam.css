@@ -1913,3 +1913,10 @@ html { overflow-x: clip; }
 .post-pill:hover .pp-q { text-decoration: underline; text-underline-offset: 3px; }
 .post-pill .arr { flex: none; font-family: var(--mono); color: var(--ink-2); }
 .footer .tagline { margin-top: 10px; max-width: 34ch; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+
+/* ---------- the held-out suites (owner, 2026-12-05; data/heldout.json): a note under the group's heading; each task a
+   picture of its scene and its title, a card that does not open ---------- */
+.suite-group > p.sg-note { margin: -8px 0 18px; max-width: 760px; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.task-card.ho-card { cursor: default; }
+.task-card.ho-card:hover { transform: none; box-shadow: none; border-color: var(--line); }
+.task-card.ho-card .media { aspect-ratio: 16 / 10; }

@@ -43,7 +43,7 @@ def main() -> int:
         for ref in REF.findall(text):
             if not ref.startswith(SKIP) and "${" not in ref and not exists(page.parent, ref):
                 problems.append(f"{page.relative_to(ROOT)}: broken link {ref}")
-    for name in ("exam.json", "tasks.json", "realworld.json"):
+    for name in ("exam.json", "tasks.json", "realworld.json", "heldout.json"):
         data = (ROOT / "data" / name).read_text(encoding="utf-8")
         json.loads(data)
         for path in re.findall(r'"(media/[^"]+)"', data):
@@ -66,7 +66,7 @@ def main() -> int:
     # the Task Atlas files (scripts/export_atlas.py), when present
     atlas = [p for p in (ROOT / "assets/search_core.js", ROOT / "data/atlas.json", ROOT / "data/search.json") if p.is_file()]
     blog = [p for p in (ROOT / "assets/blog.js", ROOT / "assets/blog.css", ROOT / "data/blog.json") if p.is_file()]
-    for f in [*pages, ROOT / "assets/app.js", ROOT / "assets/exam.css", ROOT / "data/exam.json", ROOT / "data/tasks.json", ROOT / "data/realworld.json", *atlas, *blog]:
+    for f in [*pages, ROOT / "assets/app.js", ROOT / "assets/exam.css", ROOT / "data/exam.json", ROOT / "data/tasks.json", ROOT / "data/realworld.json", ROOT / "data/heldout.json", *atlas, *blog]:
         text = f.read_text(encoding="utf-8")
         for ok in ALLOWED:
             text = text.replace(ok, "")

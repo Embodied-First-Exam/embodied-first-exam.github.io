@@ -99,8 +99,12 @@ const loadTasks = () => (taskData ??= getJSON('data/tasks.json'));
  *  stay as they are. */
 async function realWorld(ex, sims = []) {
   if (ex._real) return ex._real;
-  let d = {};
+  let d = {}, h = {};
   try { d = await getJSON('data/realworld.json'); } catch (e) { console.warn('realworld', e); }
+  // the held-out suites (data/heldout.json, edited by hand; owner, 2026-12-05): tasks agents have not seen, listed with
+  // their titles and a picture of each scene only; they come through here as the real-world suites do, marked `heldout`
+  try { h = await getJSON('data/heldout.json'); } catch (e) { console.warn('heldout', e); }
+  ex._heldout_note = h.note || '';
   const sim = new Map(sims.map((x) => [`${x.suite}/${x.id}`, x]));
   // a task's cover, on its card and atop its panel: its real-robot clip, else its simulation twin's video, else its SOP
   // picture (owner, 2026-12-05; data/realworld.json _covers). `sims`: the exam's tasks, given on a suite's page
@@ -111,7 +115,7 @@ async function realWorld(ex, sims = []) {
       note: `the simulation twin, ${t.twin.title || t.twin.task}, in simulation` };
     return sop.poster ? { poster: sop.poster, card: sop.card, aspect: sop.aspect, note: sop.note, sop: true } : t.media;
   };
-  const list = (d.suites || []).filter((s) => s?.id && !ex._suites[s.id]).map((s) => {
+  const list = [...(d.suites || []), ...(h.suites || []).map((s) => ({ ...s, heldout: true }))].filter((s) => s?.id && !ex._suites[s.id]).map((s) => {
     const tasks = (s.tasks || []).map((t) => ({ ...t, media: cover(t), suite: s.id, body: t.body || s.body }));
     const shown = tasks.filter((t) => t.media?.video && !t.media.sim);
     const bodies = {};
@@ -536,7 +540,7 @@ function suiteCard(ex, s) {
   return `<a class="suite-card" href="${exam('suite/')}${s.id}/">
     <div class="media">${cover ? poster(cover, cropFor(s.id, cover.task)) : `<div class="placeholder-art"><span>${esc(s.code)}</span>${s.real ? '' : '<small>no pictures yet</small>'}</div>`}${hoverVideo(s, cropFor(s.id, cover?.task))}${releaseTag(s)}</div>
     <div class="body"><h4>${esc(s.name)}${nameTag(s)}</h4><p>${esc(s.blurb || '')}</p>
-      <div class="meta">${tasksTests(s.instances, s.task_dirs)} · ${s.robots_label ? esc(s.robots_label) : `${esc(robot)}${more}`}</div></div></a>`;
+      <div class="meta">${s.heldout ? `${int(s.instances)} task${s.instances === 1 ? '' : 's'}` : `${tasksTests(s.instances, s.task_dirs)} · ${s.robots_label ? esc(s.robots_label) : `${esc(robot)}${more}`}`}</div></div></a>`;
 }
 
 // suites whose scenes look alike, kept apart on the home page's wall as if they were one
@@ -560,7 +564,8 @@ function suitesGrid(el, ex, filter = {}) {
   // no headings by robot body (user, 2026-10-18), but the team's own suites and the others apart (owner, 2026-10-19);
   // the example task comes last
   const shown = [...list.filter((s) => !s.example), ...(filter.body ? [] : list.filter((s) => s.example))];
-  el.innerHTML = suiteGroups(shown).map(([title, items]) => `<div class="suite-group reveal">${groupHead(title, items.length)}
+  // the held-out group says, under its heading, why its tasks show only a title and a picture (data/heldout.json note)
+  el.innerHTML = suiteGroups(shown).map(([title, items]) => `<div class="suite-group reveal">${groupHead(title, items.length)}${items[0]?.heldout && ex._heldout_note ? `<p class="sg-note">${esc(ex._heldout_note)}</p>` : ''}
     <div class="suite-grid">${items.map((s) => suiteCard(ex, s)).join('')}</div></div>`).join('') || '<div class="empty-state">No suite here.</div>';
   // the demo plays on hover, as on the home page; a click goes straight to the suite's page, no dialog (owner, 2026-10-19)
   hoverPlay($$('.suite-card', el));
@@ -572,7 +577,8 @@ function suitesGrid(el, ex, filter = {}) {
  *  the order inside a group is the one prepare() gave. An empty group is left out. */
 function suiteGroups(list) {
   return [['EFE Suites', list.filter((s) => isOurs(s) && !s.real)], ['Existing Suites', list.filter((s) => !isOurs(s) && !s.real)],
-    ['Real-world Suites', list.filter((s) => s.real)]].filter(([, l]) => l.length);   // real-world suites: realWorld
+    ['Real-world Suites', list.filter((s) => s.real && !s.heldout)],   // real-world suites: realWorld
+    ['Held-out Suites', list.filter((s) => s.heldout)]].filter(([, l]) => l.length);   // held-out suites: realWorld, data/heldout.json
 }
 const groupHead = (title, n) => `<h3 class="sg-head">${title}<small>${n} suite${n === 1 ? '' : 's'}</small></h3>`;
 
@@ -652,6 +658,10 @@ const hasRuns = (t) => Object.keys(t.results || {}).length > 0;
 function taskCard(ex, t, runs) {
   const s = ex._suites[t.suite];
   const crop = cropFor(t.suite, t.id);
+  // a held-out task (realWorld, data/heldout.json): its scene and its title only, and no drawer to open
+  if (s?.heldout) return `<div class="task-card ho-card">
+    <div class="media">${t.media?.poster ? poster(t.media.card ? { poster: t.media.card } : t.media) : `<div class="placeholder-art">${esc(s.code || '')}</div>`}${codeMark(s)}</div>
+    <div class="body"><h4>${esc(t.title)}</h4></div></div>`;
   return `<button class="task-card" data-task="${esc(t.suite)}/${esc(t.id)}">
     <div class="media">${t.media?.poster ? poster(t.media.card ? { poster: t.media.card } : t.media, crop) : `<div class="placeholder-art">${esc(s?.code || '')}</div>`}${s ? codeMark(s) : ''}${t.media?.still ? '<span class="still">scene</span>' : ''}${t.set === 'core' ? '<span class="core-mark" title="In the core set: the leaderboard counts this task">Core</span>' : ''}${hasRuns(t) ? '<span class="watch-mark" title="Agents sat this task: open it to watch a run step by step">▶ run</span>' : ''}</div>
     <div class="body"><h4>${esc(t.title)}</h4>${t.code ? `<span class="t-code">${esc(t.code)}</span>` : ''}
@@ -964,7 +974,7 @@ function taskBrowser(el, ex, tasks, opts = {}) {
   // [task search] tasks whose title is only a code get the Atlas short name as their title (search.js); then redraw
   import('./search.js?v=2e053108').then((m) => m.nameCodedTasks?.(tasks)).then((n) => n && draw()).catch((e) => console.error(e));
   const want = wantedTask(index);
-  if (want && index.has(want)) openTask(ex, index.get(want), runs);
+  if (want && index.has(want) && !ex._suites[index.get(want).suite]?.heldout) openTask(ex, index.get(want), runs);   // a held-out task has no drawer
 }
 
 /* ------------------------------------------------------------------------------------------------ pages */
@@ -2218,9 +2228,10 @@ async function suitePage(ex) {
   const id = Q.get('id') || document.body.dataset.suite || '';
   await realWorld(ex, id.endsWith('-real') ? await loadTasks() : []);
   const s = ex._suites[Q.get('id') || document.body.dataset.suite] || ranked(ex)[0];
-  document.title = `${s.name} · Embodied First Exam`;
+  // a held-out suite shares its name with a suite of the exam: its page says held-out in the title
+  document.title = `${s.name}${s.heldout ? ' (held-out)' : ''} · Embodied First Exam`;
   { // search results show about 160 characters: cut the blurb at a word, never mid-word
-    let d = `${s.name}, a suite of the Embodied First Exam, an agentic robotics benchmark for coding agents. ${s.blurb || ''}`.trim();
+    let d = `${s.name}, a ${s.heldout ? 'held-out ' : ''}suite of the Embodied First Exam, an agentic robotics benchmark for coding agents. ${s.blurb || ''}`.trim();
     if (d.length > 160) d = d.slice(0, 159).replace(/[\s,;:.]+\S*$/, '') + '\u2026';
     document.querySelector('meta[name="description"]')?.setAttribute('content', d); }
   const cover = coverOf(s);
@@ -2241,10 +2252,12 @@ async function suitePage(ex) {
     ['Tasks', tasksTests(s.instances, s.task_dirs)],   // tasks, then tests; no count per mode (owners, 2026-10-18/19)
     ['Agent time', (s.budgets_min || []).map((b) => `${b} min`).join(', ')],
   ].filter(([, v]) => v);
+  // a held-out suite's facts: its task count only (owner, 2026-12-05: titles and scenes, nothing about how the tasks run)
+  if (s.heldout) facts.splice(0, facts.length, ['Tasks', `${int(s.instances)} task${s.instances === 1 ? '' : 's'}`]);
   $('#suite-head').innerHTML = `
     <div class="suite-hero">
       <div>
-        <p class="kicker">${codeMark(s)} &nbsp;${s.example ? 'example task' : s.real ? 'a real-world suite' : 'a suite of the exam'} · ${esc(bodyLabel(ex, s))}</p>
+        <p class="kicker">${codeMark(s)} &nbsp;${s.example ? 'example task' : s.heldout ? 'a held-out suite' : s.real ? 'a real-world suite' : 'a suite of the exam'} · ${esc(bodyLabel(ex, s))}</p>
         <h1 style="margin:10px 0 0;font:800 clamp(40px,5.6vw,76px)/.95 var(--display);letter-spacing:-.035em">${esc(s.name)}${nameTag(s)}</h1>
         <p class="lead" style="margin:16px 0 0;font-size:18px;color:var(--ink-2)">${esc(s.blurb || '')}</p>
         <p class="desc">${prose(s.description || '')}</p>
@@ -2256,7 +2269,8 @@ async function suitePage(ex) {
     </div>`;
   realRobot($('#real-robot'), s.real_robot);
   const tasks = s.real ? s.tasks : (await loadTasks()).filter((t) => t.suite === s.id);
-  $('#suite-tasks-count').textContent = tasksTests(tasks.length, tasks.reduce((n, t) => n + (t.modes?.length || 0), 0));
+  $('#suite-tasks-count').textContent = s.heldout ? `${int(tasks.length)} task${tasks.length === 1 ? '' : 's'}`
+    : tasksTests(tasks.length, tasks.reduce((n, t) => n + (t.modes?.length || 0), 0));
   if (s.results_note) resultsNote($('#suite-results'), s.results_note);
   else if (s.real) {   // a real-world suite without a note has no Results section; the sections after it move up a number
     $('#suite-results')?.closest('.section')?.remove();

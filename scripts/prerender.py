@@ -195,9 +195,10 @@ def main() -> int:
     ex = json.loads((ROOT / "data/exam.json").read_text(encoding="utf-8"))
     suite_ids = [s["id"] for s in ex.get("suites", [])]
     # the real-world suites (data/realworld.json, edited by hand) have their own pages too
-    rw = ROOT / "data/realworld.json"
-    if rw.is_file():
-        suite_ids += [s["id"] for s in json.loads(rw.read_text(encoding="utf-8")).get("suites", []) if s.get("id") not in suite_ids]
+    # and so do the held-out suites (data/heldout.json, edited by hand)
+    for rw in (ROOT / "data/realworld.json", ROOT / "data/heldout.json"):
+        if rw.is_file():
+            suite_ids += [s["id"] for s in json.loads(rw.read_text(encoding="utf-8")).get("suites", []) if s.get("id") not in suite_ids]
     template = (ROOT / "suite/index.html").read_text(encoding="utf-8")
     # 1. one page per suite, from the template (the old ones first removed, so a dropped suite leaves no page behind)
     for d in (ROOT / "suite").iterdir():

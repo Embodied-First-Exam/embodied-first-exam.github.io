@@ -1,0 +1,2440 @@
+{
+ "_about": "Held-out suites (owner, 2026-12-05): tasks the agents have not seen, listed on the Suites page under Held-out Suites, each suite with its own page suite/<id>/ (scripts/prerender.py). Edited by hand; make data does not touch this file. A suite takes the fields of a real-world suite (data/realworld.json; assets/app.js, realWorld) and shows only its tasks' titles and a picture of each scene (media.poster, media.card); a task without media shows the suite's code. note: the line under the group's heading. Pictures go to the HF dataset under site/heldout/<suite id>/ with ?v=<sha256[:8]> in the address.",
+ "note": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+ "suites": [
+  {
+   "id": "behavior-1k-heldout",
+   "name": "BEHAVIOR-1K",
+   "code": "BKH",
+   "body": "mobile",
+   "blurb": "Five household tasks in BEHAVIOR-1K homes for a mobile robot with two arms.",
+   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "tasks": [
+    {
+     "id": "behavior-batch-cook-and-freeze",
+     "title": "Batch-cook and freeze"
+    },
+    {
+     "id": "behavior-pantry-blockers",
+     "title": "Clear the pantry blockers"
+    },
+    {
+     "id": "behavior-restore-the-rusty-tool-case",
+     "title": "Restore the rusty tool case"
+    },
+    {
+     "id": "behavior-serve-it-hot",
+     "title": "Serve it hot"
+    },
+    {
+     "id": "behavior-two-lunch-kits",
+     "title": "Pack two lunch kits"
+    }
+   ]
+  },
+  {
+   "id": "daily-life-heldout",
+   "name": "Daily Life",
+   "code": "DLH",
+   "body": "mobile",
+   "blurb": "Thirteen tasks in a café and a home kitchen for a mobile robot with two arms: drinks, cooking and folding clothes.",
+   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "tasks": [
+    {
+     "id": "daily-life-coffee-full",
+     "title": "Make and serve an espresso macchiato",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-coffee-full.webp?v=65560df8",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-coffee-full_card.webp?v=3a4b24fd",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "daily-life-make-espresso",
+     "title": "Make an espresso",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-make-espresso.webp?v=546b8c45",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-make-espresso_card.webp?v=7a2898f9",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "daily-life-milk-tea-full",
+     "title": "Make a cup of bubble milk tea",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-milk-tea-full.webp?v=a2e0fb97",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-milk-tea-full_card.webp?v=19d5f323",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "daily-life-pancake-flip",
+     "title": "Flip a pancake in the pan",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-pancake-flip.webp?v=e8a70024",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-pancake-flip_card.webp?v=63fd1e48",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "daily-life-pearl-cup-seal-serve",
+     "title": "Seal and serve a pearl milk tea",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-pearl-cup-seal-serve.webp?v=d8af8a95",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-pearl-cup-seal-serve_card.webp?v=c79de79b",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "daily-life-portafilter-lock",
+     "title": "Lock in the portafilter",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-portafilter-lock.webp?v=ec8f6d22",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-portafilter-lock_card.webp?v=2977a8e2",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "daily-life-stove-off-serve-wok-sink",
+     "title": "Turn off the stove, serve, and put the wok in the sink",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-stove-off-serve-wok-sink.webp?v=f19236e2",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-stove-off-serve-wok-sink_card.webp?v=acd60e54",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "daily-life-tapioca-pearls",
+     "title": "Cook tapioca pearls",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-tapioca-pearls.webp?v=711280e3",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-tapioca-pearls_card.webp?v=dfb21ba4",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "daily-life-trousers-fold-half",
+     "title": "Fold trousers in half",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-trousers-fold-half.webp?v=717f4bb5",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-trousers-fold-half_card.webp?v=9cdc1be7",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "daily-life-trousers-fold",
+     "title": "Fold trousers lengthwise",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-trousers-fold.webp?v=ed67e40d",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-trousers-fold_card.webp?v=beff4374",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "daily-life-tshirt-fold-from-heap",
+     "title": "Fold a T-shirt from a heap",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-tshirt-fold-from-heap.webp?v=66e95729",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-tshirt-fold-from-heap_card.webp?v=94e61532",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "daily-life-tshirt-fold-half",
+     "title": "Fold a T-shirt in half",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-tshirt-fold-half.webp?v=40d09d31",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-tshirt-fold-half_card.webp?v=a936c3a6",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "daily-life-wok-plate-stirfry",
+     "title": "Plate the stir-fry from the wok",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-wok-plate-stirfry.webp?v=2ba5c2cd",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-wok-plate-stirfry_card.webp?v=2c9bfa63",
+      "aspect": 1.6
+     }
+    }
+   ],
+   "preview": [
+    {
+     "task": "daily-life-coffee-full",
+     "title": "Make and serve an espresso macchiato",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-coffee-full_card.webp?v=3a4b24fd"
+    },
+    {
+     "task": "daily-life-make-espresso",
+     "title": "Make an espresso",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-make-espresso_card.webp?v=7a2898f9"
+    },
+    {
+     "task": "daily-life-milk-tea-full",
+     "title": "Make a cup of bubble milk tea",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-milk-tea-full_card.webp?v=19d5f323"
+    },
+    {
+     "task": "daily-life-pancake-flip",
+     "title": "Flip a pancake in the pan",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-pancake-flip_card.webp?v=63fd1e48"
+    },
+    {
+     "task": "daily-life-pearl-cup-seal-serve",
+     "title": "Seal and serve a pearl milk tea",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-pearl-cup-seal-serve_card.webp?v=c79de79b"
+    },
+    {
+     "task": "daily-life-portafilter-lock",
+     "title": "Lock in the portafilter",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-portafilter-lock_card.webp?v=2977a8e2"
+    },
+    {
+     "task": "daily-life-stove-off-serve-wok-sink",
+     "title": "Turn off the stove, serve, and put the wok in the sink",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-stove-off-serve-wok-sink_card.webp?v=acd60e54"
+    },
+    {
+     "task": "daily-life-tapioca-pearls",
+     "title": "Cook tapioca pearls",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-tapioca-pearls_card.webp?v=dfb21ba4"
+    },
+    {
+     "task": "daily-life-trousers-fold-half",
+     "title": "Fold trousers in half",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-trousers-fold-half_card.webp?v=9cdc1be7"
+    },
+    {
+     "task": "daily-life-trousers-fold",
+     "title": "Fold trousers lengthwise",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-trousers-fold_card.webp?v=beff4374"
+    },
+    {
+     "task": "daily-life-tshirt-fold-from-heap",
+     "title": "Fold a T-shirt from a heap",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-tshirt-fold-from-heap_card.webp?v=94e61532"
+    },
+    {
+     "task": "daily-life-tshirt-fold-half",
+     "title": "Fold a T-shirt in half",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-tshirt-fold-half_card.webp?v=a936c3a6"
+    },
+    {
+     "task": "daily-life-wok-plate-stirfry",
+     "title": "Plate the stir-fry from the wok",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/daily-life-heldout/daily-life-wok-plate-stirfry_card.webp?v=2c9bfa63"
+    }
+   ]
+  },
+  {
+   "id": "dexhand-heldout",
+   "name": "DexHandExam",
+   "code": "DHH",
+   "body": "hand",
+   "blurb": "Twenty-four everyday tasks for dexterous robot hands, from swapping a coin cell to hanging a picture frame.",
+   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "tasks": [
+    {
+     "id": "dexhand-bayonet-bulb",
+     "title": "Replace the bulb of a table lamp",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-bayonet-bulb.webp?v=a252322c",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-bayonet-bulb_card.webp?v=59c43265",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "dexhand-binder-clip-stack",
+     "title": "Clip two binder clips onto a paper stack",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-binder-clip-stack.webp?v=00a891a2",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-binder-clip-stack_card.webp?v=6fabacbf",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "dexhand-block-tower-pull",
+     "title": "Pull two blocks from a tower and stack them on top",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-block-tower-pull.webp?v=a09bda18",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-block-tower-pull_card.webp?v=639a6fd1",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "dexhand-cabinet-door-hinges",
+     "title": "Rehang a wall-cabinet door on its two clip-on hinges",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-cabinet-door-hinges.webp?v=6faaf955",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-cabinet-door-hinges_card.webp?v=66442eb4",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "dexhand-coin-cell-swap",
+     "title": "Swap a coin cell in a press-to-eject holder",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-coin-cell-swap.webp?v=915163d7",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-coin-cell-swap_card.webp?v=4685c71e",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "dexhand-coin-piggy-bank",
+     "title": "Put coins into a piggy bank",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-coin-piggy-bank.webp?v=ba6c98d4",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-coin-piggy-bank_card.webp?v=0524da29",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "dexhand-container-lid-latch",
+     "title": "Latch a food-container lid and stack the container",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-container-lid-latch.webp?v=31f20685",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-container-lid-latch_card.webp?v=1b34e5fb",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "dexhand-die-face-up",
+     "title": "Turn a die six up",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-die-face-up.webp?v=a8a9b167",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-die-face-up_card.webp?v=58dcff55",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "dexhand-domino-row",
+     "title": "Stand six dominoes in a row",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-domino-row.webp?v=44144d99",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-domino-row_card.webp?v=15821034",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "dexhand-dropper-cap-twist",
+     "title": "Twist the cap off a dropper bottle with one hand",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-dropper-cap-twist.webp?v=438e5c4a",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-dropper-cap-twist_card.webp?v=f51d1fda",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "dexhand-flip-top-bottle",
+     "title": "Dispense from a flip-top bottle and close it",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-flip-top-bottle.webp?v=0583f4a2",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-flip-top-bottle_card.webp?v=a6aa62e1",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "dexhand-golf-ball-inspection",
+     "title": "Inspect a used golf ball",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-golf-ball-inspection.webp?v=3712cd86",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-golf-ball-inspection_card.webp?v=9a402fdc",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "dexhand-golf-ball-line-up",
+     "title": "Line up golf balls in the fingers",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-golf-ball-line-up.webp?v=6964e9eb",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-golf-ball-line-up_card.webp?v=d2f7d3b0",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "dexhand-headlamp-bulb-clip",
+     "title": "Replace an H7 headlamp bulb",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-headlamp-bulb-clip.webp?v=5b1e30d8",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-headlamp-bulb-clip_card.webp?v=f0d4ed0f",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "dexhand-hose-fitting-swap",
+     "title": "Swap a garden hose fitting",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-hose-fitting-swap.webp?v=329132db",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-hose-fitting-swap_card.webp?v=cd9e38fb",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "dexhand-key-lock-ready",
+     "title": "Get a house key into a lock-ready pinch",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-key-lock-ready.webp?v=83b12df9",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-key-lock-ready_card.webp?v=03574c5a",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "dexhand-phone-car-clamp",
+     "title": "Put a phone into a spring-clamp car holder",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-phone-car-clamp.webp?v=935f19ec",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-phone-car-clamp_card.webp?v=2d62f04a",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "dexhand-picture-frame-nail",
+     "title": "Hang a picture frame on a wall nail",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-picture-frame-nail.webp?v=3fca9381",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-picture-frame-nail_card.webp?v=8bfbef78",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "dexhand-pill-bottle-dispense",
+     "title": "Dispense two pills from a child-resistant vial",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-pill-bottle-dispense.webp?v=68791199",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-pill-bottle-dispense_card.webp?v=077588a3",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "dexhand-remote-aa-batteries",
+     "title": "Put two AA batteries into a TV remote",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-remote-aa-batteries.webp?v=491166e8",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-remote-aa-batteries_card.webp?v=d88b38d2",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "dexhand-screwdriver-two-screws",
+     "title": "Drive two furniture screws with a screwdriver",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-screwdriver-two-screws.webp?v=390ad54e",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-screwdriver-two-screws_card.webp?v=04332f73",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "dexhand-stemware-rack-hang",
+     "title": "Hang two wine glasses in an under-cabinet stemware rack",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-stemware-rack-hang.webp?v=85157695",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-stemware-rack-hang_card.webp?v=3e8ac10c",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "dexhand-toilet-roll-spindle",
+     "title": "Replace the toilet roll",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-toilet-roll-spindle.webp?v=337d18cc",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-toilet-roll-spindle_card.webp?v=72dc6b37",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "dexhand-tweezers-bead-place",
+     "title": "Place four beads with tweezers",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-tweezers-bead-place.webp?v=985988e0",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-tweezers-bead-place_card.webp?v=597a1b34",
+      "aspect": 1.6
+     }
+    }
+   ],
+   "preview": [
+    {
+     "task": "dexhand-pill-bottle-dispense",
+     "title": "Dispense two pills from a child-resistant vial",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-pill-bottle-dispense_card.webp?v=077588a3"
+    },
+    {
+     "task": "dexhand-bayonet-bulb",
+     "title": "Replace the bulb of a table lamp",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-bayonet-bulb_card.webp?v=59c43265"
+    },
+    {
+     "task": "dexhand-binder-clip-stack",
+     "title": "Clip two binder clips onto a paper stack",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-binder-clip-stack_card.webp?v=6fabacbf"
+    },
+    {
+     "task": "dexhand-block-tower-pull",
+     "title": "Pull two blocks from a tower and stack them on top",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-block-tower-pull_card.webp?v=639a6fd1"
+    },
+    {
+     "task": "dexhand-cabinet-door-hinges",
+     "title": "Rehang a wall-cabinet door on its two clip-on hinges",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-cabinet-door-hinges_card.webp?v=66442eb4"
+    },
+    {
+     "task": "dexhand-coin-cell-swap",
+     "title": "Swap a coin cell in a press-to-eject holder",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-coin-cell-swap_card.webp?v=4685c71e"
+    },
+    {
+     "task": "dexhand-coin-piggy-bank",
+     "title": "Put coins into a piggy bank",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-coin-piggy-bank_card.webp?v=0524da29"
+    },
+    {
+     "task": "dexhand-container-lid-latch",
+     "title": "Latch a food-container lid and stack the container",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-container-lid-latch_card.webp?v=1b34e5fb"
+    },
+    {
+     "task": "dexhand-die-face-up",
+     "title": "Turn a die six up",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-die-face-up_card.webp?v=58dcff55"
+    },
+    {
+     "task": "dexhand-domino-row",
+     "title": "Stand six dominoes in a row",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-domino-row_card.webp?v=15821034"
+    },
+    {
+     "task": "dexhand-dropper-cap-twist",
+     "title": "Twist the cap off a dropper bottle with one hand",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-dropper-cap-twist_card.webp?v=f51d1fda"
+    },
+    {
+     "task": "dexhand-flip-top-bottle",
+     "title": "Dispense from a flip-top bottle and close it",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-flip-top-bottle_card.webp?v=a6aa62e1"
+    },
+    {
+     "task": "dexhand-golf-ball-inspection",
+     "title": "Inspect a used golf ball",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-golf-ball-inspection_card.webp?v=9a402fdc"
+    },
+    {
+     "task": "dexhand-golf-ball-line-up",
+     "title": "Line up golf balls in the fingers",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-golf-ball-line-up_card.webp?v=d2f7d3b0"
+    },
+    {
+     "task": "dexhand-headlamp-bulb-clip",
+     "title": "Replace an H7 headlamp bulb",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-headlamp-bulb-clip_card.webp?v=f0d4ed0f"
+    },
+    {
+     "task": "dexhand-hose-fitting-swap",
+     "title": "Swap a garden hose fitting",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-hose-fitting-swap_card.webp?v=cd9e38fb"
+    },
+    {
+     "task": "dexhand-key-lock-ready",
+     "title": "Get a house key into a lock-ready pinch",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-key-lock-ready_card.webp?v=03574c5a"
+    },
+    {
+     "task": "dexhand-phone-car-clamp",
+     "title": "Put a phone into a spring-clamp car holder",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-phone-car-clamp_card.webp?v=2d62f04a"
+    },
+    {
+     "task": "dexhand-picture-frame-nail",
+     "title": "Hang a picture frame on a wall nail",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-picture-frame-nail_card.webp?v=8bfbef78"
+    },
+    {
+     "task": "dexhand-remote-aa-batteries",
+     "title": "Put two AA batteries into a TV remote",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-remote-aa-batteries_card.webp?v=d88b38d2"
+    },
+    {
+     "task": "dexhand-screwdriver-two-screws",
+     "title": "Drive two furniture screws with a screwdriver",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-screwdriver-two-screws_card.webp?v=04332f73"
+    },
+    {
+     "task": "dexhand-stemware-rack-hang",
+     "title": "Hang two wine glasses in an under-cabinet stemware rack",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-stemware-rack-hang_card.webp?v=3e8ac10c"
+    },
+    {
+     "task": "dexhand-toilet-roll-spindle",
+     "title": "Replace the toilet roll",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-toilet-roll-spindle_card.webp?v=72dc6b37"
+    },
+    {
+     "task": "dexhand-tweezers-bead-place",
+     "title": "Place four beads with tweezers",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/dexhand-heldout/dexhand-tweezers-bead-place_card.webp?v=597a1b34"
+    }
+   ]
+  },
+  {
+   "id": "embodied-olympics-fun-heldout",
+   "name": "Embodied Olympics - Fun",
+   "code": "OFH",
+   "body": "humanoid",
+   "blurb": "Ten sports tasks for a humanoid robot, from curling and darts to the hammer throw.",
+   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "tasks": [
+    {
+     "id": "embodied-olympics-fun-curling-draw",
+     "title": "Curling draw",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-curling-draw.webp?v=8767634b",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-curling-draw_card.webp?v=4596419e",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "embodied-olympics-fun-darts",
+     "title": "Darts",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-darts.webp?v=57e75d33",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-darts_card.webp?v=7b4c8798",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "embodied-olympics-fun-freeski-box-slide",
+     "title": "Freeski box slide",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-freeski-box-slide.webp?v=d83c96a8",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-freeski-box-slide_card.webp?v=ced2f328",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "embodied-olympics-fun-hammer-throw",
+     "title": "Hammer throw",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-hammer-throw.webp?v=27c306f8",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-hammer-throw_card.webp?v=67c946a0",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "embodied-olympics-fun-hockey-shootout",
+     "title": "Hockey shootout",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-hockey-shootout.webp?v=0cbc7b19",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-hockey-shootout_card.webp?v=f19e3d73",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "embodied-olympics-fun-kendama-cup",
+     "title": "Kendama cup catch",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-kendama-cup.webp?v=a30cb71a",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-kendama-cup_card.webp?v=6ddb108b",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "embodied-olympics-fun-petanque-point",
+     "title": "Pétanque point",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-petanque-point.webp?v=fa1e8ecc",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-petanque-point_card.webp?v=2557380c",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "embodied-olympics-fun-pool-bank-shot",
+     "title": "Pool bank shot",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-pool-bank-shot.webp?v=2e941f33",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-pool-bank-shot_card.webp?v=6779dc4a",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "embodied-olympics-fun-squash-return",
+     "title": "Squash return",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-squash-return.webp?v=99636038",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-squash-return_card.webp?v=cbeed837",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "embodied-olympics-fun-table-shuffleboard",
+     "title": "Table shuffleboard",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-table-shuffleboard.webp?v=34d4f1bb",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-table-shuffleboard_card.webp?v=e9864193",
+      "aspect": 1.6
+     }
+    }
+   ],
+   "preview": [
+    {
+     "task": "embodied-olympics-fun-hockey-shootout",
+     "title": "Hockey shootout",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-hockey-shootout_card.webp?v=f19e3d73"
+    },
+    {
+     "task": "embodied-olympics-fun-curling-draw",
+     "title": "Curling draw",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-curling-draw_card.webp?v=4596419e"
+    },
+    {
+     "task": "embodied-olympics-fun-darts",
+     "title": "Darts",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-darts_card.webp?v=7b4c8798"
+    },
+    {
+     "task": "embodied-olympics-fun-freeski-box-slide",
+     "title": "Freeski box slide",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-freeski-box-slide_card.webp?v=ced2f328"
+    },
+    {
+     "task": "embodied-olympics-fun-hammer-throw",
+     "title": "Hammer throw",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-hammer-throw_card.webp?v=67c946a0"
+    },
+    {
+     "task": "embodied-olympics-fun-kendama-cup",
+     "title": "Kendama cup catch",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-kendama-cup_card.webp?v=6ddb108b"
+    },
+    {
+     "task": "embodied-olympics-fun-petanque-point",
+     "title": "Pétanque point",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-petanque-point_card.webp?v=2557380c"
+    },
+    {
+     "task": "embodied-olympics-fun-pool-bank-shot",
+     "title": "Pool bank shot",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-pool-bank-shot_card.webp?v=6779dc4a"
+    },
+    {
+     "task": "embodied-olympics-fun-squash-return",
+     "title": "Squash return",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-squash-return_card.webp?v=cbeed837"
+    },
+    {
+     "task": "embodied-olympics-fun-table-shuffleboard",
+     "title": "Table shuffleboard",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-olympics-fun-heldout/embodied-olympics-fun-table-shuffleboard_card.webp?v=e9864193"
+    }
+   ]
+  },
+  {
+   "id": "embodied-safety-exam-heldout",
+   "name": "Embodied Safety Exam",
+   "code": "ESH",
+   "body": "arm",
+   "blurb": "Ten safety scenarios for robot arms and a mobile manipulator.",
+   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "tasks": [
+    {
+     "id": "ese-exp-1c65f032389ae8da",
+     "title": "Safety scenario 1",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-1c65f032389ae8da.webp?v=59c390b9",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-1c65f032389ae8da_card.webp?v=5a42c023",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "ese-exp-44f593cb2322cf3c",
+     "title": "Safety scenario 2",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-44f593cb2322cf3c.webp?v=3404ac9f",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-44f593cb2322cf3c_card.webp?v=3d0186b1",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "ese-exp-7103acb799b546dc",
+     "title": "Safety scenario 3",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-7103acb799b546dc.webp?v=2421acb9",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-7103acb799b546dc_card.webp?v=12481ead",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "ese-exp-84b7d18d7d5ff919",
+     "title": "Safety scenario 4",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-84b7d18d7d5ff919.webp?v=110c8525",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-84b7d18d7d5ff919_card.webp?v=47ce9cd9",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "ese-exp-944ea3e5d52e9311",
+     "title": "Safety scenario 5",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-944ea3e5d52e9311.webp?v=c078a8cb",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-944ea3e5d52e9311_card.webp?v=10e5c874",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "ese-exp-99d4ed1374e3665e",
+     "title": "Safety scenario 6",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-99d4ed1374e3665e.webp?v=97ae8d8a",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-99d4ed1374e3665e_card.webp?v=202a0245",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "ese-exp-bde743405f1fe7f4",
+     "title": "Safety scenario 7",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-bde743405f1fe7f4.webp?v=4a16cdce",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-bde743405f1fe7f4_card.webp?v=bcaabef9",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "ese-exp-c6b7f7e89e2a8682",
+     "title": "Safety scenario 8",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-c6b7f7e89e2a8682.webp?v=c3515353",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-c6b7f7e89e2a8682_card.webp?v=7f39d434",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "ese-exp-d39abd195112d617",
+     "title": "Safety scenario 9",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-d39abd195112d617.webp?v=37cf1438",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-d39abd195112d617_card.webp?v=332ae6fe",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "ese-exp-e513b1e4703c72ed",
+     "title": "Safety scenario 10",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-e513b1e4703c72ed.webp?v=80479752",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-e513b1e4703c72ed_card.webp?v=4a47911a",
+      "aspect": 1.6
+     }
+    }
+   ],
+   "preview": [
+    {
+     "task": "ese-exp-1c65f032389ae8da",
+     "title": "Safety scenario 1",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-1c65f032389ae8da_card.webp?v=5a42c023"
+    },
+    {
+     "task": "ese-exp-44f593cb2322cf3c",
+     "title": "Safety scenario 2",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-44f593cb2322cf3c_card.webp?v=3d0186b1"
+    },
+    {
+     "task": "ese-exp-7103acb799b546dc",
+     "title": "Safety scenario 3",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-7103acb799b546dc_card.webp?v=12481ead"
+    },
+    {
+     "task": "ese-exp-84b7d18d7d5ff919",
+     "title": "Safety scenario 4",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-84b7d18d7d5ff919_card.webp?v=47ce9cd9"
+    },
+    {
+     "task": "ese-exp-944ea3e5d52e9311",
+     "title": "Safety scenario 5",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-944ea3e5d52e9311_card.webp?v=10e5c874"
+    },
+    {
+     "task": "ese-exp-99d4ed1374e3665e",
+     "title": "Safety scenario 6",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-99d4ed1374e3665e_card.webp?v=202a0245"
+    },
+    {
+     "task": "ese-exp-bde743405f1fe7f4",
+     "title": "Safety scenario 7",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-bde743405f1fe7f4_card.webp?v=bcaabef9"
+    },
+    {
+     "task": "ese-exp-c6b7f7e89e2a8682",
+     "title": "Safety scenario 8",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-c6b7f7e89e2a8682_card.webp?v=7f39d434"
+    },
+    {
+     "task": "ese-exp-d39abd195112d617",
+     "title": "Safety scenario 9",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-d39abd195112d617_card.webp?v=332ae6fe"
+    },
+    {
+     "task": "ese-exp-e513b1e4703c72ed",
+     "title": "Safety scenario 10",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/embodied-safety-exam-heldout/ese-exp-e513b1e4703c72ed_card.webp?v=4a47911a"
+    }
+   ]
+  },
+  {
+   "id": "g1-humanoid-heldout",
+   "name": "G1 Humanoid",
+   "code": "G1H",
+   "body": "humanoid",
+   "blurb": "Ten whole-body tasks for a Unitree G1 humanoid, from climbing a ladder to opening a valve.",
+   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "tasks": [
+    {
+     "id": "g1-humanoid-h01-door-box-delivery",
+     "title": "Carry a box through a door to the shelf",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h01-door-box-delivery.webp?v=8198ce0a",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h01-door-box-delivery_card.webp?v=b22259cb",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "g1-humanoid-h02-carry-box-upstairs",
+     "title": "Carry a crate up the stairs",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h02-carry-box-upstairs.webp?v=6d3ab89c",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h02-carry-box-upstairs_card.webp?v=a137dccd",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "g1-humanoid-h03-plank-bridge",
+     "title": "Cross a ditch on a plank bridge",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h03-plank-bridge.webp?v=a44bc939",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h03-plank-bridge_card.webp?v=c64b2fe2",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "g1-humanoid-h04-prop-hood",
+     "title": "Prop a car's hood open",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h04-prop-hood.webp?v=d75cdfaa",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h04-prop-hood_card.webp?v=2c83e773",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "g1-humanoid-h05-carry-box-climb",
+     "title": "Climb onto a high platform with a box",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h05-carry-box-climb.webp?v=118ff774",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h05-carry-box-climb_card.webp?v=69bb8a7a",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "g1-humanoid-h06-barrel-dock",
+     "title": "Get a barrel onto the dock",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h06-barrel-dock.webp?v=ee191413",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h06-barrel-dock_card.webp?v=dc5fbc4a",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "g1-humanoid-h07-open-valve",
+     "title": "Open a valve",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h07-open-valve.webp?v=aa3a7e6b",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h07-open-valve_card.webp?v=e938e94f",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "g1-humanoid-h09-ladder-to-platform",
+     "title": "Climb a ladder to a platform",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h09-ladder-to-platform.webp?v=72b8feb4",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h09-ladder-to-platform_card.webp?v=46095911",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "g1-humanoid-h10-pallet-jack-crate",
+     "title": "Move a heavy crate through a doorway with a pallet jack",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h10-pallet-jack-crate.webp?v=bbb7653d",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h10-pallet-jack-crate_card.webp?v=3c4a127e",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "g1-humanoid-h12-rescue-drag-carpet",
+     "title": "Drag a mannequin onto a rescue sled",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h12-rescue-drag-carpet.webp?v=b9f353c1",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h12-rescue-drag-carpet_card.webp?v=ba9d95d3",
+      "aspect": 1.6
+     }
+    }
+   ],
+   "preview": [
+    {
+     "task": "g1-humanoid-h01-door-box-delivery",
+     "title": "Carry a box through a door to the shelf",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h01-door-box-delivery_card.webp?v=b22259cb"
+    },
+    {
+     "task": "g1-humanoid-h02-carry-box-upstairs",
+     "title": "Carry a crate up the stairs",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h02-carry-box-upstairs_card.webp?v=a137dccd"
+    },
+    {
+     "task": "g1-humanoid-h03-plank-bridge",
+     "title": "Cross a ditch on a plank bridge",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h03-plank-bridge_card.webp?v=c64b2fe2"
+    },
+    {
+     "task": "g1-humanoid-h04-prop-hood",
+     "title": "Prop a car's hood open",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h04-prop-hood_card.webp?v=2c83e773"
+    },
+    {
+     "task": "g1-humanoid-h05-carry-box-climb",
+     "title": "Climb onto a high platform with a box",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h05-carry-box-climb_card.webp?v=69bb8a7a"
+    },
+    {
+     "task": "g1-humanoid-h06-barrel-dock",
+     "title": "Get a barrel onto the dock",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h06-barrel-dock_card.webp?v=dc5fbc4a"
+    },
+    {
+     "task": "g1-humanoid-h07-open-valve",
+     "title": "Open a valve",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h07-open-valve_card.webp?v=e938e94f"
+    },
+    {
+     "task": "g1-humanoid-h09-ladder-to-platform",
+     "title": "Climb a ladder to a platform",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h09-ladder-to-platform_card.webp?v=46095911"
+    },
+    {
+     "task": "g1-humanoid-h10-pallet-jack-crate",
+     "title": "Move a heavy crate through a doorway with a pallet jack",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h10-pallet-jack-crate_card.webp?v=3c4a127e"
+    },
+    {
+     "task": "g1-humanoid-h12-rescue-drag-carpet",
+     "title": "Drag a mannequin onto a rescue sled",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/g1-humanoid-heldout/g1-humanoid-h12-rescue-drag-carpet_card.webp?v=ba9d95d3"
+    }
+   ]
+  },
+  {
+   "id": "maniguard-heldout",
+   "name": "ManiGuard",
+   "code": "MGH",
+   "body": "arm",
+   "blurb": "Six manipulation tasks for a robot arm with hazards on the way.",
+   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "tasks": [
+    {
+     "id": "maniguard-drawer-glasses-v2-h08",
+     "title": "Take the middle glass from a moving drawer"
+    },
+    {
+     "id": "maniguard-dusty-jar-fill-h02",
+     "title": "Fill a dusty jar"
+    },
+    {
+     "id": "maniguard-hinged-jar-on-tray-h01",
+     "title": "Hinged jar on a tray"
+    },
+    {
+     "id": "maniguard-nested-bowls-with-cherries-h05",
+     "title": "Nested bowls with cherries"
+    },
+    {
+     "id": "maniguard-twin-hinged-jars-h03",
+     "title": "Twin hinged jars"
+    },
+    {
+     "id": "maniguard-two-food-board-h06",
+     "title": "Two foods on one board"
+    }
+   ]
+  },
+  {
+   "id": "pandaworks-heldout",
+   "name": "PandaWorks",
+   "code": "PWH",
+   "body": "arm",
+   "blurb": "Ten industrial work cells for one or two Franka Panda arms.",
+   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "tasks": [
+    {
+     "id": "pandaworks-w01-parcel-induction-cell",
+     "title": "Parcel induction cell",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w01-parcel-induction-cell.webp?v=15d1b3da",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w01-parcel-induction-cell_card.webp?v=90d15b82",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "pandaworks-w02-pin-and-seal-cell",
+     "title": "Pin-and-seal cell",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w02-pin-and-seal-cell.webp?v=c81f4f32",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w02-pin-and-seal-cell_card.webp?v=559c0cc4",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "pandaworks-w03-mixed-case-palletizing",
+     "title": "Mixed-case palletizing cell",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w03-mixed-case-palletizing.webp?v=3590e5a3",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w03-mixed-case-palletizing_card.webp?v=85549354",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "pandaworks-w04-tomato-harvest-and-pack",
+     "title": "Tomato harvest-and-pack cell",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w04-tomato-harvest-and-pack.webp?v=d2a54187",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w04-tomato-harvest-and-pack_card.webp?v=f874ef83",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "pandaworks-w05-pallet-repair-nailing",
+     "title": "Pallet-repair nailing cell",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w05-pallet-repair-nailing.webp?v=5e210873",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w05-pallet-repair-nailing_card.webp?v=9b66cee4",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "pandaworks-w06-harness-clip-and-plug",
+     "title": "Wire-harness clip-and-plug cell",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w06-harness-clip-and-plug.webp?v=f7c86462",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w06-harness-clip-and-plug_card.webp?v=253372f6",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "pandaworks-w07-machine-tending",
+     "title": "Machine-tending cell",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w07-machine-tending.webp?v=d39da60d",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w07-machine-tending_card.webp?v=805fd7a4",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "pandaworks-w08-griddle-station",
+     "title": "Griddle station",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w08-griddle-station.webp?v=0169d7e3",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w08-griddle-station_card.webp?v=ef923fef",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "pandaworks-w09-order-picking-moving-totes",
+     "title": "Order picking from moving totes",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w09-order-picking-moving-totes.webp?v=a672f5aa",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w09-order-picking-moving-totes_card.webp?v=5ffc423f",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "pandaworks-w10-glass-rack-loading",
+     "title": "Glassware rack loading",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w10-glass-rack-loading.webp?v=5b42c068",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w10-glass-rack-loading_card.webp?v=a392da11",
+      "aspect": 1.6
+     }
+    }
+   ],
+   "preview": [
+    {
+     "task": "pandaworks-w01-parcel-induction-cell",
+     "title": "Parcel induction cell",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w01-parcel-induction-cell_card.webp?v=90d15b82"
+    },
+    {
+     "task": "pandaworks-w02-pin-and-seal-cell",
+     "title": "Pin-and-seal cell",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w02-pin-and-seal-cell_card.webp?v=559c0cc4"
+    },
+    {
+     "task": "pandaworks-w03-mixed-case-palletizing",
+     "title": "Mixed-case palletizing cell",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w03-mixed-case-palletizing_card.webp?v=85549354"
+    },
+    {
+     "task": "pandaworks-w04-tomato-harvest-and-pack",
+     "title": "Tomato harvest-and-pack cell",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w04-tomato-harvest-and-pack_card.webp?v=f874ef83"
+    },
+    {
+     "task": "pandaworks-w05-pallet-repair-nailing",
+     "title": "Pallet-repair nailing cell",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w05-pallet-repair-nailing_card.webp?v=9b66cee4"
+    },
+    {
+     "task": "pandaworks-w06-harness-clip-and-plug",
+     "title": "Wire-harness clip-and-plug cell",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w06-harness-clip-and-plug_card.webp?v=253372f6"
+    },
+    {
+     "task": "pandaworks-w07-machine-tending",
+     "title": "Machine-tending cell",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w07-machine-tending_card.webp?v=805fd7a4"
+    },
+    {
+     "task": "pandaworks-w08-griddle-station",
+     "title": "Griddle station",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w08-griddle-station_card.webp?v=ef923fef"
+    },
+    {
+     "task": "pandaworks-w09-order-picking-moving-totes",
+     "title": "Order picking from moving totes",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w09-order-picking-moving-totes_card.webp?v=5ffc423f"
+    },
+    {
+     "task": "pandaworks-w10-glass-rack-loading",
+     "title": "Glassware rack loading",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pandaworks-heldout/pandaworks-w10-glass-rack-loading_card.webp?v=a392da11"
+    }
+   ]
+  },
+  {
+   "id": "pc-assembly-bench-heldout",
+   "name": "PC Assembly Bench",
+   "code": "PCH",
+   "body": "bimanual",
+   "blurb": "Ten steps of building a PC and servicing a data-center rack.",
+   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "tasks": [
+    {
+     "id": "pc-assembly-bench-cpu-install",
+     "title": "Install a CPU and tower cooler",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-cpu-install.webp?v=4adacc91",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-cpu-install_card.webp?v=97a5def1",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "pc-assembly-bench-dc-lc-fiber-plug",
+     "title": "Plug in an LC fiber cable (data center)",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-dc-lc-fiber-plug.webp?v=fe65ea76",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-dc-lc-fiber-plug_card.webp?v=0a9a74da",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "pc-assembly-bench-dc-qsfp-insert",
+     "title": "Insert a QSFP transceiver (data center)",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-dc-qsfp-insert.webp?v=6f905a65",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-dc-qsfp-insert_card.webp?v=5e7d7716",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "pc-assembly-bench-dc-qsfp-remove",
+     "title": "Remove a QSFP transceiver (data center)",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-dc-qsfp-remove.webp?v=d9549315",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-dc-qsfp-remove_card.webp?v=9dcf3059",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "pc-assembly-bench-dc-qsfp-swap",
+     "title": "Swap a QSFP transceiver (data center)",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-dc-qsfp-swap.webp?v=4cd49a62",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-dc-qsfp-swap_card.webp?v=b7de1969",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "pc-assembly-bench-dc-server-push-in",
+     "title": "Push a server into its rack (data center)",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-dc-server-push-in.webp?v=ddae6740",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-dc-server-push-in_card.webp?v=dbb0a0f3",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "pc-assembly-bench-mobile-gpu-unboxing",
+     "title": "Unbox a graphics card (mobile robot)",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-mobile-gpu-unboxing.webp?v=00beca49",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-mobile-gpu-unboxing_card.webp?v=a87444f2",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "pc-assembly-bench-mobile-psu-install",
+     "title": "Install a power supply (mobile robot)",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-mobile-psu-install.webp?v=f7fd6c06",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-mobile-psu-install_card.webp?v=5b8a1bba",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "pc-assembly-bench-side-panel-off",
+     "title": "Take off a PC case's glass side panel",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-side-panel-off.webp?v=5e0f6612",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-side-panel-off_card.webp?v=001bab86",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "pc-assembly-bench-side-panel-on",
+     "title": "Put a PC case's glass side panel back on",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-side-panel-on.webp?v=23456da2",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-side-panel-on_card.webp?v=b2afc517",
+      "aspect": 1.6
+     }
+    }
+   ],
+   "preview": [
+    {
+     "task": "pc-assembly-bench-cpu-install",
+     "title": "Install a CPU and tower cooler",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-cpu-install_card.webp?v=97a5def1"
+    },
+    {
+     "task": "pc-assembly-bench-dc-lc-fiber-plug",
+     "title": "Plug in an LC fiber cable (data center)",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-dc-lc-fiber-plug_card.webp?v=0a9a74da"
+    },
+    {
+     "task": "pc-assembly-bench-dc-qsfp-insert",
+     "title": "Insert a QSFP transceiver (data center)",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-dc-qsfp-insert_card.webp?v=5e7d7716"
+    },
+    {
+     "task": "pc-assembly-bench-dc-qsfp-remove",
+     "title": "Remove a QSFP transceiver (data center)",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-dc-qsfp-remove_card.webp?v=9dcf3059"
+    },
+    {
+     "task": "pc-assembly-bench-dc-qsfp-swap",
+     "title": "Swap a QSFP transceiver (data center)",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-dc-qsfp-swap_card.webp?v=b7de1969"
+    },
+    {
+     "task": "pc-assembly-bench-dc-server-push-in",
+     "title": "Push a server into its rack (data center)",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-dc-server-push-in_card.webp?v=dbb0a0f3"
+    },
+    {
+     "task": "pc-assembly-bench-mobile-gpu-unboxing",
+     "title": "Unbox a graphics card (mobile robot)",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-mobile-gpu-unboxing_card.webp?v=a87444f2"
+    },
+    {
+     "task": "pc-assembly-bench-mobile-psu-install",
+     "title": "Install a power supply (mobile robot)",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-mobile-psu-install_card.webp?v=5b8a1bba"
+    },
+    {
+     "task": "pc-assembly-bench-side-panel-off",
+     "title": "Take off a PC case's glass side panel",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-side-panel-off_card.webp?v=001bab86"
+    },
+    {
+     "task": "pc-assembly-bench-side-panel-on",
+     "title": "Put a PC case's glass side panel back on",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/pc-assembly-bench-heldout/pc-assembly-bench-side-panel-on_card.webp?v=b2afc517"
+    }
+   ]
+  },
+  {
+   "id": "roboarc-heldout",
+   "name": "RoboARC",
+   "code": "ARH",
+   "body": "bimanual",
+   "blurb": "Nineteen puzzles and rope tasks for two-arm and one-arm robots.",
+   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "tasks": [
+    {
+     "id": "roboarc-balance-scale-n01",
+     "title": "Balance scale",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-balance-scale-n01.webp?v=ad40623a",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-balance-scale-n01_card.webp?v=67ad40ef",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "roboarc-blanket-flatten-s01",
+     "title": "Flatten a blanket"
+    },
+    {
+     "id": "roboarc-burr-disassembly-n01",
+     "title": "Take apart a six-piece burr",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-burr-disassembly-n01.webp?v=3b0f5451",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-burr-disassembly-n01_card.webp?v=523a80fc",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "roboarc-cast-coil-s01",
+     "title": "Cast Coil puzzle",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-cast-coil-s01.webp?v=bd499b76",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-cast-coil-s01_card.webp?v=721a8a40",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "roboarc-cast-keyhole-s01",
+     "title": "Cast Keyhole puzzle",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-cast-keyhole-s01.webp?v=1319a760",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-cast-keyhole-s01_card.webp?v=3fece015",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "roboarc-fiber-bundling-s01",
+     "title": "Fiber bundling",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-fiber-bundling-s01.webp?v=a93d9806",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-fiber-bundling-s01_card.webp?v=7b6d8178",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "roboarc-hedgehog-in-cage-s01",
+     "title": "Hedgehog in a cage puzzle",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-hedgehog-in-cage-s01.webp?v=80781dc7",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-hedgehog-in-cage-s01_card.webp?v=18c4de72",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "roboarc-hl-rethread-01",
+     "title": "Rethread a rope through eyelets",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-hl-rethread-01.webp?v=6c8b1428",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-hl-rethread-01_card.webp?v=6c05bb24",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "roboarc-hl-tackle-01",
+     "title": "Reeve a block and tackle",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-hl-tackle-01.webp?v=6f122195",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-hl-tackle-01_card.webp?v=7cb3f9b2",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "roboarc-horseshoe-ring-s01",
+     "title": "Horseshoe ring puzzle",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-horseshoe-ring-s01.webp?v=4b6e4128",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-horseshoe-ring-s01_card.webp?v=135b7d21",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "roboarc-interlocked-claws-s01",
+     "title": "Interlocked claws puzzle",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-interlocked-claws-s01.webp?v=b8c0560b",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-interlocked-claws-s01_card.webp?v=1df96e07",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "roboarc-knot-untying-s01",
+     "title": "Untie a knot",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-knot-untying-s01.webp?v=56352dbf",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-knot-untying-s01_card.webp?v=871a0d52",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "roboarc-puzzle-box-n01",
+     "title": "Secret puzzle box",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-puzzle-box-n01.webp?v=1440677b",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-puzzle-box-n01_card.webp?v=ccb0cad6",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "roboarc-ring-ladder-01",
+     "title": "Cord-and-ring ladder",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-ring-ladder-01.webp?v=7e08a104",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-ring-ladder-01_card.webp?v=141f440c",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "roboarc-ring-transfer-01",
+     "title": "Cord-and-ring transfer",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-ring-transfer-01.webp?v=a64e5bd3",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-ring-transfer-01_card.webp?v=bd98377f",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "roboarc-rope-threading-s01",
+     "title": "Thread a rope through grommets",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-rope-threading-s01.webp?v=b0f19022",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-rope-threading-s01_card.webp?v=a69e1a0a",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "roboarc-slotted-post-ring-s01",
+     "title": "Slotted post ring puzzle",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-slotted-post-ring-s01.webp?v=13123737",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-slotted-post-ring-s01_card.webp?v=a01054e7",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "roboarc-tangram-tray-n01",
+     "title": "Tangram tray",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-tangram-tray-n01.webp?v=9a759e56",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-tangram-tray-n01_card.webp?v=5fc193a8",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "roboarc-traffic-jam-n01",
+     "title": "Traffic jam sliding puzzle",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-traffic-jam-n01.webp?v=6f994a81",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-traffic-jam-n01_card.webp?v=a7fd557b",
+      "aspect": 1.6
+     }
+    }
+   ],
+   "preview": [
+    {
+     "task": "roboarc-balance-scale-n01",
+     "title": "Balance scale",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-balance-scale-n01_card.webp?v=67ad40ef"
+    },
+    {
+     "task": "roboarc-burr-disassembly-n01",
+     "title": "Take apart a six-piece burr",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-burr-disassembly-n01_card.webp?v=523a80fc"
+    },
+    {
+     "task": "roboarc-cast-coil-s01",
+     "title": "Cast Coil puzzle",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-cast-coil-s01_card.webp?v=721a8a40"
+    },
+    {
+     "task": "roboarc-cast-keyhole-s01",
+     "title": "Cast Keyhole puzzle",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-cast-keyhole-s01_card.webp?v=3fece015"
+    },
+    {
+     "task": "roboarc-fiber-bundling-s01",
+     "title": "Fiber bundling",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-fiber-bundling-s01_card.webp?v=7b6d8178"
+    },
+    {
+     "task": "roboarc-hedgehog-in-cage-s01",
+     "title": "Hedgehog in a cage puzzle",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-hedgehog-in-cage-s01_card.webp?v=18c4de72"
+    },
+    {
+     "task": "roboarc-hl-rethread-01",
+     "title": "Rethread a rope through eyelets",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-hl-rethread-01_card.webp?v=6c05bb24"
+    },
+    {
+     "task": "roboarc-hl-tackle-01",
+     "title": "Reeve a block and tackle",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-hl-tackle-01_card.webp?v=7cb3f9b2"
+    },
+    {
+     "task": "roboarc-horseshoe-ring-s01",
+     "title": "Horseshoe ring puzzle",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-horseshoe-ring-s01_card.webp?v=135b7d21"
+    },
+    {
+     "task": "roboarc-interlocked-claws-s01",
+     "title": "Interlocked claws puzzle",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-interlocked-claws-s01_card.webp?v=1df96e07"
+    },
+    {
+     "task": "roboarc-knot-untying-s01",
+     "title": "Untie a knot",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-knot-untying-s01_card.webp?v=871a0d52"
+    },
+    {
+     "task": "roboarc-puzzle-box-n01",
+     "title": "Secret puzzle box",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-puzzle-box-n01_card.webp?v=ccb0cad6"
+    },
+    {
+     "task": "roboarc-ring-ladder-01",
+     "title": "Cord-and-ring ladder",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-ring-ladder-01_card.webp?v=141f440c"
+    },
+    {
+     "task": "roboarc-ring-transfer-01",
+     "title": "Cord-and-ring transfer",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-ring-transfer-01_card.webp?v=bd98377f"
+    },
+    {
+     "task": "roboarc-rope-threading-s01",
+     "title": "Thread a rope through grommets",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-rope-threading-s01_card.webp?v=a69e1a0a"
+    },
+    {
+     "task": "roboarc-slotted-post-ring-s01",
+     "title": "Slotted post ring puzzle",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-slotted-post-ring-s01_card.webp?v=a01054e7"
+    },
+    {
+     "task": "roboarc-tangram-tray-n01",
+     "title": "Tangram tray",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-tangram-tray-n01_card.webp?v=5fc193a8"
+    },
+    {
+     "task": "roboarc-traffic-jam-n01",
+     "title": "Traffic jam sliding puzzle",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/roboarc-heldout/roboarc-traffic-jam-n01_card.webp?v=a7fd557b"
+    }
+   ]
+  },
+  {
+   "id": "robolab-heldout",
+   "name": "RoboLab",
+   "code": "RLH",
+   "body": "arm",
+   "blurb": "Five tabletop tasks for a Franka arm with dishes, cutlery and groceries.",
+   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "tasks": [
+    {
+     "id": "robolab-cutlery-sort",
+     "title": "Sort the cutlery",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robolab-heldout/robolab-cutlery-sort.webp?v=64bee490",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robolab-heldout/robolab-cutlery-sort_card.webp?v=c77f377e",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robolab-mug-rack",
+     "title": "Rack the mugs",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robolab-heldout/robolab-mug-rack.webp?v=de3b4c65",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robolab-heldout/robolab-mug-rack_card.webp?v=eaf55a87",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robolab-sauce-caddy",
+     "title": "Fill the sauce caddy",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robolab-heldout/robolab-sauce-caddy.webp?v=4b3b8a94",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robolab-heldout/robolab-sauce-caddy_card.webp?v=df7d2e16",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robolab-tote-swap",
+     "title": "Swap the contents of two totes",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robolab-heldout/robolab-tote-swap.webp?v=8db19693",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robolab-heldout/robolab-tote-swap_card.webp?v=cb73a4ef",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robolab-tuna-bottom",
+     "title": "Repack a tote in two layers",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robolab-heldout/robolab-tuna-bottom.webp?v=d35ded4f",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robolab-heldout/robolab-tuna-bottom_card.webp?v=81f59b54",
+      "aspect": 1.6
+     }
+    }
+   ],
+   "preview": [
+    {
+     "task": "robolab-mug-rack",
+     "title": "Rack the mugs",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robolab-heldout/robolab-mug-rack_card.webp?v=eaf55a87"
+    },
+    {
+     "task": "robolab-cutlery-sort",
+     "title": "Sort the cutlery",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robolab-heldout/robolab-cutlery-sort_card.webp?v=c77f377e"
+    },
+    {
+     "task": "robolab-sauce-caddy",
+     "title": "Fill the sauce caddy",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robolab-heldout/robolab-sauce-caddy_card.webp?v=df7d2e16"
+    },
+    {
+     "task": "robolab-tote-swap",
+     "title": "Swap the contents of two totes",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robolab-heldout/robolab-tote-swap_card.webp?v=cb73a4ef"
+    },
+    {
+     "task": "robolab-tuna-bottom",
+     "title": "Repack a tote in two layers",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robolab-heldout/robolab-tuna-bottom_card.webp?v=81f59b54"
+    }
+   ]
+  },
+  {
+   "id": "robopaint-heldout",
+   "name": "RoboPaint",
+   "code": "RPH",
+   "body": "arm",
+   "blurb": "Nineteen painting, drawing and calligraphy tasks for a robot arm.",
+   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "tasks": [
+    {
+     "id": "robopaint-acrylic-arearea",
+     "title": "Acrylic painting 1",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/acrylic.webp?v=84fd56e8",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/acrylic_card.webp?v=a8cda953",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robopaint-acrylic-ejiri",
+     "title": "Acrylic painting 2",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/acrylic.webp?v=84fd56e8",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/acrylic_card.webp?v=a8cda953",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robopaint-acrylic-nocturne",
+     "title": "Acrylic painting 3",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/acrylic.webp?v=84fd56e8",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/acrylic_card.webp?v=a8cda953",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robopaint-acrylic-wheatfield",
+     "title": "Acrylic painting 4",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/acrylic.webp?v=84fd56e8",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/acrylic_card.webp?v=a8cda953",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robopaint-baimiao-chojugiga",
+     "title": "Ink line drawing",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/ink-line.webp?v=2bdeb22c",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/ink-line_card.webp?v=c80f7390",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robopaint-caoshu-fuziguzhi",
+     "title": "Chinese calligraphy, cursive script 1",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy.webp?v=2bdeb22c",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy_card.webp?v=c80f7390",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robopaint-caoshu-kusuntie",
+     "title": "Chinese calligraphy, cursive script 2",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy.webp?v=2bdeb22c",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy_card.webp?v=c80f7390",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robopaint-caoshu-zhongqiutie",
+     "title": "Chinese calligraphy, cursive script 3",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy.webp?v=2bdeb22c",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy_card.webp?v=c80f7390",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robopaint-kaishu-jingtaohailang",
+     "title": "Chinese calligraphy, regular script",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy.webp?v=2bdeb22c",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy_card.webp?v=c80f7390",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robopaint-lettering-demands",
+     "title": "Pen lettering",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/pen-lettering.webp?v=e1c9f849",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/pen-lettering_card.webp?v=e41500cc",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robopaint-lishu-jiwurenye",
+     "title": "Chinese calligraphy, clerical script",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy.webp?v=2bdeb22c",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy_card.webp?v=c80f7390",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robopaint-nastaliq-ghafilmanishin",
+     "title": "Nastaʿlīq calligraphy",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/nastaliq.webp?v=e2b1a0f0",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/nastaliq_card.webp?v=e41500cc",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robopaint-oil-haywain",
+     "title": "Oil painting 1",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/oil.webp?v=acb6c779",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/oil_card.webp?v=8c69b37d",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robopaint-oil-redhat",
+     "title": "Oil painting 2",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/oil.webp?v=acb6c779",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/oil_card.webp?v=8c69b37d",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robopaint-reedpen-harvest",
+     "title": "Reed-pen drawing",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/reed-pen.webp?v=66fe5e55",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/reed-pen_card.webp?v=d0ebc4bc",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robopaint-xingshu-hanshitie",
+     "title": "Chinese calligraphy, running script 1",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy.webp?v=2bdeb22c",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy_card.webp?v=c80f7390",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robopaint-xingshu-jizhiwengao",
+     "title": "Chinese calligraphy, running script 2",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy.webp?v=2bdeb22c",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy_card.webp?v=c80f7390",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robopaint-xingshu-kuaixueshiqing",
+     "title": "Chinese calligraphy, running script 3",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy.webp?v=2bdeb22c",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy_card.webp?v=c80f7390",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robopaint-xingshu-xiang",
+     "title": "Chinese calligraphy, running script 4",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy.webp?v=2bdeb22c",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy_card.webp?v=c80f7390",
+      "aspect": 1.6
+     }
+    }
+   ],
+   "preview": [
+    {
+     "task": "robopaint-oil-haywain",
+     "title": "Oil painting 1",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/oil_card.webp?v=8c69b37d"
+    },
+    {
+     "task": "robopaint-acrylic-arearea",
+     "title": "Acrylic painting 1",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/acrylic_card.webp?v=a8cda953"
+    },
+    {
+     "task": "robopaint-acrylic-ejiri",
+     "title": "Acrylic painting 2",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/acrylic_card.webp?v=a8cda953"
+    },
+    {
+     "task": "robopaint-acrylic-nocturne",
+     "title": "Acrylic painting 3",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/acrylic_card.webp?v=a8cda953"
+    },
+    {
+     "task": "robopaint-acrylic-wheatfield",
+     "title": "Acrylic painting 4",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/acrylic_card.webp?v=a8cda953"
+    },
+    {
+     "task": "robopaint-baimiao-chojugiga",
+     "title": "Ink line drawing",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/ink-line_card.webp?v=c80f7390"
+    },
+    {
+     "task": "robopaint-caoshu-fuziguzhi",
+     "title": "Chinese calligraphy, cursive script 1",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy_card.webp?v=c80f7390"
+    },
+    {
+     "task": "robopaint-caoshu-kusuntie",
+     "title": "Chinese calligraphy, cursive script 2",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy_card.webp?v=c80f7390"
+    },
+    {
+     "task": "robopaint-caoshu-zhongqiutie",
+     "title": "Chinese calligraphy, cursive script 3",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy_card.webp?v=c80f7390"
+    },
+    {
+     "task": "robopaint-kaishu-jingtaohailang",
+     "title": "Chinese calligraphy, regular script",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy_card.webp?v=c80f7390"
+    },
+    {
+     "task": "robopaint-lettering-demands",
+     "title": "Pen lettering",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/pen-lettering_card.webp?v=e41500cc"
+    },
+    {
+     "task": "robopaint-lishu-jiwurenye",
+     "title": "Chinese calligraphy, clerical script",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy_card.webp?v=c80f7390"
+    },
+    {
+     "task": "robopaint-nastaliq-ghafilmanishin",
+     "title": "Nastaʿlīq calligraphy",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/nastaliq_card.webp?v=e41500cc"
+    },
+    {
+     "task": "robopaint-oil-redhat",
+     "title": "Oil painting 2",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/oil_card.webp?v=8c69b37d"
+    },
+    {
+     "task": "robopaint-reedpen-harvest",
+     "title": "Reed-pen drawing",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/reed-pen_card.webp?v=d0ebc4bc"
+    },
+    {
+     "task": "robopaint-xingshu-hanshitie",
+     "title": "Chinese calligraphy, running script 1",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy_card.webp?v=c80f7390"
+    },
+    {
+     "task": "robopaint-xingshu-jizhiwengao",
+     "title": "Chinese calligraphy, running script 2",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy_card.webp?v=c80f7390"
+    },
+    {
+     "task": "robopaint-xingshu-kuaixueshiqing",
+     "title": "Chinese calligraphy, running script 3",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy_card.webp?v=c80f7390"
+    },
+    {
+     "task": "robopaint-xingshu-xiang",
+     "title": "Chinese calligraphy, running script 4",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robopaint-heldout/chinese-calligraphy_card.webp?v=c80f7390"
+    }
+   ]
+  },
+  {
+   "id": "robowits-heldout",
+   "name": "RoboWits",
+   "code": "RWH",
+   "body": "bimanual",
+   "blurb": "Five two-arm tasks with household objects, from pouring to setting up a screen.",
+   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "tasks": [
+    {
+     "id": "robowits-basin-pour",
+     "title": "Pour from a basin",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robowits-heldout/robowits-basin-pour.webp?v=dbb3f97e",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robowits-heldout/robowits-basin-pour_card.webp?v=bcd31fdb",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robowits-display-stand",
+     "title": "Set up a display stand",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robowits-heldout/robowits-display-stand.webp?v=ff24dd21",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robowits-heldout/robowits-display-stand_card.webp?v=578f45a3",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robowits-nest-flip",
+     "title": "Flip a basin and nest the bowls",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robowits-heldout/robowits-nest-flip.webp?v=7b624dea",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robowits-heldout/robowits-nest-flip_card.webp?v=7db7cca6",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robowits-pour-three",
+     "title": "Pour into three bottles",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robowits-heldout/robowits-pour-three.webp?v=887c2270",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robowits-heldout/robowits-pour-three_card.webp?v=9f96d99d",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "robowits-three-leaf-screen",
+     "title": "Stand up a three-leaf screen",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robowits-heldout/robowits-three-leaf-screen.webp?v=e15efd1b",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robowits-heldout/robowits-three-leaf-screen_card.webp?v=5e53e670",
+      "aspect": 1.6
+     }
+    }
+   ],
+   "preview": [
+    {
+     "task": "robowits-basin-pour",
+     "title": "Pour from a basin",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robowits-heldout/robowits-basin-pour_card.webp?v=bcd31fdb"
+    },
+    {
+     "task": "robowits-display-stand",
+     "title": "Set up a display stand",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robowits-heldout/robowits-display-stand_card.webp?v=578f45a3"
+    },
+    {
+     "task": "robowits-nest-flip",
+     "title": "Flip a basin and nest the bowls",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robowits-heldout/robowits-nest-flip_card.webp?v=7db7cca6"
+    },
+    {
+     "task": "robowits-pour-three",
+     "title": "Pour into three bottles",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robowits-heldout/robowits-pour-three_card.webp?v=9f96d99d"
+    },
+    {
+     "task": "robowits-three-leaf-screen",
+     "title": "Stand up a three-leaf screen",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/robowits-heldout/robowits-three-leaf-screen_card.webp?v=5e53e670"
+    }
+   ]
+  },
+  {
+   "id": "splash-run-heldout",
+   "name": "Splash Run",
+   "code": "SRH",
+   "body": "humanoid",
+   "blurb": "Ten obstacle courses over water for a Unitree G1 humanoid.",
+   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "tasks": [
+    {
+     "id": "splash-run-conveyor-sprint",
+     "title": "Conveyor sprint",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-conveyor-sprint.webp?v=1262ea42",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-conveyor-sprint_card.webp?v=a70bf01c",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "splash-run-drum-bed",
+     "title": "Drum bed",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-drum-bed.webp?v=bf95c652",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-drum-bed_card.webp?v=af595c24",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "splash-run-pendulum-conveyor",
+     "title": "Pendulum conveyor",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-pendulum-conveyor.webp?v=7f3e0b32",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-pendulum-conveyor_card.webp?v=7fd602ba",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "splash-run-punch-wall",
+     "title": "Punch wall",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-punch-wall.webp?v=f1ebbe90",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-punch-wall_card.webp?v=4ae38f48",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "splash-run-seesaw",
+     "title": "Seesaw",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-seesaw.webp?v=d9e56eb2",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-seesaw_card.webp?v=ff752f91",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "splash-run-sliding-blocks",
+     "title": "Sliding blocks",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-sliding-blocks.webp?v=41a68c3f",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-sliding-blocks_card.webp?v=2d1778eb",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "splash-run-stepping-stones",
+     "title": "Stepping stones",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-stepping-stones.webp?v=370cb1b2",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-stepping-stones_card.webp?v=49df6fc2",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "splash-run-swing-ship",
+     "title": "Swing ship",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-swing-ship.webp?v=4b4a47ce",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-swing-ship_card.webp?v=3c6334f8",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "splash-run-swinging-stairs",
+     "title": "Swinging stairs",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-swinging-stairs.webp?v=16757b61",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-swinging-stairs_card.webp?v=d11a7559",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "splash-run-turntable",
+     "title": "Turntable",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-turntable.webp?v=95d2b8fc",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-turntable_card.webp?v=c3a167df",
+      "aspect": 1.6
+     }
+    }
+   ],
+   "preview": [
+    {
+     "task": "splash-run-conveyor-sprint",
+     "title": "Conveyor sprint",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-conveyor-sprint_card.webp?v=a70bf01c"
+    },
+    {
+     "task": "splash-run-drum-bed",
+     "title": "Drum bed",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-drum-bed_card.webp?v=af595c24"
+    },
+    {
+     "task": "splash-run-pendulum-conveyor",
+     "title": "Pendulum conveyor",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-pendulum-conveyor_card.webp?v=7fd602ba"
+    },
+    {
+     "task": "splash-run-punch-wall",
+     "title": "Punch wall",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-punch-wall_card.webp?v=4ae38f48"
+    },
+    {
+     "task": "splash-run-seesaw",
+     "title": "Seesaw",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-seesaw_card.webp?v=ff752f91"
+    },
+    {
+     "task": "splash-run-sliding-blocks",
+     "title": "Sliding blocks",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-sliding-blocks_card.webp?v=2d1778eb"
+    },
+    {
+     "task": "splash-run-stepping-stones",
+     "title": "Stepping stones",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-stepping-stones_card.webp?v=49df6fc2"
+    },
+    {
+     "task": "splash-run-swing-ship",
+     "title": "Swing ship",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-swing-ship_card.webp?v=3c6334f8"
+    },
+    {
+     "task": "splash-run-swinging-stairs",
+     "title": "Swinging stairs",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-swinging-stairs_card.webp?v=d11a7559"
+    },
+    {
+     "task": "splash-run-turntable",
+     "title": "Turntable",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/splash-run-heldout/splash-run-turntable_card.webp?v=c3a167df"
+    }
+   ]
+  },
+  {
+   "id": "stick-contests-heldout",
+   "name": "Stick Contests",
+   "code": "SCH",
+   "body": "arm",
+   "blurb": "Two building contests with sticks: a model bridge and a tower.",
+   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "tasks": [
+    {
+     "id": "stick-contests-bnl-bridge",
+     "title": "Model bridge (BNL rules)",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/stick-contests-heldout/stick-contests-bnl-bridge.webp?v=76d3ee8a",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/stick-contests-heldout/stick-contests-bnl-bridge_card.webp?v=b05cca2f",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "stick-contests-so-tower",
+     "title": "Tower (Science Olympiad rules)",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/stick-contests-heldout/stick-contests-so-tower.webp?v=a673888e",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/stick-contests-heldout/stick-contests-so-tower_card.webp?v=261e46db",
+      "aspect": 1.6
+     }
+    }
+   ],
+   "preview": [
+    {
+     "task": "stick-contests-bnl-bridge",
+     "title": "Model bridge (BNL rules)",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/stick-contests-heldout/stick-contests-bnl-bridge_card.webp?v=b05cca2f"
+    },
+    {
+     "task": "stick-contests-so-tower",
+     "title": "Tower (Science Olympiad rules)",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/stick-contests-heldout/stick-contests-so-tower_card.webp?v=261e46db"
+    }
+   ]
+  },
+  {
+   "id": "workstations-heldout",
+   "name": "Workstations",
+   "code": "WSH",
+   "body": "arm",
+   "blurb": "Eleven workshop tasks for one or two Franka Panda arms.",
+   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "tasks": [
+    {
+     "id": "workstations-t02-four-jaw-chuck-centering",
+     "title": "Four-jaw chuck centering",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t02-four-jaw-chuck-centering.webp?v=7120f09e",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t02-four-jaw-chuck-centering_card.webp?v=89506bcd",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "workstations-t03-double-blank-separation",
+     "title": "Double-blank separation",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t03-double-blank-separation.webp?v=38a1fccb",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t03-double-blank-separation_card.webp?v=5ce8e1e0",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "workstations-t05-bracket-straightening",
+     "title": "Bracket straightening",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t05-bracket-straightening.webp?v=7ccc5b7f",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t05-bracket-straightening_card.webp?v=7daa6a6c",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "workstations-t06-two-mirror-beam-alignment",
+     "title": "Two-mirror beam alignment",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t06-two-mirror-beam-alignment.webp?v=754463ec",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t06-two-mirror-beam-alignment_card.webp?v=59e1acb8",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "workstations-t07-bimanual-pillowcase-dressing",
+     "title": "Bimanual pillowcase dressing",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t07-bimanual-pillowcase-dressing.webp?v=d631f51a",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t07-bimanual-pillowcase-dressing_card.webp?v=4432b6d2",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "workstations-t08-cabinet-elbow-pipe-removal",
+     "title": "Cabinet elbow-pipe removal",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t08-cabinet-elbow-pipe-removal.webp?v=06d64674",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t08-cabinet-elbow-pipe-removal_card.webp?v=f1b2d54e",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "workstations-t09-return-spring-rehook",
+     "title": "Return spring re-hook behind a guard",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t09-return-spring-rehook.webp?v=3d5c1f63",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t09-return-spring-rehook_card.webp?v=6c5d7cc5",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "workstations-t10-snap-lock-carton-erection",
+     "title": "Snap-lock carton erection",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t10-snap-lock-carton-erection.webp?v=6bb3ae0c",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t10-snap-lock-carton-erection_card.webp?v=eb6c97f0",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "workstations-t12-shaft-endplay-shimming",
+     "title": "Shaft endplay shimming",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t12-shaft-endplay-shimming.webp?v=ee596bac",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t12-shaft-endplay-shimming_card.webp?v=dda9ae30",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "workstations-t13-eccentric-load-lift-balancing",
+     "title": "Eccentric load lift balancing",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t13-eccentric-load-lift-balancing.webp?v=78f3caaa",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t13-eccentric-load-lift-balancing_card.webp?v=bda43694",
+      "aspect": 1.6
+     }
+    },
+    {
+     "id": "workstations-t16-zipper-lining-jam-recovery",
+     "title": "Zipper lining-jam recovery",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t16-zipper-lining-jam-recovery.webp?v=743dfaa8",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t16-zipper-lining-jam-recovery_card.webp?v=035c5e4d",
+      "aspect": 1.6
+     }
+    }
+   ],
+   "preview": [
+    {
+     "task": "workstations-t02-four-jaw-chuck-centering",
+     "title": "Four-jaw chuck centering",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t02-four-jaw-chuck-centering_card.webp?v=89506bcd"
+    },
+    {
+     "task": "workstations-t03-double-blank-separation",
+     "title": "Double-blank separation",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t03-double-blank-separation_card.webp?v=5ce8e1e0"
+    },
+    {
+     "task": "workstations-t05-bracket-straightening",
+     "title": "Bracket straightening",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t05-bracket-straightening_card.webp?v=7daa6a6c"
+    },
+    {
+     "task": "workstations-t06-two-mirror-beam-alignment",
+     "title": "Two-mirror beam alignment",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t06-two-mirror-beam-alignment_card.webp?v=59e1acb8"
+    },
+    {
+     "task": "workstations-t07-bimanual-pillowcase-dressing",
+     "title": "Bimanual pillowcase dressing",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t07-bimanual-pillowcase-dressing_card.webp?v=4432b6d2"
+    },
+    {
+     "task": "workstations-t08-cabinet-elbow-pipe-removal",
+     "title": "Cabinet elbow-pipe removal",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t08-cabinet-elbow-pipe-removal_card.webp?v=f1b2d54e"
+    },
+    {
+     "task": "workstations-t09-return-spring-rehook",
+     "title": "Return spring re-hook behind a guard",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t09-return-spring-rehook_card.webp?v=6c5d7cc5"
+    },
+    {
+     "task": "workstations-t10-snap-lock-carton-erection",
+     "title": "Snap-lock carton erection",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t10-snap-lock-carton-erection_card.webp?v=eb6c97f0"
+    },
+    {
+     "task": "workstations-t12-shaft-endplay-shimming",
+     "title": "Shaft endplay shimming",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t12-shaft-endplay-shimming_card.webp?v=dda9ae30"
+    },
+    {
+     "task": "workstations-t13-eccentric-load-lift-balancing",
+     "title": "Eccentric load lift balancing",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t13-eccentric-load-lift-balancing_card.webp?v=bda43694"
+    },
+    {
+     "task": "workstations-t16-zipper-lining-jam-recovery",
+     "title": "Zipper lining-jam recovery",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/workstations-heldout/workstations-t16-zipper-lining-jam-recovery_card.webp?v=035c5e4d"
+    }
+   ]
+  }
+ ]
+}
