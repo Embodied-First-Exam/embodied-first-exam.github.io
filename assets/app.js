@@ -89,10 +89,11 @@ const loadExam = () => (examData ??= getJSON('data/exam.json').then((ex) => { fo
 const loadTasks = () => (taskData ??= getJSON('data/tasks.json'));
 /** The real-world suites (data/realworld.json, edited by hand; `make data` leaves it alone): tasks set up on real robots, each
  *  suite with the fields of an exam.json suite and its tasks (`tasks`) with those of a tasks.json task, plus `twin` (the
- *  simulated task), `setup` (from the task's SOP, the panel's Setup section), media `note`, `caption` and `card` (the picture
- *  on the cards, where the panel's is the SOP's wide overview pair), `origin_label` (the Origin line) and `results_note` (in place of the results;
+ *  simulated task), `setup` (from the task's SOP, the panel's Setup section), media `note` and `card` (the picture on the
+ *  task's card: its SOP layout), `teaser` (the suite's cover: a real-robot clip, or its simulation twin's video),
+ *  `origin_label` (the Origin line) and `results_note` (in place of the results;
  *  without it the suite page has no Results section) (owner, 2026-12-05: a Real-world group on the Suites page,
- *  in the suites' own layout). A suite's counts, bodies, previews and real-robot videos follow from its tasks, so a new task
+ *  in the suites' own layout). A suite's counts, bodies and previews follow from its tasks, so a new task
  *  with its video is one entry of its suite's `tasks`, and a new suite one entry of `suites`. Added to the exam's suites only
  *  on the Suites page and on their own suite pages: the exam's totals, the leaderboard, the Tasks page and the home page
  *  stay as they are. */
@@ -108,8 +109,8 @@ async function realWorld(ex) {
     return { ...s, real: true, tasks, bodies, instances: tasks.length, task_dirs: tasks.reduce((n, t) => n + (t.modes?.length || 1), 0),
       preview: s.preview || [...shown, ...tasks.filter((t) => t.media?.poster && !t.media.video)]
         .map((t) => ({ task: t.id, title: t.title, poster: t.media.card || t.media.poster, video: t.media.video })),
-      real_robot: [...(s.real_robot || []), ...shown.filter((t) => t.media.caption)
-        .map((t) => ({ video: t.media.video, poster: t.media.poster, aspect: t.media.aspect, caption: t.media.caption }))] };
+      // no On a real robot section on a real-world suite's page (owner, 2026-12-05): its videos are in the task panels
+      real_robot: [] };
   }).sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
   ex.suites.push(...list);
   for (const s of list) ex._suites[s.id] = s;
