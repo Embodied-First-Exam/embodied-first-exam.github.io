@@ -200,9 +200,9 @@
 <meta property="og:title" content="From Simulation to a Real Robot: Three RoboDojo Tasks, Two Agents">
 <meta property="og:description" content="GPT-6.2 Astra and Claude Fable 5.2 solve three RoboDojo tasks in simulation, then try each three times on a real two-arm robot: results task by task.">
 <meta property="og:url" content="https://www.embodied-first-exam.ai/blogs/real-robot-trials/">
-<meta property="og:image" content="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_8x.jpg?v=8c0c89a9">
+<meta property="og:image" content="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_32x_hd.jpg?v=ff0b2939">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_8x.jpg?v=8c0c89a9">
+<meta name="twitter:image" content="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_32x_hd.jpg?v=ff0b2939">
 <meta name="twitter:site" content="@ManlingLi_">
 <meta name="twitter:creator" content="@ManlingLi_">
 <meta name="twitter:title" content="From Simulation to a Real Robot: Three RoboDojo Tasks, Two Agents">
@@ -274,8 +274,11 @@
            episode (figure data-fig="solved-<task>"; if no agent solved the task, a clip of one episode); then one h3 per
            finding. An h3 is a plain statement of the finding that a reader understands on its own; its first sentence
            states the claim, the rest gives the evidence, quotes, figures and clips from this task's episodes. Clips are
-           720x360 at 12 fps (top camera left, wrist cameras right), H.264 with faststart, with a poster, uploaded to
-           site/blog/real-robot-trials/ on HF; each caption gives agent, task, solved or failed, time range, speed-up and cameras.
+           rendered from the episode log by its timestamps at 960x480, 30 fps (top camera 640x480 left, wrist cameras
+           320x240 right), usually at 32x, H.264 High CRF 20 with faststart, with a poster, uploaded to site/blog/real-robot-trials/
+           on HF under new names (add only); videos have controls. Each caption gives agent, task, solved or failed, time range,
+           speed-up, clip length and cameras. Check every frame for people before publishing (blank the strip in front of the
+           table if needed).
         3. Add the task's rows to the table of every episode in the appendix, and a nested list to the outline.
         4. Add a bullet to "What we found" if the task has a finding a reader should see first, tagged with the task.
         5. If more agents are added, add one row per agent in the leaderboard and in each task's results table.
@@ -387,8 +390,8 @@
 
     <figure class="fig">
       <div class="fig-body" data-fig="solved-ttt">
-        <p class="fig-cap"><span class="fc-t">A solved tic-tac-toe episode.</span> GPT-6.2 Astra, the whole episode (3,033 s) at 16× speed, the episode with the 23-minute hold described below. Top camera on the left, wrist cameras on the right.</p>
-        <div class="pimg"><video data-auto preload="none" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_16x.jpg?v=291f9f4e" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_16x.mp4?v=ccfdfcd4"></video></div>
+        <p class="fig-cap"><span class="fc-t">A solved tic-tac-toe episode.</span> GPT-6.2 Astra, the whole episode (3,033 s) at 32× speed, a 95-second clip, the episode with the 23-minute hold described below. Top camera on the left, wrist cameras on the right; the strip in front of the table is blanked.</p>
+        <div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_32x_hd.jpg?v=68cff8ca" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_32x_hd.mp4?v=dbb98cd9"></video></div>
       </div>
     </figure>
 
@@ -402,8 +405,8 @@
     </figure>
     <figure class="fig">
       <div class="fig-body" data-fig="fail-ttt">
-        <p class="fig-cap"><span class="fc-t">Both grippers close on the rings and come up empty.</span> Claude Fable 5.2, tic-tac-toe, failed episode, 696 to 816 s at 4× speed. Top camera on the left, wrist cameras on the right.</p>
-        <div class="pimg"><video data-auto preload="none" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_fail_4x.jpg?v=7149d4bf" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_fail_4x.mp4?v=6b2d8d3a"></video></div>
+        <p class="fig-cap"><span class="fc-t">Both grippers close on the rings and come up empty.</span> Claude Fable 5.2, tic-tac-toe, failed episode, 696 to 816 s at 4× speed, a 30-second clip. Top camera on the left, wrist cameras on the right.</p>
+        <div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_fail_4x_hd.jpg?v=96f9408e" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_fail_4x_hd.mp4?v=79db75a1"></video></div>
       </div>
     </figure>
 
@@ -435,8 +438,8 @@
     <p>On this robot, the box that limits each gripper splits the board: only the right arm reaches the right column, and the left arm reaches the left and centre columns. The plan is consistent with that split. It rests on the belief that a row of crosses would end the game, which the success check does not require.</p>
     <figure class="fig">
       <div class="fig-body" data-fig="hold">
-        <p class="fig-cap"><span class="fc-t">The left gripper holds one ring while the right arm keeps trying.</span> GPT-6.2 Astra, tic-tac-toe, 1,140 to 2,540 s at 16× speed. Top camera on the left, wrist cameras on the right.</p>
-        <div class="pimg"><video data-auto preload="none" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/hold_16x.jpg?v=8b6fd4e0" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/hold_16x.mp4?v=f479c628"></video></div>
+        <p class="fig-cap"><span class="fc-t">The left gripper holds one ring while the right arm keeps trying.</span> GPT-6.2 Astra, tic-tac-toe, 1,140 to 2,540 s at 32× speed, a 44-second clip. Top camera on the left, wrist cameras on the right; the strip in front of the table is blanked.</p>
+        <div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/hold_32x_hd.jpg?v=41b88231" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/hold_32x_hd.mp4?v=1f123099"></video></div>
       </div>
     </figure>
 
@@ -483,8 +486,8 @@
 
     <figure class="fig">
       <div class="fig-body" data-fig="solved-cover">
-        <p class="fig-cap"><span class="fc-t">A solved cover-blocks episode.</span> Claude Fable 5.2, the whole episode (1,855 s) at 8× speed. Top camera on the left, wrist cameras on the right.</p>
-        <div class="pimg"><video data-auto preload="none" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_8x.jpg?v=8c0c89a9" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_8x.mp4?v=9797a592"></video></div>
+        <p class="fig-cap"><span class="fc-t">A solved cover-blocks episode.</span> Claude Fable 5.2, the whole episode (1,855 s) at 32× speed, a 58-second clip. Top camera on the left, wrist cameras on the right.</p>
+        <div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_32x_hd.jpg?v=ff0b2939" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_32x_hd.mp4?v=ed35775a"></video></div>
       </div>
     </figure>
 
@@ -495,8 +498,8 @@
     <p>Each agent failed one cover-blocks episode. Fable tips the middle cup early and never picks it up again. Astra drops a cup and never covers the right block. Both agents then give up. Because the scene cannot be reset, each slip carries into the rest of the episode. In the failed Astra episode, 120 of its 293 steps are lookups in its own command log, about 920 seconds of waiting for the model, and none of them moves the robot.</p>
     <figure class="fig">
       <div class="fig-body" data-fig="fail-cover">
-        <p class="fig-cap"><span class="fc-t">The middle cup slips out of the right gripper.</span> Claude Fable 5.2, cover blocks, failed episode, 470 to 620 s at 6× speed. The right wrist camera loses the cup at about 505 s, and near the end the left wrist camera shows it lying on its side. Top camera on the left, wrist cameras on the right.</p>
-        <div class="pimg"><video data-auto preload="none" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_fail_6x.jpg?v=04b8930a" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_fail_6x.mp4?v=5ddd4397"></video></div>
+        <p class="fig-cap"><span class="fc-t">The middle cup slips out of the right gripper.</span> Claude Fable 5.2, cover blocks, failed episode, 570 to 810 s at 32× speed, an 8-second clip. The right wrist camera loses the cup at about 630 s, and from about 707 s the left wrist camera shows it lying on its side. Top camera on the left, wrist cameras on the right.</p>
+        <div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_fail_32x_hd.jpg?v=6ee3978e" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_fail_32x_hd.mp4?v=f2c752b5"></video></div>
       </div>
     </figure>
 
@@ -525,8 +528,8 @@
 
     <figure class="fig">
       <div class="fig-body" data-fig="solved-pusht">
-        <p class="fig-cap"><span class="fc-t">The solved push-T episode.</span> GPT-6.2 Astra, the whole episode (600 s) at 8× speed. Top camera on the left, wrist cameras on the right.</p>
-        <div class="pimg"><video data-auto preload="none" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_8x.jpg?v=0b895722" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_8x.mp4?v=c7e4165e"></video></div>
+        <p class="fig-cap"><span class="fc-t">The solved push-T episode.</span> GPT-6.2 Astra, the whole episode (600 s) at 32× speed, a 19-second clip. Top camera on the left, wrist cameras on the right.</p>
+        <div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_32x_hd.jpg?v=8206c915" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_32x_hd.mp4?v=37fa1be0"></video></div>
       </div>
     </figure>
 
@@ -546,8 +549,8 @@
     </figure>
     <figure class="fig">
       <div class="fig-body" data-fig="fail-pusht">
-        <p class="fig-cap"><span class="fc-t">The block carried by its stem.</span> Claude Fable 5.2, push-T, failed episode, 425 to 535 s at 4× speed. The left gripper holds the T-shaped block by its stem above the pad. Top camera on the left, wrist cameras on the right.</p>
-        <div class="pimg"><video data-auto preload="none" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_fail_4x.jpg?v=3cd1d71e" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_fail_4x.mp4?v=ce3ebd39"></video></div>
+        <p class="fig-cap"><span class="fc-t">The block carried by its stem.</span> Claude Fable 5.2, push-T, failed episode, 420 to 660 s at 32× speed, an 8-second clip. The left gripper holds the T-shaped block by its stem above the pad. Top camera on the left, wrist cameras on the right.</p>
+        <div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_fail_32x_hd.jpg?v=1cb4e246" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_fail_32x_hd.mp4?v=275103a9"></video></div>
       </div>
     </figure>
     <p>The simulated instruction says to push the block “without lifting it”, and raising it by more than about a centimetre ends the simulated episode at once. There, both agents push the block onto the pad.</p>
