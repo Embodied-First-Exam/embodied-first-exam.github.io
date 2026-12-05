@@ -1,6 +1,6 @@
 // The Embodied First Exam's pages: one module for all of them; body[data-page] says which page this is.
 // Data: data/exam.json (suites, runs, the taxonomy, the leaderboard's scores per setting) and data/tasks.json (every task with its
-// results), refreshed by scripts/export.py. Pictures and videos are on HF (the public dataset's site/ folder, see
+// results), refreshed by scripts/export.py; data/realworld.json (the real-world suites, edited by hand: realWorld). Pictures and videos are on HF (the public dataset's site/ folder, see
 // scripts/media.py): the data names them by their full address, the site's own ones here as media/<path> (= site/<path>).
 // Pages are taken from the site root, which is worked out from where this file is served (assets/app.js), so the site
 // works at any address.
@@ -87,6 +87,34 @@ const loadExam = () => (examData ??= getJSON('data/exam.json').then((ex) => { fo
   for (const id of ex.leaderboard?.shared?.core_off || []) CORE_OFF.add(id);
   for (const id of ex.leaderboard?.shared?.updating || []) UPDATING.add(id); Object.assign(TASK_ALIAS, ex.task_alias || {}); return ex; }));
 const loadTasks = () => (taskData ??= getJSON('data/tasks.json'));
+/** The real-world suites (data/realworld.json, edited by hand; `make data` leaves it alone): tasks set up on real robots, each
+ *  suite with the fields of an exam.json suite and its tasks (`tasks`) with those of a tasks.json task, plus `twin` (the
+ *  simulated task), `setup` (from the task's SOP, the panel's Setup section), media `note`, `caption` and `card` (the picture
+ *  on the cards, where the panel's is the SOP's wide overview pair), `origin_label` (the Origin line) and `results_note` (in place of the results;
+ *  without it the suite page has no Results section) (owner, 2026-12-05: a Real-world group on the Suites page,
+ *  in the suites' own layout). A suite's counts, bodies, previews and real-robot videos follow from its tasks, so a new task
+ *  with its video is one entry of its suite's `tasks`, and a new suite one entry of `suites`. Added to the exam's suites only
+ *  on the Suites page and on their own suite pages: the exam's totals, the leaderboard, the Tasks page and the home page
+ *  stay as they are. */
+async function realWorld(ex) {
+  if (ex._real) return ex._real;
+  let d = {};
+  try { d = await getJSON('data/realworld.json'); } catch (e) { console.warn('realworld', e); }
+  const list = (d.suites || []).filter((s) => s?.id && !ex._suites[s.id]).map((s) => {
+    const tasks = (s.tasks || []).map((t) => ({ ...t, suite: s.id, body: t.body || s.body }));
+    const shown = tasks.filter((t) => t.media?.video);
+    const bodies = {};
+    for (const t of tasks) bodies[t.body] = (bodies[t.body] || 0) + 1;
+    return { ...s, real: true, tasks, bodies, instances: tasks.length, task_dirs: tasks.reduce((n, t) => n + (t.modes?.length || 1), 0),
+      preview: s.preview || [...shown, ...tasks.filter((t) => t.media?.poster && !t.media.video)]
+        .map((t) => ({ task: t.id, title: t.title, poster: t.media.card || t.media.poster, video: t.media.video })),
+      real_robot: [...(s.real_robot || []), ...shown.filter((t) => t.media.caption)
+        .map((t) => ({ video: t.media.video, poster: t.media.poster, aspect: t.media.aspect, caption: t.media.caption }))] };
+  }).sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+  ex.suites.push(...list);
+  for (const s of list) ex._suites[s.id] = s;
+  return (ex._real = list);
+}
 
 /* ------------------------------------------------------------------------------------------- page chrome */
 
@@ -495,7 +523,7 @@ function suiteCard(ex, s) {
   const robot = s.robots?.[0]?.name || '';
   const more = (s.robots?.length || 0) > 1 ? ` and ${s.robots.length - 1} more` : '';
   return `<a class="suite-card" href="${exam('suite/')}${s.id}/">
-    <div class="media">${cover ? poster(cover, cropFor(s.id, cover.task)) : `<div class="placeholder-art"><span>${esc(s.code)}</span><small>no pictures yet</small></div>`}${hoverVideo(s, cropFor(s.id, cover?.task))}${releaseTag(s)}</div>
+    <div class="media">${cover ? poster(cover, cropFor(s.id, cover.task)) : `<div class="placeholder-art"><span>${esc(s.code)}</span>${s.real ? '' : '<small>no pictures yet</small>'}</div>`}${hoverVideo(s, cropFor(s.id, cover?.task))}${releaseTag(s)}</div>
     <div class="body"><h4>${esc(s.name)}${nameTag(s)}</h4><p>${esc(s.blurb || '')}</p>
       <div class="meta">${tasksTests(s.instances, s.task_dirs)} · ${s.robots_label ? esc(s.robots_label) : `${esc(robot)}${more}`}</div></div></a>`;
 }
@@ -528,10 +556,12 @@ function suitesGrid(el, ex, filter = {}) {
   reveal(el);
 }
 
-/** The suites in two groups, each with its heading (owner, 2026-10-19): the exam team's own (isOurs), then the rest;
+/** The suites in two groups, each with its heading (owner, 2026-10-19): the exam team's own (isOurs), then the rest, and
+ *  the real-world suites (realWorld) as a third group where they are loaded;
  *  the order inside a group is the one prepare() gave. An empty group is left out. */
 function suiteGroups(list) {
-  return [['EFE Suites', list.filter((s) => isOurs(s))], ['Existing Suites', list.filter((s) => !isOurs(s))]].filter(([, l]) => l.length);
+  return [['EFE Suites', list.filter((s) => isOurs(s) && !s.real)], ['Existing Suites', list.filter((s) => !isOurs(s) && !s.real)],
+    ['Real-world Suites', list.filter((s) => s.real)]].filter(([, l]) => l.length);   // real-world suites: realWorld
 }
 const groupHead = (title, n) => `<h3 class="sg-head">${title}<small>${n} suite${n === 1 ? '' : 's'}</small></h3>`;
 
@@ -612,7 +642,7 @@ function taskCard(ex, t, runs) {
   const s = ex._suites[t.suite];
   const crop = cropFor(t.suite, t.id);
   return `<button class="task-card" data-task="${esc(t.suite)}/${esc(t.id)}">
-    <div class="media">${t.media?.poster ? poster(t.media, crop) : `<div class="placeholder-art">${esc(s?.code || '')}</div>`}${s ? codeMark(s) : ''}${t.media?.still ? '<span class="still">scene</span>' : ''}${t.set === 'core' ? '<span class="core-mark" title="In the core set: the leaderboard counts this task">Core</span>' : ''}${hasRuns(t) ? '<span class="watch-mark" title="Agents sat this task: open it to watch a run step by step">▶ run</span>' : ''}</div>
+    <div class="media">${t.media?.poster ? poster(t.media.card ? { poster: t.media.card } : t.media, crop) : `<div class="placeholder-art">${esc(s?.code || '')}</div>`}${s ? codeMark(s) : ''}${t.media?.still ? '<span class="still">scene</span>' : ''}${t.set === 'core' ? '<span class="core-mark" title="In the core set: the leaderboard counts this task">Core</span>' : ''}${hasRuns(t) ? '<span class="watch-mark" title="Agents sat this task: open it to watch a run step by step">▶ run</span>' : ''}</div>
     <div class="body"><h4>${esc(t.title)}</h4>${t.code ? `<span class="t-code">${esc(t.code)}</span>` : ''}
       ${runs.length && resultOf(t) !== 'unrun' ? `<div class="res">${dots(ex, t, runs)}</div>` : ''}</div></button>`;
 }
@@ -747,9 +777,9 @@ function openTask(ex, t, runs) {
   const s = ex._suites[t.suite] || {};
   const m = t.media || {};
   let media = '';
-  if (m.video) media = `<div class="media"><video src="${esc(site(m.video))}" ${m.poster ? `poster="${esc(site(m.poster))}"` : ''} controls muted loop autoplay playsinline></video><span class="note">demo</span></div>`;
+  if (m.video) media = `<div class="media"><video src="${esc(site(m.video))}" ${m.poster ? `poster="${esc(site(m.poster))}"` : ''} controls muted loop autoplay playsinline></video><span class="note">${esc(m.note || 'demo')}</span></div>`;
   else if (m.watch) media = `<div class="media">${m.poster ? `<img src="${esc(site(m.poster))}" alt="">` : ''}<span class="note"><a href="${esc(m.watch)}" target="_blank" rel="noopener">watch the official demo ↗</a></span></div>`;
-  else if (m.poster) media = `<div class="media"><img src="${esc(site(m.poster))}" alt=""><span class="note">${m.still ? 'the scene the task starts from' : 'preview'}</span></div>`;
+  else if (m.poster) media = `<div class="media"><img src="${esc(site(m.poster))}" alt=""><span class="note">${esc(m.note || (m.still ? 'the scene the task starts from' : 'preview'))}</span></div>`;
   const allRuns = [...ex.runs.filter((r) => t.results?.[r.id]),
     ...(ex.unranked_runs || []).filter((r) => t.results?.[r.id]).map((r) => ({ ...r, unranked: true }))];
   // one row per model, as the ranked rows: its maker's mark, then each mode's verdict, standard in ink, privileged grey hatched
@@ -768,7 +798,10 @@ function openTask(ex, t, runs) {
   const facts = [
     ['Suite', `${codeMark(s)} <a class="link" href="${exam('suite/')}${s.id}/">${esc(s.name)}</a>`],
     ['Robot', esc((s.robots || []).find((r) => r.id === t.robot)?.name || t.robot || '')],
-    ['Modes', (t.modes || []).map((x) => `<span class="pill ${MK[x]}">${x}</span>`).join(' ')],
+    // a real-world task's simulated twin (realWorld): its suite and task, opened on that suite's page
+    ['Simulation twin', t.twin?.task ? (() => { const [ts] = t.twin.task.split('/'), x = ex._suites[ts];
+      return `${x ? codeMark(x) + ' ' : ''}<a class="link" href="${exam('suite/')}${esc(ts)}/?task=${encodeURIComponent(t.twin.task)}">${esc(t.twin.title || t.twin.task)}</a>${x ? ` · ${esc(x.name)}` : ''}`; })() : ''],
+    ['Modes', (t.modes || []).map((x) => `<span class="pill ${MK[x] || ''}">${esc(x)}</span>`).join(' ')],
     ['Reference solution', esc({ full: 'Full: the oracle solves it', partial: 'Partial: the oracle reaches part of the goal', none: 'None: solvability shown in human review' }[t.oracle] || '')],
     ['Agent time', t.budget_min ? `${t.budget_min} min per attempt` : ''],
     ['Family', `<span class="mono">${esc(t.family || '')}</span>`],
@@ -784,6 +817,7 @@ function openTask(ex, t, runs) {
     <div id="drawer-atlas"></div>
     ${res ? `<h3>Results</h3><div class="lbh-task" style="--ncol:${cols.length}"><div class="lbh-res lbh-rh"><span></span><span>Model</span>${cols.map((m) => `<span><i class="sw ${RK[m]}"></i>${{ standard: 'Standard', 'realtime': 'Realtime', privileged: 'Privileged' }[m]}</span>`).join('')}</div>${res}</div>` : ''}
     ${allRuns.some((r) => t.results[r.id]?.s?.r) ? '<p class="board-foot">A standard trial marked with resets ran with resets allowed. It is reported apart and counts in no ranking (protocol §4.5).</p>' : ''}
+    ${t.setup ? `<h3>Setup <small>(from the task's SOP)</small></h3><p class="sentence setup" style="margin:0">${prose(t.setup)}</p>` : ''}
     <h3>About the task</h3><table class="facts-table"><tbody>${facts.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>
     <div id="drawer-related"></div>
     <div class="link-list" id="drawer-links"><a class="btn small" href="${exam('suite/')}${s.id}/">More from ${esc(s.name)} <span class="arr">→</span></a></div>`;
@@ -830,7 +864,7 @@ function resultOf(t) {
 }
 
 function taskBrowser(el, ex, tasks, opts = {}) {
-  const runs = boardRuns(ex);
+  const runs = opts.runs || boardRuns(ex);   // opts.runs: [] for a real-world suite's tasks
   drawerShell();
   if (runs.length && !$('.dots-key', el.parentElement)) el.insertAdjacentHTML('beforebegin', dotsKey());
   const index = new Map(tasks.map((t) => [`${t.suite}/${t.id}`, t]));
@@ -853,7 +887,7 @@ function taskBrowser(el, ex, tasks, opts = {}) {
   // a suite's own list (owner, 2026-11-19): Core or All tasks, and the tasks one model was run on, with its counts
   const ranOn = (t, id) => Object.values(t.results?.[id] || {}).filter((c) => GRADED.has(scored(c))).length;
   let sf = null;
-  if (opts.suite) {
+  if (opts.suite && runs.length) {
     const nCore = tasks.filter((t) => t.set === 'core').length;
     const nTests = tasks.reduce((n, t) => n + (t.modes?.length || 0), 0);
     const ranOf = (r) => tasks.reduce((n, t) => n + ranOn(t, r.id), 0);
@@ -1888,7 +1922,7 @@ function gallery(el, ex) {
   if (!el) return;
   const item = (s) => {
     const cover = coverOf(s), demo = demoOf(s), crop = cropFor(s.id, cover?.task);
-    const img = cover ? `<img src="${esc(site(cover.poster))}" alt="" loading="lazy" decoding="async"${crop ? ` class="${crop}"` : ''}>` : `<div class="placeholder-art"><span>${esc(s.code)}</span><small>no pictures yet</small></div>`;
+    const img = cover ? `<img src="${esc(site(cover.poster))}" alt="" loading="lazy" decoding="async"${crop ? ` class="${crop}"` : ''}>` : `<div class="placeholder-art"><span>${esc(s.code)}</span>${s.real ? '' : '<small>no pictures yet</small>'}</div>`;
     return `<a class="g-item" href="${exam('suite/')}${esc(s.id)}/" data-suite="${esc(s.id)}" aria-haspopup="dialog"><div class="img">${img}${hoverVideo(s, crop)}${releaseTag(s)}</div><b>${esc(s.name)}${nameTag(s)}</b>
       <span>${int(s.instances)} tasks · ${esc(bodyLabel(ex, s))}</span></a>`;
   };
@@ -1950,7 +1984,7 @@ function suiteDialog(ex, s, opener) {
   const ext = [['Paper', L.paper], ['Website', L.website || L.project_page || L.project || L.site], ['Code', L.repository]]
     .filter(([, v]) => v).map(([label, v]) => `<a class="btn small" href="${esc(v)}" target="_blank" rel="noopener">${label} ↗</a>`).join('');
   const media = demo ? `<video src="${esc(site(demo.video))}"${demo.poster ? ` poster="${esc(site(demo.poster))}"` : ''} muted loop playsinline controls${still ? ' preload="metadata"' : ' autoplay'}${crop ? ` class="${crop}"` : ''}></video>`
-    : cover ? poster(cover, crop) : `<div class="placeholder-art"><span>${esc(s.code)}</span><small>no pictures yet</small></div>`;
+    : cover ? poster(cover, crop) : `<div class="placeholder-art"><span>${esc(s.code)}</span>${s.real ? '' : '<small>no pictures yet</small>'}</div>`;
   const robots = (s.robots || []).map((r) => r.name).filter(Boolean);
   // the numbers big; the robots and the simulator (its name, without the notes in brackets) as text beside them
   const nums = [[int(s.instances), `task${s.instances === 1 ? '' : 's'}`], [int(s.task_dirs), `test${s.task_dirs === 1 ? '' : 's'}`],
@@ -2105,6 +2139,7 @@ async function leaderboardPage(ex) {
 }
 
 async function suitesPage(ex) {
+  await realWorld(ex);
   const chips = $('#suite-filter');
   const bodies = BODY_ORDER.filter((b) => ex.suites.some((s) => s.body === b));
   chips.innerHTML = `<button class="chip on" data-b="">All</button>${bodies.map((b) => `<button class="chip" data-b="${b}">${esc(ex.bodies?.[b] || b)}</button>`).join('')}
@@ -2168,6 +2203,7 @@ function suiteResults(el, ex, tasks, s = {}) {
 }
 
 async function suitePage(ex) {
+  await realWorld(ex);
   const s = ex._suites[Q.get('id') || document.body.dataset.suite] || ranked(ex)[0];
   document.title = `${s.name} · Embodied First Exam`;
   { // search results show about 160 characters: cut the blurb at a word, never mid-word
@@ -2180,12 +2216,14 @@ async function suitePage(ex) {
   const L = s.links || {};
   const ic = (n) => `<svg class="lk-ic" viewBox="0 0 24 24" aria-hidden="true">${FF_ICONS[n]}</svg>`;
   const ext = [['Paper', L.paper, ic('doc')], ['Website', L.website || L.project_page || L.project || L.site, '<svg class="lk-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z"/></svg>'],
-    ['Code', L.repository, `<span class="lk-gh" aria-hidden="true">${GITHUB}</span>`], ['Dataset', L.dataset], ['Docs', L.documentation],
+    ['Code', L.repository, `<span class="lk-gh" aria-hidden="true">${GITHUB}</span>`], ['Blog post', L.blog], ['Dataset', L.dataset], ['Docs', L.documentation],
     ['Challenge', L.challenge], ['Upstream leaderboard', L.leaderboard]]
-    .filter(([, v]) => v).map(([label, v, icon]) => `<a class="btn small lk" href="${esc(v)}" target="_blank" rel="noopener">${icon || ''}${label} ↗</a>`).join('');
+    // a page of this site (a real-world suite's blog post) opens here, the others in a new tab
+    .filter(([, v]) => v).map(([label, v, icon]) => (/^https?:/.test(v) ? `<a class="btn small lk" href="${esc(v)}" target="_blank" rel="noopener">${icon || ''}${label} ↗</a>`
+      : `<a class="btn small lk" href="${esc(exam(v))}">${icon || ''}${label} <span class="arr">→</span></a>`)).join('');
   const robots = (s.robots || []).map((r) => esc(r.name)).join(', ');
   const facts = [
-    ['Origin', isOurs(s) ? 'built by the exam’s team, released with the exam' : s.origin === 'ours' ? 'built by the lab' : `adapted from the upstream benchmark${s.edition ? ` (${esc(s.edition)})` : ''}`],
+    ['Origin', s.origin_label ? esc(s.origin_label) : isOurs(s) ? 'built by the exam’s team, released with the exam' : s.origin === 'ours' ? 'built by the lab' : `adapted from the upstream benchmark${s.edition ? ` (${esc(s.edition)})` : ''}`],
     ['Simulator', esc(s.simulator || '')], ['Robot', robots],
     ['Tasks', tasksTests(s.instances, s.task_dirs)],   // tasks, then tests; no count per mode (owners, 2026-10-18/19)
     ['Agent time', (s.budgets_min || []).map((b) => `${b} min`).join(', ')],
@@ -2193,7 +2231,7 @@ async function suitePage(ex) {
   $('#suite-head').innerHTML = `
     <div class="suite-hero">
       <div>
-        <p class="kicker">${codeMark(s)} &nbsp;${s.example ? 'example task' : 'a suite of the exam'} · ${esc(bodyLabel(ex, s))}</p>
+        <p class="kicker">${codeMark(s)} &nbsp;${s.example ? 'example task' : s.real ? 'a real-world suite' : 'a suite of the exam'} · ${esc(bodyLabel(ex, s))}</p>
         <h1 style="margin:10px 0 0;font:800 clamp(40px,5.6vw,76px)/.95 var(--display);letter-spacing:-.035em">${esc(s.name)}${nameTag(s)}</h1>
         <p class="lead" style="margin:16px 0 0;font-size:18px;color:var(--ink-2)">${esc(s.blurb || '')}</p>
         <p class="desc">${prose(s.description || '')}</p>
@@ -2204,10 +2242,24 @@ async function suitePage(ex) {
         <table class="facts-table" style="margin-top:16px"><tbody>${facts.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table></div>
     </div>`;
   realRobot($('#real-robot'), s.real_robot);
-  const tasks = (await loadTasks()).filter((t) => t.suite === s.id);
+  const tasks = s.real ? s.tasks : (await loadTasks()).filter((t) => t.suite === s.id);
   $('#suite-tasks-count').textContent = tasksTests(tasks.length, tasks.reduce((n, t) => n + (t.modes?.length || 0), 0));
-  suiteResults($('#suite-results'), ex, tasks, s);
-  taskBrowser($('#tasks'), ex, tasks, { suite: s.id });
+  if (s.results_note) resultsNote($('#suite-results'), s.results_note);
+  else if (s.real) {   // a real-world suite without a note has no Results section; the sections after it move up a number
+    $('#suite-results')?.closest('.section')?.remove();
+    $$('main .sec-index').forEach((x, i) => { x.textContent = String(i + 1).padStart(2, '0'); });
+  } else suiteResults($('#suite-results'), ex, tasks, s);
+  // the Results heading's link to the leaderboard only for a suite with results there (a real-world suite has none)
+  if (!tasks.some(hasRuns)) $('#suite-results')?.closest('.section')?.querySelector('.sec-aside')?.remove();
+  // a real-world suite's tasks have no squares: no ranked model sat them (realWorld)
+  taskBrowser($('#tasks'), ex, tasks, { suite: s.id, runs: s.real ? [] : undefined });
+}
+
+/** A suite's note in place of its results (a real-world suite, realWorld: `results_note` {text, tag, label, link}), with a
+ *  link in the style of the pages' analysis pill. */
+function resultsNote(el, n) {
+  if (!el) return;
+  el.innerHTML = `<p class="sr-read">${esc(n.text || '')}</p>${n.link ? `<a class="post-pill" href="${esc(exam(n.link))}">${n.tag ? `<span class="hn-tag">${esc(n.tag)}</span>` : ''}<span class="pp-q">${esc(n.label || 'Read more')}</span><span class="arr">→</span></a>` : ''}`;
 }
 
 /** A suite's prompt versions under its description (exam.json suites[].prompts; owner, 2026-11-20: RoboDojo): a short

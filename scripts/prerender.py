@@ -8,7 +8,8 @@ and writes the content of each element it filled back into the page file, betwee
 In the browser app.js still runs as before and draws the same elements again from the current data.
 
 It also writes one page per suite, suite/<id>/index.html, from the template suite/index.html (body data-suite="<id>"),
-so every suite has its own address with its own title, description and tasks. suite/?id=<id> forwards there.
+so every suite has its own address with its own title, description and tasks. suite/?id=<id> forwards there. The
+real-world suites of data/realworld.json get theirs the same way.
 
 Run it after every change to data/ or to the pages: `make release` runs stamp, then this, then check.
 Needs Playwright for Python (`pip install playwright`) and Google Chrome; without Chrome, `playwright install chromium`.
@@ -193,6 +194,10 @@ def main() -> int:
         return 1
     ex = json.loads((ROOT / "data/exam.json").read_text(encoding="utf-8"))
     suite_ids = [s["id"] for s in ex.get("suites", [])]
+    # the real-world suites (data/realworld.json, edited by hand) have their own pages too
+    rw = ROOT / "data/realworld.json"
+    if rw.is_file():
+        suite_ids += [s["id"] for s in json.loads(rw.read_text(encoding="utf-8")).get("suites", []) if s.get("id") not in suite_ids]
     template = (ROOT / "suite/index.html").read_text(encoding="utf-8")
     # 1. one page per suite, from the template (the old ones first removed, so a dropped suite leaves no page behind)
     for d in (ROOT / "suite").iterdir():

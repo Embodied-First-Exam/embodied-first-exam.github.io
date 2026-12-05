@@ -76,7 +76,7 @@ def listing(prefix: str = PREFIX) -> dict[str, tuple[int, str]]:
 def referenced(root: Path) -> dict[str, str]:
     """Every media file the site uses: path under site/ -> the version the data or the pages name ('' if none)."""
     refs: dict[str, str] = {}
-    for name in ("exam.json", "tasks.json"):
+    for name in ("exam.json", "tasks.json", "realworld.json"):   # realworld.json: the real-world suites, edited by hand
         f = root / "data" / name
         if f.is_file():
             for m in re.findall(r'"(' + re.escape(URL) + r'[^"]+)"', f.read_text(encoding="utf-8")):
