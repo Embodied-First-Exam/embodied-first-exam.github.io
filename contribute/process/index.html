@@ -214,14 +214,15 @@
     <h3>Original tasks, kept as a hidden set</h3>
     <p>We would be grateful if contributed suites were original. These tasks will be used as a hidden set: they will not appear in any public dataset or paper, and models cannot find them on the web, so they measure what models can actually do. Public datasets are crawled regularly by model developers, so results on them may not reflect real ability. For this reason, we are unable to accept public datasets at this time.</p>
 
-    <h3>Manual review</h3>
-    <p>After a suite is submitted, we will review it by hand and decide whether to accept it, decline it, or ask for revisions. The review uses two criteria models, GPT-6 Astra (high) and Claude Opus 5.5 (high), which may be updated as new models are released. We look at four points:</p>
+    <h3>Three criteria</h3>
+    <p>After a suite is submitted, we review it by hand and accept it, decline it, or ask for revisions. We run frontier models on its tasks, and a task should be:</p>
     <ol>
-      <li><strong>Challenging:</strong> at least one criteria model has a success rate below about 10% in the Standard setting.</li>
-      <li><strong>Valid:</strong> at least one criteria model has a success rate above about 50% in the Privileged setting.</li>
-      <li><strong>Meaningful:</strong> we review each task by hand, based on the task videos and reference outputs you provide.</li>
-      <li><strong>Quantity:</strong> each data contributor contributes one suite of at least 30 tasks.</li>
+      <li><strong>Challenging:</strong> today’s best coding agents rarely solve it, judged by frontier models’ success rate in standard mode.</li>
+      <li><strong>Valid:</strong> the task can be solved. A reference solution passes the verifier, the program that checks success; for most tasks this is an oracle solution. A frontier model can usually solve it in privileged mode, which removes the difficulty of perception and of the robot’s interface. Privileged mode may allow magical actions, such as attaching an object to the gripper or teleporting it, and give the agent extra information. A task without an oracle needs a successful run as evidence and a closer human review.</li>
+      <li><strong>Meaningful:</strong> human experts watch the videos of the task being completed, with the reference outputs you provide, and confirm that the task tests the intended skill and that success in it would count as success on a real robot.</li>
     </ol>
+    <p>As a current guide, not a hard cutoff: a frontier model succeeds less than 10% of the time in standard mode and more than 50% of the time in privileged mode. None of the three criteria has a strict numeric gate; we weigh them task by task.</p>
+    <p>A proposal for a new suite usually comes with about 10 tasks. Each data contributor contributes one suite of at least 30 tasks.</p>
 
     <p>If you have any questions about these criteria, or would like to discuss task ideas before starting, please feel free to contact us at <a href="mailto:embodiedfirstexam@gmail.com">embodiedfirstexam@gmail.com</a>. Thank you again for your support.</p>
 </article>

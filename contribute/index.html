@@ -66,7 +66,7 @@
       <div class="propose-mail route frame">
         <span class="ic" data-icon="layers" aria-hidden="true"></span>
         <h3>Integrate tasks</h3>
-        <p>Add a single task or a whole benchmark suite: frozen scenes, a program that decides success and, where there is one, a reference solution. <a class="link" href="#criteria">What a suite needs</a>.</p>
+        <p>Add a single task or a whole benchmark suite: tasks that are challenging, valid and meaningful, each with a program that decides success. <a class="link" href="#criteria">What a task needs</a>.</p>
         <a class="btn primary" href="mailto:embodiedfirstexam@gmail.com?subject=Task%20integration">Get in touch by e-mail <span class="arr">→</span></a>
       </div>
       <div class="propose-mail route frame">
@@ -81,16 +81,14 @@
 
   <section class="section" id="criteria">
     <div class="head reveal">
-      <h2>What a suite needs</h2>
+      <h2>What a task needs</h2>
     </div>
     <ul class="needs reveal">
-      <li><span class="ic" data-icon="shield" aria-hidden="true"></span><b>Verifiable</b><span>A program decides success, with no learned judge.</span></li>
-      <li><span class="ic" data-icon="target" aria-hidden="true"></span><b>Solvable</b><span>For every family, one answer the verifier marks 1.</span></li>
-      <li><span class="ic" data-icon="podium" aria-hidden="true"></span><b>Difficult</b><span>Hard for today’s code agents, for a robotic reason.</span></li>
-      <li><span class="ic" data-icon="replay" aria-hidden="true"></span><b>Reproducible</b><span>A frozen scene that replays bit for bit.</span></li>
-      <li><span class="ic" data-icon="sandbox" aria-hidden="true"></span><b>Isolatable</b><span>Marked in its own sandbox from the answer alone.</span></li>
-      <li><span class="ic" data-icon="nokey" aria-hidden="true"></span><b>Scrubbable</b><span>Reference solutions kept out of the agent’s reach.</span></li>
+      <li><span class="ic" data-icon="podium" aria-hidden="true"></span><b>Challenging</b><span>Frontier models rarely solve it in standard mode.</span></li>
+      <li><span class="ic" data-icon="target" aria-hidden="true"></span><b>Valid</b><span>A reference solution passes the verifier, and frontier models can solve it in privileged mode.</span></li>
+      <li><span class="ic" data-icon="review" aria-hidden="true"></span><b>Meaningful</b><span>Experts watch the videos and confirm it tests a real skill.</span></li>
     </ul>
+    <p class="note reveal">As a current guide, not a hard cutoff: a frontier model succeeds less than 10% of the time in standard mode and more than 50% of the time in privileged mode, which removes the difficulty of perception and of the robot’s interface and may allow magical actions, such as attaching an object to the gripper. No criterion has a strict numeric gate; the review weighs them task by task. A proposal for a new suite usually comes with about 10 tasks. <a href="/contribute/process/">How a suite is reviewed</a>.</p>
   </section>
 
   <section class="section" id="process">
@@ -99,9 +97,9 @@
     </div>
     <ol class="journey reveal">
       <li><b>Propose</b><span>E-mail a short proposal.</span><span class="chips"><i>proposal-approved</i></span></li>
-      <li><b>Build</b><span>Two tests per task, each a task folder, from a generator.</span><span class="chips"><i>-privileged</i><i>-standard</i></span></li>
-      <li><b>Self-check</b><span>Run the checks the reviewers will run.</span><span class="chips"><i>run_all.sh</i><i>oracle = 1</i><i>nop = 0</i><i>2 replays</i></span></li>
-      <li><b>Review</b><span>A maintainer, a cheat trial and a model trial.</span><span class="chips"><i>cheat trial</i><i>human review</i></span></li>
+      <li><b>Build</b><span>One task folder per mode, from your own generator.</span><span class="chips"><i>-privileged</i><i>-standard</i></span></li>
+      <li><b>Self-check</b><span>Run the checks the reviewers will run.</span><span class="chips"><i>run_all.sh</i><i>oracle = 1</i><i>nop = 0</i></span></li>
+      <li><b>Review</b><span>Frontier-model runs, a cheat trial, and experts watching the videos.</span><span class="chips"><i>success rate</i><i>expert review</i></span></li>
       <li><b>Merge</b><span>Base images published, the suite added to the site.</span><span class="chips"><i>eai-&lt;name&gt;</i></span></li>
       <li><b>On the board</b><span>Its tests join the exam’s evaluations.</span><span class="chips"><i>both modes</i><i>every log</i></span></li>
     </ol>
