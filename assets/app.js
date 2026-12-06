@@ -578,7 +578,7 @@ function suitesGrid(el, ex, filter = {}) {
  *  the order inside a group is the one prepare() gave. An empty group is left out. */
 function suiteGroups(list) {
   return [['EFE Suites', list.filter((s) => isOurs(s) && !s.real)], ['Existing Suites', list.filter((s) => !isOurs(s) && !s.real)],
-    ['Real-world Suites', list.filter((s) => s.real && !s.heldout)],   // real-world suites: realWorld
+    ['Real-robot Suites', list.filter((s) => s.real && !s.heldout)],   // real-robot suites: realWorld
     ['Held-out Suites', list.filter((s) => s.heldout)]].filter(([, l]) => l.length);   // held-out suites: realWorld, data/heldout.json
 }
 const groupHead = (title, n) => `<h3 class="sg-head">${title}<small>${n} suite${n === 1 ? '' : 's'}</small></h3>`;
@@ -2258,7 +2258,7 @@ async function suitePage(ex) {
   $('#suite-head').innerHTML = `
     <div class="suite-hero">
       <div>
-        <p class="kicker">${s.code ? `${codeMark(s)} &nbsp;` : ''}${s.example ? 'example task' : s.heldout ? 'a held-out suite' : s.real ? 'a real-world suite' : 'a suite of the exam'} · ${esc(bodyLabel(ex, s))}</p>
+        <p class="kicker">${s.code ? `${codeMark(s)} &nbsp;` : ''}${s.example ? 'example task' : s.heldout ? 'a held-out suite' : s.real ? 'a real-robot suite' : 'a suite of the exam'} · ${esc(bodyLabel(ex, s))}</p>
         <h1 style="margin:10px 0 0;font:800 clamp(40px,5.6vw,76px)/.95 var(--display);letter-spacing:-.035em">${esc(s.name)}${nameTag(s)}</h1>
         <p class="lead" style="margin:16px 0 0;font-size:18px;color:var(--ink-2)">${esc(s.blurb || '')}</p>
         <p class="desc">${prose(s.description || '')}</p>
