@@ -309,14 +309,14 @@
            Each clip sits in div.vlog with a div.steplog beside it (data-steps: steps/<episode>.json from the episode log,
            data-t0 and data-t1: the clip's window in episode seconds, data-x: its speed-up); stepLogs() in
            assets/blog-post.js fills it. The step JSON keeps the command, the agent's note and the first sentence of the
-           provider's reasoning summary; check its text for people's names, hostnames, paths and accounts (xDoF, who ran the experiments, is credited in the lede and in Acknowledgements). Check every frame for people before publishing (blank the strip in front of the
+           provider's reasoning summary; check its text for people's names, hostnames, paths and accounts (our partner xDoF is credited in the lede). Check every frame for people before publishing (blank the strip in front of the
            table if needed).
         3. Add the task's rows to the table of every episode in the appendix, and a nested list to the outline.
         4. Add a bullet to "What we found" if the task has a finding a reader should see first, tagged with the task.
         5. If more agents are added, add one row per agent in the leaderboard and in each task's results table.
       Keep n stated (episodes per agent and task), and keep the text free of rankings of agents.
     -->
-    <p class="lede">The <a href="../agentic-robotics-benchmark/">Embodied First Exam</a> tests agents on robot tasks in simulation, and we have now added real-robot experiments to see what changes on hardware. Together with our partner <a href="https://www.xdof.ai/">xDoF</a>, we carry out the real-robot evaluation: we set up three RoboDojo tasks on a real two-arm robot. GPT-6.2 Astra and Claude Fable 5.2 each solve these three tasks in simulation, and each agent tried each task three times on the real robot.</p>
+    <p class="lede">We have now added real-robot experiments to see what changes on hardware. Together with our partner <a href="https://www.xdof.ai/">xDoF</a>, we carry out the real-robot evaluation: we set up three RoboDojo tasks on a real two-arm robot. GPT-6.2 Astra and Claude Fable 5.2 each solve these three tasks in simulation, and each agent tried each task three times on the real robot.</p>
 
     <p class="wwf-label" id="leaderboard">Leaderboard: real-robot episodes solved</p>
     <div class="tscroll lb-wrap"><table class="fst lb">
@@ -629,9 +629,6 @@
       </table></div>
       <p><b>Limitations.</b> The trials cover three tasks, one real robot and two agents, with three real episodes per agent and task and one simulated run per agent and task. They show failure modes and do not rank the agents. On the real robot the models act through commands that set gripper positions and receive a one-sentence task, while in simulation they write programs and receive the full instruction, so no single difference between the two results can be assigned to the change of world alone. Failures are marked by hand from the recordings, and a lift is judged by eye. The reasoning we quote is the summary that each model provider returns.</p>
     </details>
-
-    <h2 id="acknowledgements" data-short="Acknowledgements">Acknowledgements</h2>
-    <p>We truly appreciate our partner <a href="https://www.xdof.ai/">xDoF</a> for carrying out the real-robot evaluation together with us.</p>
   </article>
 </main>
 <div id="footer" data-pre><!--pre:footer--><footer class="footer"><div class="footer-grid">
