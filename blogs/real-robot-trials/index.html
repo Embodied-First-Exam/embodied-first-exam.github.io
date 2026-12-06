@@ -350,7 +350,7 @@
     </table></div>
     <p class="ctl-p">Next to each clip below, a list shows the agent’s steps from the episode log: the command, the note the agent wrote with it, and, where the provider returned a reasoning summary for that step, its first sentence. The current step is highlighted while the clip plays; click a step to jump to it.</p>
 
-    <details class="more" id="setup">
+    <details class="more" id="setup" open>
       <summary>How the real-robot trials work</summary>
       <p><b>The robot.</b> Two arms with parallel grippers share one rail. One camera looks down at the table and one camera sits on each wrist.</p>
       <p><b>How the agent acts.</b> The agent works in steps. In each step the model is called once and returns one command: move the two grippers to new positions and orientations, in one move or a sequence of up to four moves and gripper commands, open or close them, replay earlier camera frames, or look up its own earlier commands. The robot carries out the command and the model gets new camera images. An episode ends when the agent declares the task done, when it gives up, or after one hour, and the hour includes the time the model spends thinking.</p>
