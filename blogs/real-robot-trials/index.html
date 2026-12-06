@@ -309,14 +309,14 @@
            Each clip sits in div.vlog with a div.steplog beside it (data-steps: steps/<episode>.json from the episode log,
            data-t0 and data-t1: the clip's window in episode seconds, data-x: its speed-up); stepLogs() in
            assets/blog-post.js fills it. The step JSON keeps the command, the agent's note and the first sentence of the
-           provider's reasoning summary; check its text for people's names, hostnames, paths and accounts (our partner xDoF is credited in the lede). Check every frame for people before publishing (blank the strip in front of the
+           provider's reasoning summary; check its text for people's names, hostnames, paths and accounts (our partner xDoF is credited in the lede and in Acknowledgements). Check every frame for people before publishing (blank the strip in front of the
            table if needed).
         3. Add the task's rows to the table of every episode in the appendix, and a nested list to the outline.
         4. Add a bullet to "What we found" if the task has a finding a reader should see first, tagged with the task.
         5. If more agents are added, add one row per agent in the leaderboard and in each task's results table.
       Keep n stated (episodes per agent and task), and keep the text free of rankings of agents.
     -->
-    <p class="lede">We have added <a href="../../suites/">real-robot suites</a> to the Embodied First Exam and completed our first batch of real-robot experiments, to see what changes when agents move from simulation to hardware. Together with our partner <a href="https://www.xdof.ai/">xDoF</a>, we carry out the real-robot evaluation: this batch covers three tasks from the <a href="../../suite/robodojo-real/">RoboDojo</a> real-robot suite on a real two-arm robot. GPT-6.2 Astra and Claude Fable 5.2 each solve these three tasks in simulation, and each agent tried each task three times on the real robot.</p>
+    <p class="lede">We have added <a href="../../suites/">real-robot suites</a> to the Embodied First Exam, and together with our partner <a href="https://www.xdof.ai/">xDoF</a> we have completed our first batch of real-robot experiments, to see what changes when agents move from simulation to hardware. This batch covers three tasks from our <a href="../../suite/robodojo-real/">RoboDojo</a> real-robot suite, which we set up on a real two-arm robot. GPT-6.2 Astra and Claude Fable 5.2 each solve these three tasks in simulation, and each agent tried each task three times on the real robot.</p>
 
     <p class="wwf-label" id="leaderboard">Leaderboard: real-robot episodes solved</p>
     <div class="tscroll lb-wrap"><table class="fst lb">
@@ -355,7 +355,7 @@
       <p><b>The robot.</b> Two arms with parallel grippers share one rail. One camera looks down at the table and one camera sits on each wrist.</p>
       <p><b>How the agent acts.</b> The agent works in steps. In each step the model is called once and returns one command: move the two grippers to new positions and orientations, in one move or a sequence of up to four moves and gripper commands, open or close them, replay earlier camera frames, or look up its own earlier commands. The robot carries out the command and the model gets new camera images. An episode ends when the agent declares the task done, when it gives up, or after one hour, and the hour includes the time the model spends thinking.</p>
       <p><b>The safety layer.</b> Each gripper must stay inside a box in front of its own arm, and the fingertips must stay just above the table. The safety layer refused 27 of Astra’s moves and 15 of Fable’s over the 18 episodes. Its messages name the limit and a legal alternative, given as the gripper’s position x, y, z and its tilt angles roll, pitch and yaw, for example “Nearest legal point is (0.408, -0.280, 0.120)” or “The same point is reachable with pitch +0.00 if you resend the same x, y, z, roll and yaw.” The agents usually corrected the move in the next step.</p>
-      <p><b>Grading.</b> People graded each episode from its recordings. They marked each completed subtask and each failure, such as a dropped object, a lifted block, or a failed grasp, in which the gripper closes without holding the object.</p>
+      <p><b>Grading.</b> We graded each episode from its recordings. We marked each completed subtask and each failure, such as a dropped object, a lifted block, or a failed grasp, in which the gripper closes without holding the object.</p>
       <p><b>What differs from the simulated runs.</b> The simulated runs use the exam’s Standard Setting, which follows real-robot constraints: the agent sees only camera images and joint readings, and it cannot reset the scene. In simulation, each model runs inside a coding agent (GPT-6.2 Astra in Codex, Claude Fable 5.2 in Claude Code). It writes programs that move the simulated robot, receives a full instruction that states the rules of the task, and the robot waits while the model thinks. On the real robot, the same models are called directly with the robot’s commands, the task text is RoboDojo’s one-sentence task, and the clock runs while the model thinks. A difference between the simulated and the real result therefore combines three changes: the world, the way the agent acts, and the task text.</p>
       <div class="tscroll"><table class="fst tx">
         <thead><tr><th></th><th>Simulation</th><th>Real robot</th></tr></thead>
@@ -629,6 +629,9 @@
       </table></div>
       <p><b>Limitations.</b> The trials cover three tasks, one real robot and two agents, with three real episodes per agent and task and one simulated run per agent and task. They show failure modes and do not rank the agents. On the real robot the models act through commands that set gripper positions and receive a one-sentence task, while in simulation they write programs and receive the full instruction, so no single difference between the two results can be assigned to the change of world alone. Failures are marked by hand from the recordings, and a lift is judged by eye. The reasoning we quote is the summary that each model provider returns.</p>
     </details>
+
+    <h2 id="acknowledgements" data-short="Acknowledgements">Acknowledgements</h2>
+    <p>We truly appreciate our partner <a href="https://www.xdof.ai/">xDoF</a>, with whom we ran these real-robot experiments.</p>
   </article>
 </main>
 <div id="footer" data-pre><!--pre:footer--><footer class="footer"><div class="footer-grid">
