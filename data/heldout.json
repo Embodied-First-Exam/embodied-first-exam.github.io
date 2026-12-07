@@ -29,7 +29,12 @@
     },
     {
      "id": "behavior-restore-the-rusty-tool-case",
-     "title": "Restore the rusty tool case"
+     "title": "Restore the rusty tool case",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/behavior-1k-heldout/behavior-restore-the-rusty-tool-case.webp?v=2928afff",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/behavior-1k-heldout/behavior-restore-the-rusty-tool-case_card.webp?v=36a17abb",
+      "aspect": 1.6
+     }
     },
     {
      "id": "behavior-serve-it-hot",
@@ -42,7 +47,12 @@
     },
     {
      "id": "behavior-two-lunch-kits",
-     "title": "Pack two lunch kits"
+     "title": "Pack two lunch kits",
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/behavior-1k-heldout/behavior-two-lunch-kits.webp?v=5b293052",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/behavior-1k-heldout/behavior-two-lunch-kits_card.webp?v=4f7a9c41",
+      "aspect": 1.6
+     }
     }
    ],
    "preview": [
@@ -57,9 +67,19 @@
      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/behavior-1k-heldout/behavior-pantry-blockers_card.webp?v=9a99c833"
     },
     {
+     "task": "behavior-restore-the-rusty-tool-case",
+     "title": "Restore the rusty tool case",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/behavior-1k-heldout/behavior-restore-the-rusty-tool-case_card.webp?v=36a17abb"
+    },
+    {
      "task": "behavior-serve-it-hot",
      "title": "Serve it hot",
      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/behavior-1k-heldout/behavior-serve-it-hot_card.webp?v=a722790d"
+    },
+    {
+     "task": "behavior-two-lunch-kits",
+     "title": "Pack two lunch kits",
+     "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/heldout/behavior-1k-heldout/behavior-two-lunch-kits_card.webp?v=4f7a9c41"
     }
    ]
   },
