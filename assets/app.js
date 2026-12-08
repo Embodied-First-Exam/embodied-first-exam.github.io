@@ -2261,7 +2261,7 @@ async function suitePage(ex) {
         <p class="kicker">${s.code ? `${codeMark(s)} &nbsp;` : ''}${s.example ? 'example task' : s.heldout ? 'a held-out suite' : s.real ? 'a real-robot suite' : 'a suite of the exam'} · ${esc(bodyLabel(ex, s))}</p>
         <h1 style="margin:10px 0 0;font:800 clamp(40px,5.6vw,76px)/.95 var(--display);letter-spacing:-.035em">${esc(s.name)}${nameTag(s)}</h1>
         <p class="lead" style="margin:16px 0 0;font-size:18px;color:var(--ink-2)">${esc(s.blurb || '')}</p>
-        <p class="desc">${prose(s.description || '')}</p>
+        <p class="desc">${prose(s.description || '')}</p>${s.about ? `<p class="desc">${aboutText(s.about)}</p>` : ''}
         ${suitePrompts(s.prompts)}
         ${ext ? `<div class="link-list">${ext}</div>` : ''}
       </div>
@@ -2296,6 +2296,10 @@ function resultsNote(el, n) {
  *  example if it has one (`example`: {title, text, note}; owner, 2026-11-26: RoboDojo's Hang Mugs instruction under each
  *  version), then one task's three prompts, collapsed. */
 const promptText = (t) => prose(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+/** A suite's paragraph under its description, on its page only (exam.json suites[].about; not in the gallery pop-up):
+ *  escaped text with **bold** and [text](https://...) links, nothing else. */
+const aboutText = (t) => promptText(t)
+  .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a class="link" href="$2" target="_blank" rel="noopener">$1</a>');
 /** An instruction as the agent read it, line by line (white-space: pre-wrap): `#` headings in bold without their marks,
  *  **bold**, `code`; everything else as it is. */
 const instrText = (t) => String(t || '').split('\n').map((l) => /^#+ /.test(l) ? `<b class="sp-h">${esc(l.replace(/^#+ /, ''))}</b>`

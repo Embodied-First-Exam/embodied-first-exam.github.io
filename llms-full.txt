@@ -88,7 +88,7 @@ Yes. With RoboDojo’s one-sentence instructions, GPT-6 Astra solves 12 of 54 Ro
 
 ## What is Embodied Olympics?
 
-Embodied Olympics is a benchmark in which coding agents build, run and revise the systems that control robots in 18 sports on six simulated robots, from humanoids to a racing drone and a race car. Agents start without supplied motor skills, work within fixed time and compute budgets, and in 16 sports the match keeps running while they reason. Episodic matches start from a fresh workspace; Continual seasons keep code, trained weights and experience. Checkpoint Evaluation replays each agent's first and last program of a match against fixed opponents. Report: https://www.embodied-first-exam.ai/blogs/embodied-olympics/ ; site: https://olympics.embodied-first-exam.ai/
+Embodied Olympics is a benchmark in which coding agents build, run and revise the systems that control robots in 18 sports on six simulated robots, from humanoids to a racing drone and a race car. Agents start without supplied motor skills, work within fixed time and compute budgets, and in 16 sports the match keeps running while they reason. Episodic matches start from a fresh workspace; Continual seasons keep code, trained weights and experience. Checkpoint Evaluation replays each agent's first and last program of a match against fixed opponents. Report: https://www.embodied-first-exam.ai/blogs/embodied-olympics/ ; site: https://embodied-olympics.embodied-first-exam.ai/
 
 ## Can coding agents keep improving their robots through competition?
 

@@ -66,6 +66,7 @@ PROMPT_NAMES = {
     "RoboDojo agent prompt": "RoboDojo agent prompt for GPT-6 Astra",
     "Our prompt": "Fully specified prompt (EFE)",
     "EFE prompt with exact numbers": "EFE prompt with detailed success criteria",    # owner, 2026-11-26
+    "RoboDojo VLA prompt": "VLA prompt",    # as the live page has shown it since 2026-11-24
 }
 PROMPT_AFTER_FIRST = "The agent prompt is the one RoboDojo used for its GPT-6 Astra evaluation."
 # owner, 2026-11-25: no sentence on which prompt the leaderboard uses
@@ -74,7 +75,8 @@ PROMPT_AFTER_FIX.append(("used for its own GPT-6 Astra evaluation.", "used for i
 DETAILED = ("the same prompt, with the sizes, positions and thresholds the success checker uses added to the Goal "
             "section.")
 PROMPT_TEXT_FIX = [("from RoboDojo's own agent evaluation.", "from RoboDojo's GPT-6 Astra evaluation."),
-                   ("the same prompt plus the sizes, positions and thresholds the success checker uses.", DETAILED)]
+                   ("the same prompt plus the sizes, positions and thresholds the success checker uses.", DETAILED),
+                   ("the RoboDojo agent prompt in RoboDojo's own agent harness", "the agent prompt in RoboDojo's own agent harness")]
 PROMPT_NO_EXAMPLE = {"robodojo"}    # the suite page shows one example per prompt version instead (PROMPT_EXAMPLES)
 # owner, 2026-11-26: under each of RoboDojo's prompt versions, that version's Hang Mugs instruction, collapsed
 # (scripts/prompt_examples.json: {suite: {version name: {title, text, note}}}, the texts as the runs gave them)
