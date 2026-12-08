@@ -1,5 +1,5 @@
 {
- "_about": "Real-robot suites: tasks set up on real robots, listed on the Suites page under Real-robot Suites, each with its own page suite/<id>/ (scripts/prerender.py). Edited by hand; make data does not touch this file. A suite takes the fields of a suite in exam.json and a task those of a task in tasks.json, plus: twin (the simulated task, '<suite>/<task id>', and its title), media (the task's real-robot clip, if any: poster, video, note, cover), sop (its SOP picture: poster, card, aspect, note), teaser (the suite's cover: a real-robot clip where there is one, else its simulation twin's video), origin_label (the suite's Origin line) and results_note (shown in place of the results; a suite without it has no Results section). A task without twin has no Simulation twin line, and one without media.video no video. setup: the task's setup, from its SOP (the panel's Setup section). The suite's task and test counts, robot bodies and previews follow from its tasks (assets/app.js, realWorld). To add a task with its video: append one entry to the suite's tasks. To add a suite: append one entry to suites. New media go to the HF dataset under site/<suite id>/ (scripts/upload_media.py) with ?v=<sha256[:8]> in the address. A real-world suite's page has no On a real robot section: its videos are in the task panels.",
+ "_about": "Real-robot suites: tasks set up on real robots, listed on the Suites page under Real-robot Suites, each with its own page suite/<id>/ (scripts/prerender.py). Edited by hand; make data does not touch this file. A suite takes the fields of a suite in exam.json and a task those of a task in tasks.json, plus: twin (the simulated task, '<suite>/<task id>', and its title), media (the task's real-robot clip, if any: poster, video, note, cover; with sim: true, a clip of the same task in simulation on the real robot's arms, shown as a simulation video), sop (its SOP picture: poster, card, aspect, note), teaser (the suite's cover: a real-robot clip where there is one, else its simulation twin's video), origin_label (the suite's Origin line) and results_note (shown in place of the results; a suite without it has no Results section). A task without twin has no Simulation twin line, and one without media.video no video. setup: the task's setup, from its SOP (the panel's Setup section). The suite's task and test counts, robot bodies and previews follow from its tasks (assets/app.js, realWorld). To add a task with its video: append one entry to the suite's tasks. To add a suite: append one entry to suites. New media go to the HF dataset under site/<suite id>/ (scripts/upload_media.py) with ?v=<sha256[:8]> in the address. A real-world suite's page has no On a real robot section: its videos are in the task panels.",
  "_covers": "Covers (owner, 2026-12-05). A task's card and the picture at the top of its panel: its real-robot clip (media.video; media.cover, if given, is the clip on the card), else its simulation twin's video (twin.task, from data/tasks.json), else its SOP picture (sop). The task's panel always has its SOP: the overview picture (sop.poster, the layout from above beside the same scene in simulation) and the setup text (setup). A suite's cover (teaser): a real-robot clip where it has one, else a simulation video, ideally its twin tasks'. assets/app.js (realWorld) resolves the task covers.",
  "suites": [
   {
@@ -237,9 +237,9 @@
    "code": "ARR",
    "origin": "ours",
    "example": false,
-   "origin_label": "built by the exam’s team: three tasks of the RoboARC suite, on a real robot",
-   "blurb": "Three RoboARC tasks on a real two-arm robot: a buzz wire, a keyhole puzzle and a rope to untangle.",
-   "description": "Three tasks of the RoboARC suite, set up on a real robot: guide a ring along a bent wire without touching it, take two interlocked keyhole plates apart, and untangle a rope that crosses itself. Two I2RT YAM arms with parallel grippers stand side by side at a table, seen by a camera above it and a camera on each wrist. The agent may reset the scene up to twice, and only the last episode is judged: two judges score it from its recordings, and for the buzz wire an electrical circuit logs every touch of the ring on the wire. Each task links to its simulation twin in the RoboARC suite, which uses other robots.",
+   "origin_label": "built by the exam’s team: thirteen tasks of the RoboARC suite, on a real robot",
+   "blurb": "Thirteen RoboARC tasks on a real two-arm robot: puzzles to take apart or fit together, a buzz wire, a rope, a blanket, a cable and an IKEA stand.",
+   "description": "Thirteen tasks of the RoboARC suite, set up on a real robot: guide a ring along a bent wire without touching it; take apart interlocked keyhole plates, linked horseshoes and a ring, hooked claws, a spiky ball in a cage, a ring on a slotted post and a cord loop on a post; fit two comb-shaped pieces into a cube and push a key through a lock's turning plates; untangle a rope, flatten a folded blanket, feed fibers and a cable through a ring, and rebuild an IKEA serving stand with its screw. Two I2RT YAM arms with parallel grippers stand side by side at a table, seen by a camera above it and a camera on each wrist. The agent may reset the scene up to twice, and only the last episode is judged: two judges score it from its recordings, a photo of the end state and any check the task asks for after the end, and for the buzz wire an electrical circuit logs every touch of the ring on the wire. Each task links to its simulation twin in the RoboARC suite, which uses other robots; a task whose card shows a simulation video shows the same task on two YAM arms in simulation.",
    "simulator": "None: a real robot",
    "links": {
     "project_page": "https://roboarc.embodied-first-exam.ai"
@@ -264,6 +264,38 @@
     "seconds": 23
    },
    "tasks": [
+    {
+     "id": "blanket_flatten",
+     "title": "Blanket Flatten",
+     "sentence": "A soft blanket lies on the table with one corner folded back over itself. Unfold it and spread it flat on the table, with no part folded over another and without stretching it, then let go of it and move both arms clear.",
+     "family": "blanket_flatten",
+     "robot": "i2rt-yam-bimanual-real",
+     "body": "bimanual",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "roboarc/blanket_flatten_01",
+      "title": "Blanket Flatten 01"
+     },
+     "setup": "A small blue fleece blanket, about the size of an open newspaper, with a light grid drawn on both faces, lies on the table in front of the arms. Its corner nearest the right arm is folded back over the top along a straight diagonal crease, so a large triangle of the blanket lies on top of the rest. Done: the blanket lies unfolded and flat on the table, almost none of it hidden under folds or wrinkles, nothing raised or stretched, and the robot has let go of it and it is still. Before each trial the scene is set from a printed table template and checked against the reference picture, then the agent starts. It sees only the robot's cameras, one above the table and one on each wrist. It may ask for a reset up to twice, and the scene is set again; only the last episode is judged. Two judges who were not at the trial score it from the recordings and a photo of the end state, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_blanket-flatten.jpg?v=862ba475",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_blanket-flatten_card.jpg?v=85ba9e1c",
+      "aspect": 2.632,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_blanket-flatten.jpg?v=e1c4e89b",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_blanket-flatten.mp4?v=49a6ca96",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 20,
+      "note": "The same task in simulation, on two I2RT YAM arms · 1.5× speed"
+     }
+    },
     {
      "id": "buzz_wire",
      "title": "Buzz Wire",
@@ -300,6 +332,38 @@
      }
     },
     {
+     "id": "cast_coil",
+     "title": "Cast Coil",
+     "sentence": "Two comb-shaped pieces, one gold and one silver, lie apart on the table. Slide them together into a cube, every finger all the way into its slot and the faces flush, leave the cube on the table and let go of it.",
+     "family": "cast_coil",
+     "robot": "i2rt-yam-bimanual-real",
+     "body": "bimanual",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "roboarc/cast_coil_01",
+      "title": "Cast Coil 01"
+     },
+     "setup": "Two palm-sized printed pieces lie on the table with their flat fingers pointing at each other, the gold piece with three fingers just right of the middle and the silver piece with two fingers farther left, turned slightly. Fitted together they make a cube a little smaller than a Rubik's cube. Done: the two pieces form one cube with flush faces, resting on the table, with both grippers let go and the cube still. Before each trial the scene is set from a printed table template and checked against the reference picture, then the agent starts. It sees only the robot's cameras, one above the table and one on each wrist. It may ask for a reset up to twice, and the scene is set again; only the last episode is judged. Two judges who were not at the trial score it from the recordings and a photo of the end state, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_cast-coil.jpg?v=0e743b03",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_cast-coil_card.jpg?v=8accc12b",
+      "aspect": 2.632,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_cast-coil.jpg?v=3de9bd05",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_cast-coil.mp4?v=5f3279f0",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 20,
+      "note": "The same task in simulation, on two I2RT YAM arms · 26× speed"
+     }
+    },
+    {
      "id": "cast_keyhole",
      "title": "Cast Keyhole",
      "sentence": "Two flat keyhole-shaped plates, one gold and one silver, lie interlocked on the table. Take the silver plate out and lay it entirely inside the green square taped on the table, move the gold plate so that all of it lies right of the blue taped line, and let go of both.",
@@ -320,6 +384,166 @@
       "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_cast-keyhole_card.jpg?v=86e79ab4",
       "aspect": 2.632,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     }
+    },
+    {
+     "id": "fiber_bundling",
+     "title": "Fiber Bundling",
+     "sentence": "A thick black cable with two fine red fibers sticking out of its front end points at a fixed copper ring. Feed both fibers, tip first, and then the front of the cable through the ring, touching only the thick cable with the grippers, never a fiber, and leave the cable's rear end anchored in its box.",
+     "family": "fiber_bundling",
+     "robot": "i2rt-yam-bimanual-real",
+     "body": "bimanual",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "roboarc/fiber_bundling_01",
+      "title": "Fiber Bundling 01"
+     },
+     "setup": "A black hose, as thick as a thumb, comes out of a fixed dark green box on the right, hangs in a loop in front of the arms and lies in a U-shaped cradle on a post, its front end pointing at a small copper ring on a post a hand's width away, at the same height. Two thin red nylon fibers, a finger long, stick out of the front end and splay apart. Done: both fibers went through the ring's opening tip first and lie beyond it, the front of the cable has come through, no gripper ever touched a fiber, and the rear end is still anchored. Before each trial the scene is set from a printed table template and checked against the reference picture, then the agent starts. It sees only the robot's cameras, one above the table and one on each wrist. It may ask for a reset up to twice, and the scene is set again; only the last episode is judged. Two judges who were not at the trial score it from the recordings and a photo of the end state, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_fiber-bundling.jpg?v=7ef790b0",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_fiber-bundling_card.jpg?v=b954a21d",
+      "aspect": 2.632,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_fiber-bundling.jpg?v=ad4e5069",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_fiber-bundling.mp4?v=7c247c54",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 20,
+      "note": "The same task in simulation, on two I2RT YAM arms · 4× speed"
+     }
+    },
+    {
+     "id": "hedgehog_in_cage",
+     "title": "Hedgehog in Cage",
+     "sentence": "A spiky ball, the hedgehog, lies inside a cage with three wide windows that is fixed to the table. Take the hedgehog out, lay all of it, every spike included, inside the green square taped on the table, and let go of it.",
+     "family": "hedgehog_in_cage",
+     "robot": "i2rt-yam-bimanual-real",
+     "body": "bimanual",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "roboarc/hedgehog_in_cage_01",
+      "title": "Hedgehog In Cage 01"
+     },
+     "setup": "A dark brown printed cage, a hand-span wide and a forearm tall, stands screwed onto a grey-blue square base at the far right of the table; inside it lies a light wood-coloured ball the size of a lime with ten finger-thick spikes, one poking out of a window. A green square of tape lies between the cage and the right arm. Done: the whole hedgehog, every spike, inside the green square without covering the tape, released and still, and the cage left fixed and undamaged. Before each trial the scene is set from a printed table template and checked against the reference picture, then the agent starts. It sees only the robot's cameras, one above the table and one on each wrist. It may ask for a reset up to twice, and the scene is set again; only the last episode is judged. Two judges who were not at the trial score it from the recordings and a photo of the end state, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_hedgehog-in-cage.jpg?v=c9fe0802",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_hedgehog-in-cage_card.jpg?v=7f9a630d",
+      "aspect": 2.632,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_hedgehog-in-cage.jpg?v=a2127e6b",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_hedgehog-in-cage.mp4?v=14674ea4",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 20,
+      "note": "The same task in simulation, on two I2RT YAM arms · 1.8× speed"
+     }
+    },
+    {
+     "id": "horseshoe_ring",
+     "title": "Horseshoe Ring",
+     "sentence": "A puzzle lies on the table: two flat horseshoes joined by two chain links, and a copper ring caught around one of them. Take the ring off, lay all of it inside the green square taped on the table, leave the horseshoes and links left of the blue taped line, still linked, and let go of everything.",
+     "family": "horseshoe_ring",
+     "robot": "i2rt-yam-bimanual-real",
+     "body": "bimanual",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "roboarc/horseshoe_ring_01",
+      "title": "Horseshoe Ring 01"
+     },
+     "setup": "Two grey printed horseshoes, each about the size of a hand, lie flat one behind the other just left of the middle of the table, joined at their open ends by two closed steel links; a thin copper-coloured metal ring, a little wider than a horseshoe, lies around the near one. A green square is taped to the right of the puzzle, with a blue line taped between them. Done: the whole ring inside the green square, the horseshoes and links entirely left of the blue line and still linked, everything released and still. Before each trial the scene is set from a printed table template and checked against the reference picture, then the agent starts. It sees only the robot's cameras, one above the table and one on each wrist. It may ask for a reset up to twice, and the scene is set again; only the last episode is judged. Two judges who were not at the trial score it from the recordings and a photo of the end state, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_horseshoe-ring.jpg?v=9969f5a3",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_horseshoe-ring_card.jpg?v=9c04f3a9",
+      "aspect": 2.632,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_horseshoe-ring.jpg?v=f5b6b90d",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_horseshoe-ring.mp4?v=389f7218",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 20,
+      "note": "The same task in simulation, on two I2RT YAM arms · 2× speed"
+     }
+    },
+    {
+     "id": "ikea_ikea365",
+     "title": "IKEA 365+ Serving Stand",
+     "sentence": "The parts of an IKEA 365+ serving stand lie on the table: two wooden members that cross, one with its screw in it, plus a bowl and a hand screwdriver. Turn the screw out and set it aside, lay the second member across the first, screw the two together, lift the stand, turn it upside down in the air, set it down, put the bowl on it, and let go of everything.",
+     "family": "ikea_ikea365",
+     "robot": "i2rt-yam-bimanual-real",
+     "body": "bimanual",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "roboarc/ikea_ikea365",
+      "title": "IKEA 365+"
+     },
+     "setup": "A real IKEA 365+ serving stand, two small acacia members a hand's span long, stands apart on the table: the first in the middle with its small cross-head screw turned in, the second on the left. A blue bowl stands on the right, and a manual screwdriver with a red handle lies farther out. Done: every step happened in order, and the stand ends upside down and firm on the table, screwed together, with the bowl resting on it and nothing held by the robot. Before each trial the scene is set from a printed table template and checked against the reference picture, then the agent starts. It sees only the robot's cameras, one above the table and one on each wrist. It may ask for a reset up to twice, and the scene is set again; only the last episode is judged. Two judges who were not at the trial score it from the recordings and a photo of the end state, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_ikea365.jpg?v=a0f0a88e",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_ikea365_card.jpg?v=f5840b61",
+      "aspect": 2.632,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_ikea365.jpg?v=13e4f027",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_ikea365.mp4?v=31055cd1",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.778,
+      "seconds": 20,
+      "note": "The same task in simulation, on two I2RT YAM arms · 1.5× speed"
+     }
+    },
+    {
+     "id": "interlocked_claws",
+     "title": "Interlocked Claws",
+     "sentence": "Two claw-shaped pieces, one brown and one blue, lie on the table hooked into each other. Take the brown claw off the blue one and lay all of it inside the green square taped on the table, leave the blue claw left of the red taped line, and let go of both.",
+     "family": "interlocked_claws",
+     "robot": "i2rt-yam-bimanual-real",
+     "body": "bimanual",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "roboarc/interlocked_claws_01",
+      "title": "Interlocked Claws 01"
+     },
+     "setup": "Two identical printed claws, each a hand-length bar with a grip block at one end and a short post at the other, lie side by side in front of the arms with their posts hooked behind each other: the brown post stands up, the blue post lies across the brown bar. A green square is taped to their right, and a red line runs between the claws and the square, just right of the blue claw. Done: the brown claw entirely inside the green square, the blue claw entirely left of the red line, and both released and still. Before each trial the scene is set from a printed table template and checked against the reference picture, then the agent starts. It sees only the robot's cameras, one above the table and one on each wrist. It may ask for a reset up to twice, and the scene is set again; only the last episode is judged. Two judges who were not at the trial score it from the recordings and a photo of the end state, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_interlocked-claws.jpg?v=ece41feb",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_interlocked-claws_card.jpg?v=49e8c38d",
+      "aspect": 2.632,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_interlocked-claws.jpg?v=a834f75f",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_interlocked-claws.mp4?v=47fcb40b",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 20,
+      "note": "The same task in simulation, on two I2RT YAM arms · 6× speed"
      }
     },
     {
@@ -344,6 +568,102 @@
       "aspect": 2.632,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      }
+    },
+    {
+     "id": "lock_picking",
+     "title": "Lock Picking",
+     "sentence": "A key with two tabs lies on its rest, in line with a lock of three upright plates: two rotor discs that turn and a fixed END plate. Pick up the key and push it through all three plates, its tabs passing only through the plates' narrow keyways, until its long tab is clear past the END plate, then let go.",
+     "family": "lock_picking",
+     "robot": "i2rt-yam-bimanual-real",
+     "body": "bimanual",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "roboarc/lock_picking_01",
+      "title": "Lock Picking 01"
+     },
+     "setup": "A dark board carries the lock: a purple and a blue rotor disc, each turning in a white ring between two stops, and a green END plate, all on one axis about a hand's span above the table. The key, a long white rod with a handle and two small tabs, lies in two V-blocks below the lock, tabs up; the rotors' keyways start turned away from the END plate's. Done: the key through all three plates at once with its long tab beyond the END plate, released and still. Before each trial the scene is set from a printed table template and checked against the reference picture, then the agent starts. It sees only the robot's cameras, one above the table and one on each wrist. It may ask for a reset up to twice, and the scene is set again; only the last episode is judged. Two judges who were not at the trial score it from the recordings and a photo of the end state, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_lock-picking.jpg?v=e58911aa",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_lock-picking_card.jpg?v=5c09007c",
+      "aspect": 2.632,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_lock-picking.jpg?v=77ae7a3a",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_lock-picking.mp4?v=43fc4a78",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 20,
+      "note": "The same task in simulation, on two I2RT YAM arms · 10× speed"
+     }
+    },
+    {
+     "id": "orbits",
+     "title": "Orbits",
+     "sentence": "A loop of cord, both ends fixed in a small wooden handle, lies around a thin post with a wooden ball on top. Take the loop off the post, over the ball, put the cord and its handle entirely inside the green square taped on the table, leave the post where it is, and let go.",
+     "family": "orbits",
+     "robot": "i2rt-yam-bimanual-real",
+     "body": "bimanual",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "roboarc/orbits_01",
+      "title": "Orbits 01"
+     },
+     "setup": "A dark board is fixed to the table, and on it stands a thin black post with a wooden ball on top, together a little shorter than a pencil. A yellow cord loop lies flat around the post, its two ends glued into a small wooden handle lying on the table beside the board; a large green square is taped on the table in front of the right arm. Done: the whole cord and the handle inside the green square, the board, post and ball untouched, and the cord and handle released and still. Before each trial the scene is set from a printed table template and checked against the reference picture, then the agent starts. It sees only the robot's cameras, one above the table and one on each wrist. It may ask for a reset up to twice, and the scene is set again; only the last episode is judged. Two judges who were not at the trial score it from the recordings and a photo of the end state, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_orbits.jpg?v=54d2f5b8",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_orbits_card.jpg?v=67bdf2d9",
+      "aspect": 2.632,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_orbits.jpg?v=77a187bd",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_orbits.mp4?v=074e98b8",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 20,
+      "note": "The same task in simulation, on two I2RT YAM arms · 4× speed"
+     }
+    },
+    {
+     "id": "slotted_post_ring",
+     "title": "Slotted Post Ring",
+     "sentence": "A dark brown ring lies around the foot of a wooden post with a slot, and a cord runs through the slot and under the ring. Take the ring off the post and lay it entirely inside the green square taped on the table, leave the cord, its beads and its end discs left of the blue taped line, and let go of the ring.",
+     "family": "slotted_post_ring",
+     "robot": "i2rt-yam-bimanual-real",
+     "body": "bimanual",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "roboarc/slotted_post_ring_01",
+      "title": "Slotted Post Ring 01"
+     },
+     "setup": "A wooden post about a forearm tall stands on a board fixed to the table, with a tall, narrow slot through it. A dark brown ring about a hand and a half across lies around its foot; a golden hemp cord runs through the slot, under the ring and around the post, with a wooden bead on each end part and a dark brown disc tied to each end. A green square and a blue line are taped on the table to the right of the post. Done: the ring entirely inside the green square, released and still, with the cord, beads and discs all left of the blue line. Before each trial the scene is set from a printed table template and checked against the reference picture, then the agent starts. It sees only the robot's cameras, one above the table and one on each wrist. It may ask for a reset up to twice, and the scene is set again; only the last episode is judged. Two judges who were not at the trial score it from the recordings and a photo of the end state, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_slotted-post-ring.jpg?v=add274cd",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_slotted-post-ring_card.jpg?v=e1cd7d17",
+      "aspect": 2.632,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_slotted-post-ring.jpg?v=a0004133",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_slotted-post-ring.mp4?v=20f3bd2f",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 19,
+      "note": "The same task in simulation, on two I2RT YAM arms"
+     }
     }
    ]
   },
@@ -353,9 +673,9 @@
    "code": "PDR",
    "origin": "ours",
    "example": false,
-   "origin_label": "built by the exam’s team: two tasks of the RoboDynamicExam suite, on real robots",
-   "blurb": "Two RoboDynamicExam tasks on real Franka Panda arms: a ball rolling in a carried tray and a swinging load, each within 30 seconds.",
-   "description": "Two tasks of the RoboDynamicExam suite, set up on real robots. In each, something moves by itself, a ball rolling in a tray or a swinging pendulum, and the robot must pass through a sequence of states in order within 30 s of its first motion. Two Franka Panda arms facing each other carry a tray between their support forks, and one Franka Panda with a Franka Hand carries a swinging load. Two fixed cameras show the scene. The agent may reset the scene up to three times, and only the last episode is judged: two judges score it from its recordings and from the robots' own record of their motion. Each task links to its simulation twin in the RoboDynamicExam suite.",
+   "origin_label": "built by the exam’s team: twenty-five tasks of the RoboDynamicExam suite, on real robots",
+   "blurb": "Twenty-five RoboDynamicExam tasks on real Franka Panda and I2RT YAM arms: balls, pucks, cubes and loads in motion, each sequence within 30 seconds.",
+   "description": "Twenty-five tasks of the RoboDynamicExam suite, set up on real robots. In each, something moves by itself or is set moving: a falling or flying ball, a sliding puck, a moving cart, a conveyor, a pendulum or a swinging gate, and the robot must pass through a sequence of states in order within 30 s of its first motion. Two tasks run on Franka Panda arms: two arms facing each other carry a tray between their support forks, and one arm with a Franka Hand carries a swinging load. The other twenty-three run on I2RT YAM arms, twelve on two arms and eleven on one, each arm with its gripper or a printed tool such as a cup, a paddle, a scoop or a tray. Two fixed cameras show the scene. The agent may reset the scene up to three times, and only the last episode is judged: two judges score it from its recordings and from the robots' own record of their motion. Each task links to its simulation twin in the RoboDynamicExam suite; a task whose card shows a simulation video shows the same task on YAM arms in simulation.",
    "simulator": "None: a real robot",
    "robots": [
     {
@@ -367,9 +687,19 @@
      "id": "franka-panda-real",
      "name": "One Franka Panda arm with a Franka Hand",
      "body": "arm"
+    },
+    {
+     "id": "i2rt-yam-bimanual-real",
+     "name": "Two I2RT YAM arms, each with its gripper or a printed tool",
+     "body": "bimanual"
+    },
+    {
+     "id": "i2rt-yam-real",
+     "name": "One I2RT YAM arm with its gripper or a printed tool",
+     "body": "arm"
     }
    ],
-   "robots_label": "Real Franka Panda arms",
+   "robots_label": "Real Franka Panda and I2RT YAM arms",
    "embodiment_label": "One or two arms, real robots",
    "body": "bimanual",
    "budgets_min": [
@@ -382,6 +712,102 @@
     "seconds": 7
    },
    "tasks": [
+    {
+     "id": "d01_reciprocal_cup_relay",
+     "title": "D01 Reciprocal Cup Relay",
+     "sentence": "Two arms facing each other each hold an open cup. Press a start button with the right cup so that a holder drops a ball, catch it in the left cup, toss it through the air to the right cup while that cup is moving, carry it to a point in the air and toss it back from there, then catch it again in the left cup and drop it into a sliding cart while the cart is moving, all within 30 s of the first motion.",
+     "family": "d01_reciprocal_cup_relay",
+     "robot": "i2rt-yam-bimanual-real",
+     "body": "bimanual",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "pandadyn/d01_reciprocal_cup_relay",
+      "title": "D01 Reciprocal Cup Relay"
+     },
+     "setup": "Two arms on low risers face each other across the table, each holding a blue open cup about a hand wide. An orange ball the size of a ping-pong ball waits in a small holder at the end of a beam high above the table, a red start button sits under the right cup, and a blue box-shaped cart slides slowly back and forth on a motor-driven rail along the table's front edge. Done: the ball has been caught by the left cup, thrown to the moving right cup, carried to the transfer point and thrown back, caught again, and lies still in the cart for a second while the cart is moving, in that order and within 30 s. The scene is set from the task's layout before each trial, then the agent starts. Two fixed cameras show it the scene, and more cameras record it for the judges only. The agent may ask for a reset up to three times; only the last episode is judged, and its 30 s count from the robot's first motion. Two judges who were not at the trial score it from the recordings and the robot's own record of its motion, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d01-reciprocal-cup-relay.jpg?v=21544b98",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d01-reciprocal-cup-relay_card.jpg?v=8d5798bd",
+      "aspect": 2.507,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d01-reciprocal-cup-relay.jpg?v=8bf0a4a0",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d01-reciprocal-cup-relay.mp4?v=724e84cb",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 24,
+      "note": "The same task in simulation, on two I2RT YAM arms"
+     }
+    },
+    {
+     "id": "d02_strike_catch_merge",
+     "title": "D02 Strike Catch Merge",
+     "sentence": "Two balls wait at the tops of two sloping lanes; pressing a start button with the right arm's cup opens the first gate at once and the second a few seconds later. Touch each ball with the left arm's paddle once it has flown off its lane, catch the first in the cup and carry it away, then catch the second in the same cup while still holding the first, and put both balls into the basin, all within 30 s of the first motion.",
+     "family": "d02_strike_catch_merge",
+     "robot": "i2rt-yam-bimanual-real",
+     "body": "bimanual",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "pandadyn/d02_strike_catch_merge",
+      "title": "D02 Strike Catch Merge"
+     },
+     "setup": "One arm stands at the table's front edge with a flat grey paddle, the other faces it holding a blue open cup about a hand and a half wide. Two short sloping lanes point towards them, each holding a ping-pong-sized ball (one orange, one green) behind a closed gate; a red start button sits under the cup and a blue basin stands on the table. Done: each ball struck by the paddle in the air, the first caught and carried away, the second caught on top of it, and both lying still in the basin, in that order and within 30 s. The scene is set from the task's layout before each trial, then the agent starts. Two fixed cameras show it the scene, and more cameras record it for the judges only. The agent may ask for a reset up to three times; only the last episode is judged, and its 30 s count from the robot's first motion. Two judges who were not at the trial score it from the recordings and the robot's own record of its motion, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d02-strike-catch-merge.jpg?v=22702369",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d02-strike-catch-merge_card.jpg?v=f9a5a14c",
+      "aspect": 2.507,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d02-strike-catch-merge.jpg?v=fd008a21",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d02-strike-catch-merge.mp4?v=a83fad33",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 10,
+      "note": "The same task in simulation, on two I2RT YAM arms"
+     }
+    },
+    {
+     "id": "d03_cooperative_puck_course",
+     "title": "D03 Cooperative Puck Course",
+     "sentence": "Two arms facing each other each hold a flat paddle near the table. Hit the free-sliding puck with the paddles in turn, left, right, left, right: through the end gap of the row of posts away from the side rail, back through the end gap next to the rail, through the middle gap, and finally across the goal line in front of the backstop, all within 30 s of the first motion.",
+     "family": "d03_cooperative_puck_course",
+     "robot": "i2rt-yam-bimanual-real",
+     "body": "bimanual",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "pandadyn/d03_cooperative_puck_course",
+      "title": "D03 Cooperative Puck Course"
+     },
+     "setup": "A row of four grey posts stands across the middle of the table, with a long side rail beyond its far end and a small backstop near the right arm. Each arm holds a grey paddle about a hand long just above the table, and a small red square puck that rolls almost freely on hidden steel balls lies in front of the left paddle. Done: four alternating hits, each sending the puck through the right gap in the right direction, the last one carrying it across the goal line, in that order and within 30 s. The scene is set from the task's layout before each trial, then the agent starts. Two fixed cameras show it the scene, and more cameras record it for the judges only. The agent may ask for a reset up to three times; only the last episode is judged, and its 30 s count from the robot's first motion. Two judges who were not at the trial score it from the recordings and the robot's own record of its motion, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d03-cooperative-puck-course.jpg?v=43605620",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d03-cooperative-puck-course_card.jpg?v=be3e5e41",
+      "aspect": 2.507,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d03-cooperative-puck-course.jpg?v=b89c27d6",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d03-cooperative-puck-course.mp4?v=5ec69a3f",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 22,
+      "note": "The same task in simulation, on two I2RT YAM arms"
+     }
+    },
     {
      "id": "d04_shared_tray_transport_discharge",
      "title": "D04 Shared Tray Transport Discharge",
@@ -406,6 +832,582 @@
      }
     },
     {
+     "id": "d05_moving_ramp_relay",
+     "title": "D05 Moving Ramp Relay",
+     "sentence": "Two arms facing each other hold an open cup with a ball in it and a straight open channel. Pour the ball from the cup into the channel's inlet half, let it run out of the outlet end while the channel is swinging briskly and catch it again in the cup; do it once more with the channel held at a clearly different angle, then put the ball into the raised basin, all within 30 s of the first motion.",
+     "family": "d05_moving_ramp_relay",
+     "robot": "i2rt-yam-bimanual-real",
+     "body": "bimanual",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "pandadyn/d05_moving_ramp_relay",
+      "title": "D05 Moving Ramp Relay"
+     },
+     "setup": "The left arm holds a blue open cup about a hand and a half wide with an orange ball the size of a ping-pong ball in it; the right arm, on a low riser, holds a grey open channel about a forearm long on a side arm, lying level across the table. A blue basin stands raised on a small stand beside the left arm. Done: the ball poured into the channel, thrown out of its moving outlet and caught, the same again with the channel turned, and the ball lying still in the basin, in that order and within 30 s. The scene is set from the task's layout before each trial, then the agent starts. Two fixed cameras show it the scene, and more cameras record it for the judges only. The agent may ask for a reset up to three times; only the last episode is judged, and its 30 s count from the robot's first motion. Two judges who were not at the trial score it from the recordings and the robot's own record of its motion, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d05-moving-ramp-relay.jpg?v=97ea18fa",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d05-moving-ramp-relay_card.jpg?v=8ff97738",
+      "aspect": 2.507,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d05-moving-ramp-relay.jpg?v=f89c3e69",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d05-moving-ramp-relay.mp4?v=d4463b9f",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 28,
+      "note": "The same task in simulation, on two I2RT YAM arms"
+     }
+    },
+    {
+     "id": "d06_moving_bank_relay",
+     "title": "D06 Moving Bank Relay",
+     "sentence": "Two arms facing each other each hold a flat paddle near the table. Strike the free-sliding puck with the right paddle through one gap of a post wall so that it banks off a board sliding back and forth and reaches the left paddle; strike it again through the other gap onto the left paddle, now held at a clearly different place and angle; then shoot it with the left paddle back through that gap across the goal line, all within 30 s of the first motion.",
+     "family": "d06_moving_bank_relay",
+     "robot": "i2rt-yam-bimanual-real",
+     "body": "bimanual",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "pandadyn/d06_moving_bank_relay",
+      "title": "D06 Moving Bank Relay"
+     },
+     "setup": "A wall of grey posts with two gaps stands across the table, with a side rail along one side and a small backstop near the right arm. On the left arm's side a motor slowly slides a yellow board back and forth at 45°, so that a puck coming through the first gap bounces off it towards the left paddle. Each arm holds a grey paddle about a hand long just above the table, and a small red square puck that rolls almost freely on hidden steel balls lies in front of the right paddle. Done: the puck bounced off the moving board onto the left paddle, came back through the second gap onto the repositioned left paddle, and was shot across the goal line, in that order and within 30 s. The scene is set from the task's layout before each trial, then the agent starts. Two fixed cameras show it the scene, and more cameras record it for the judges only. The agent may ask for a reset up to three times; only the last episode is judged, and its 30 s count from the robot's first motion. Two judges who were not at the trial score it from the recordings and the robot's own record of its motion, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d06-moving-bank-relay.jpg?v=d5d60ef0",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d06-moving-bank-relay_card.jpg?v=0fc0e269",
+      "aspect": 2.507,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d06-moving-bank-relay.jpg?v=3649ccf3",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d06-moving-bank-relay.mp4?v=68151927",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 21,
+      "note": "The same task in simulation, on two I2RT YAM arms"
+     }
+    },
+    {
+     "id": "d07_spring_gate_switchyard",
+     "title": "D07 Spring Gate Switchyard",
+     "sentence": "Two arms facing each other share a small fenced yard with a spring gate. The left gripper takes the gate by its handle, swings it open and keeps holding it; the right paddle hits a free-sliding puck deep into the yard, the left hand swings the gate over the other way while the puck runs round, and the paddle intercepts the returning puck and shoots it across the goal line, all within 30 s of the first motion.",
+     "family": "d07_spring_gate_switchyard",
+     "robot": "i2rt-yam-bimanual-real",
+     "body": "bimanual",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "pandadyn/d07_spring_gate_switchyard",
+      "title": "D07 Spring Gate Switchyard"
+     },
+     "setup": "Low grey rails fence a small yard on three sides, open towards the right arm, with a backstop and a goal line beyond the opening. Inside the yard an orange gate swings on an upright hinge and springs back shut when let go; a small handle sits on its free end. The left arm has no tool, only its two-finger gripper; the right arm holds a grey paddle about a hand long just above the table, and a small red square puck that rolls almost freely on hidden steel balls lies in front of it. Done: the gate held open towards the right arm, the puck sent deep into the yard, the gate swung the other way by the time the puck hits the side rail, the puck intercepted and shot across the goal line, with the gate held open throughout, in that order and within 30 s. The scene is set from the task's layout before each trial, then the agent starts. Two fixed cameras show it the scene, and more cameras record it for the judges only. The agent may ask for a reset up to three times; only the last episode is judged, and its 30 s count from the robot's first motion. Two judges who were not at the trial score it from the recordings and the robot's own record of its motion, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d07-spring-gate-switchyard.jpg?v=b22e5643",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d07-spring-gate-switchyard_card.jpg?v=7b94419d",
+      "aspect": 2.507,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d07-spring-gate-switchyard.jpg?v=4ebfed0e",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d07-spring-gate-switchyard.mp4?v=c235c534",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 21,
+      "note": "The same task in simulation, on two I2RT YAM arms"
+     }
+    },
+    {
+     "id": "d08_pendulum_energy_relay",
+     "title": "D08 Pendulum Energy Relay",
+     "sentence": "Two arms facing each other each carry a flat paddle, and a short pendulum hangs still between them. Push it with the left paddle so it swings towards the right arm, catch it with the right paddle while it is still fast and brake it almost to a stop, push it back towards the left arm, touch it again with the left paddle, and let it hang still, all within 30 s of the first motion.",
+     "family": "d08_pendulum_energy_relay",
+     "robot": "i2rt-yam-bimanual-real",
+     "body": "bimanual",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "pandadyn/d08_pendulum_energy_relay",
+      "title": "D08 Pendulum Energy Relay"
+     },
+     "setup": "Two YAM arms stand facing each other across the table, each with a blue paddle, a palm-sized flat blade, fixed to its gripper. Between them a short pendulum, a grey rod with an orange ball the size of a small apple, hangs from a stand, with a board of printed angle lines behind it. Done: a pushed swing towards the right arm, a fast catch and brake by the right paddle, a pushed swing back towards the left arm, a touch by the left paddle, and the pendulum hanging straight down and still for a second, the right paddle off it. The scene is set from the task's layout before each trial, then the agent starts. Two fixed cameras show it the scene, and more cameras record it for the judges only. The agent may ask for a reset up to three times; only the last episode is judged, and its 30 s count from the robot's first motion. Two judges who were not at the trial score it from the recordings and the robot's own record of its motion, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d08-pendulum-energy-relay.jpg?v=01a1865c",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d08-pendulum-energy-relay_card.jpg?v=f042d579",
+      "aspect": 3.232,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d08-pendulum-energy-relay.jpg?v=3774d28c",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d08-pendulum-energy-relay.mp4?v=77f37a27",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 5,
+      "note": "The same task in simulation, on two I2RT YAM arms"
+     }
+    },
+    {
+     "id": "d09_lever_launch_catch_reload",
+     "title": "D09 Lever Launch Catch Reload",
+     "sentence": "Two arms facing each other share a small launcher: the right arm pours a ball from its cup into the launcher's basket and moves away, the left arm strikes the launcher with its mallet so that the ball flies up, and the cup catches it. Do it a second time, then get the ball into a box that slides back and forth by itself, all within 30 s of the first motion and without the mallet ever touching the ball.",
+     "family": "d09_lever_launch_catch_reload",
+     "robot": "i2rt-yam-bimanual-real",
+     "body": "bimanual",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "pandadyn/d09_lever_launch_catch_reload",
+      "title": "D09 Lever Launch Catch Reload"
+     },
+     "setup": "Two YAM arms face each other across the table, the left one carrying a printed mallet and the right one an open blue cup with a 36 mm orange ball in it. Between them stands a printed launcher: a lever with a small basket at one end and a sprung red strike pad on a side arm, and beside it a green box slides back and forth along a motor-driven rail all the time. Done: the six states in order within 30 s: the ball loaded and the cup clear, a launch, a catch, a second load and launch, and the ball riding in the moving box for a second. The scene is set from the task's layout before each trial, then the agent starts. Two fixed cameras show it the scene, and more cameras record it for the judges only. The agent may ask for a reset up to three times; only the last episode is judged, and its 30 s count from the robot's first motion. Two judges who were not at the trial score it from the recordings and the robot's own record of its motion, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d09-lever-launch-catch-reload.jpg?v=1d47b4f1",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d09-lever-launch-catch-reload_card.jpg?v=6342f5ad",
+      "aspect": 2.925,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d09-lever-launch-catch-reload.jpg?v=d2875e8f",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d09-lever-launch-catch-reload.mp4?v=dd5c0486",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 16,
+      "note": "The same task in simulation, on two I2RT YAM arms"
+     }
+    },
+    {
+     "id": "d10_moving_grasp_handover",
+     "title": "D10 Moving Grasp Handover",
+     "sentence": "Press the start button, grasp the bar with the left hand while it rides the running belt, and carry it, still moving, through a point in the air. Hand it to the right hand without stopping, then lay it into the sliding box and let go while the box moves.",
+     "family": "d10_moving_grasp_handover",
+     "robot": "i2rt-yam-bimanual-real",
+     "body": "bimanual",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "pandadyn/d10_moving_grasp_handover",
+      "title": "D10 Moving Grasp Handover"
+     },
+     "setup": "Two YAM arms face each other across a table. An orange bar about the length of a ruler lies on a stopped belt conveyor in front of the left arm, a blue open box stands on a linear stage in front of the right arm, and a green dome button sits on a small box at the right; one press starts the belt and sets the box sliding slowly back and forth. Done: the left gripper picks the bar off the moving belt and lifts it, carries it through the point, both grippers hold it while it moves and then only the right one, and the bar ends up lying still in the box while the box keeps sliding, all within 30 seconds of the robots' first motion. The scene is set from the task's layout before each trial, then the agent starts. Two fixed cameras show it the scene, and more cameras record it for the judges only. The agent may ask for a reset up to three times; only the last episode is judged, and its 30 s count from the robot's first motion. Two judges who were not at the trial score it from the recordings and the robot's own record of its motion, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d10-moving-grasp-handover.jpg?v=80a057b5",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d10-moving-grasp-handover_card.jpg?v=6c7ef05d",
+      "aspect": 2.65,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d10-moving-grasp-handover.jpg?v=dbf8f5c6",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d10-moving-grasp-handover.mp4?v=bd88c274",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 15,
+      "note": "The same task in simulation, on two I2RT YAM arms"
+     }
+    },
+    {
+     "id": "d11_moving_fixture_unlock",
+     "title": "D11 Moving Fixture Unlock",
+     "sentence": "Two arms face each other; a small fixture with a ball locked inside stands on a post, and the right arm carries a square peg. Grip the fixture by its handle and lift it, push the peg into its socket while it is still moving, press the latch inside down until the gate opens, pull the peg out, and let the ball roll out down a short chute into a basin, all within 30 s of the first motion.",
+     "family": "d11_moving_fixture_unlock",
+     "robot": "i2rt-yam-bimanual-real",
+     "body": "bimanual",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "pandadyn/d11_moving_fixture_unlock",
+      "title": "D11 Moving Fixture Unlock"
+     },
+     "setup": "Two YAM arms face each other across the table, the right one raised on a block and carrying a printed square peg, the left one with its bare gripper. A palm-sized grey printed fixture stands on a post: a short channel holding a blue ball behind an orange spring-loaded gate, a handle at the back, and a square socket beside it whose button opens the gate; next to it a short sloping chute leads into a shallow basin. Done: the five states in order within 30 s: the fixture gripped and lifted off its post, the peg in the socket while the fixture moves, the latch pressed until the gate opens, the peg pulled out with the fixture still held, and the ball, let out over the top of the chute, at rest in the basin. The scene is set from the task's layout before each trial, then the agent starts. Two fixed cameras show it the scene, and more cameras record it for the judges only. The agent may ask for a reset up to three times; only the last episode is judged, and its 30 s count from the robot's first motion. Two judges who were not at the trial score it from the recordings and the robot's own record of its motion, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d11-moving-fixture-unlock.jpg?v=fbf8602d",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d11-moving-fixture-unlock_card.jpg?v=23eecd15",
+      "aspect": 2.825,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d11-moving-fixture-unlock.jpg?v=2b398641",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d11-moving-fixture-unlock.mp4?v=dcb0f091",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 12,
+      "note": "The same task in simulation, on two I2RT YAM arms"
+     }
+    },
+    {
+     "id": "d12_reciprocal_sliding_transfer",
+     "title": "D12 Reciprocal Sliding Transfer",
+     "sentence": "Two arms face each other, each holding a flat scoop open towards the other, with a slippery cube on the left scoop. Without tilting the scoops, slide the cube across onto the right scoop while both move together, stop it there, carry it to a new place, slide it back the same way onto the moving left scoop, and set it down on the platform, all within 30 s of the first motion.",
+     "family": "d12_reciprocal_sliding_transfer",
+     "robot": "i2rt-yam-bimanual-real",
+     "body": "bimanual",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "pandadyn/d12_reciprocal_sliding_transfer",
+      "title": "D12 Reciprocal Sliding Transfer"
+     },
+     "setup": "Two YAM arms stand facing each other across the table, each carrying a blue printed scoop about the size of a side plate, walled on three sides and open towards the other arm; the two open edges almost touch. A small yellow cube covered with slippery film lies on the left scoop, and a wooden-brown block stands on the table beside the scoops as the output platform. Done: the five states in order within 30 s: the cube slid along the left scoop, caught on the moving right scoop which then stops, carried to a new place, caught the same way on the moving left scoop which then stops, and resting on the platform, clear of both scoops. The scene is set from the task's layout before each trial, then the agent starts. Two fixed cameras show it the scene, and more cameras record it for the judges only. The agent may ask for a reset up to three times; only the last episode is judged, and its 30 s count from the robot's first motion. Two judges who were not at the trial score it from the recordings and the robot's own record of its motion, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d12-reciprocal-sliding-transfer.jpg?v=31fde4c6",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d12-reciprocal-sliding-transfer_card.jpg?v=3206bb2f",
+      "aspect": 2.825,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d12-reciprocal-sliding-transfer.jpg?v=e52098d4",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d12-reciprocal-sliding-transfer.mp4?v=d3db9e38",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 13,
+      "note": "The same task in simulation, on two I2RT YAM arms"
+     }
+    },
+    {
+     "id": "d13_supported_cube_flip_relay",
+     "title": "D13 Supported Cube Flip Relay",
+     "sentence": "Two arms face each other: the left one carries a tray with a cube on it, the right one a small pusher. While the tray keeps moving, tip the cube over with a short push so that it rolls onto its side by itself, move it on the tray, tip it once more the same way, and bring the tray to the output point, all within 30 s of the first motion.",
+     "family": "d13_supported_cube_flip_relay",
+     "robot": "i2rt-yam-bimanual-real",
+     "body": "bimanual",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "pandadyn/d13_supported_cube_flip_relay",
+      "title": "D13 Supported Cube Flip Relay"
+     },
+     "setup": "Two YAM arms stand facing each other across the table, offset sideways. The left arm carries a shallow light grey square tray, a quarter of a metre across, with a white cube about 4 cm across on it, its face towards the right arm red and its bottom face blue; the right arm carries a small printed pusher plate. The presentation and output points are points in the air, drawn only on the layout. Done: the five states in order within 30 s: the tray at the presentation point, a first tip while the tray moves that leaves the red face up, the cube moved on the tray, a second tip that leaves the blue face up, and the tray holding the cube at rest at the output point. The scene is set from the task's layout before each trial, then the agent starts. Two fixed cameras show it the scene, and more cameras record it for the judges only. The agent may ask for a reset up to three times; only the last episode is judged, and its 30 s count from the robot's first motion. Two judges who were not at the trial score it from the recordings and the robot's own record of its motion, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d13-supported-cube-flip-relay.jpg?v=4fc21cc3",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d13-supported-cube-flip-relay_card.jpg?v=e5175334",
+      "aspect": 2.825,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d13-supported-cube-flip-relay.jpg?v=be4e29f5",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_d13-supported-cube-flip-relay.mp4?v=4a2faae5",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 8,
+      "note": "The same task in simulation, on two I2RT YAM arms"
+     }
+    },
+    {
+     "id": "s01_cup_route_delivery",
+     "title": "S01 Cup Route Delivery",
+     "sentence": "One arm holds a square cup. Break a light beam so that a ball drops from high above, catch it in the cup, pour it into the farther of two channels, let it roll off the end and bounce off a tilted plate, catch it again in the air, and put it into a cart that slides back and forth, all within 30 s of the first motion.",
+     "family": "s01_cup_route_delivery",
+     "robot": "i2rt-yam-real",
+     "body": "arm",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "pandadyn/s01_cup_route_delivery",
+      "title": "S01 Cup Route Delivery"
+     },
+     "setup": "One YAM arm on a pedestal at the table edge holds a blue square cup about a hand and a half wide. An orange ball the size of a ping-pong ball waits in a small tube high above the cup; beside the arm run two level grey channels, each ending above a tilted steel plate, and a blue open box sits on a motor-driven rail in front of the arm, starting to slide back and forth when a light beam beside the cup is broken. Done: the ball caught in the cup, poured into the far channel without touching the near one, bounced off that channel's plate after rolling off its end, caught again in the air, and lying still in the moving cart for a second, clear of the cup, in that order and within 30 s. The scene is set from the task's layout before each trial, then the agent starts. Two fixed cameras show it the scene, and more cameras record it for the judges only. The agent may ask for a reset up to three times; only the last episode is judged, and its 30 s count from the robot's first motion. Two judges who were not at the trial score it from the recordings and the robot's own record of its motion, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s01-cup-route-delivery.jpg?v=621b90cc",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s01-cup-route-delivery_card.jpg?v=0f80caf9",
+      "aspect": 2.21,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_s01-cup-route-delivery.jpg?v=38f47ca5",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_s01-cup-route-delivery.mp4?v=f5d4a195",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 16,
+      "note": "The same task in simulation, on one I2RT YAM arm"
+     }
+    },
+    {
+     "id": "s02_plate_catch_transport_release",
+     "title": "S02 Plate Catch Transport Release",
+     "sentence": "One arm holds a flat plate with no rim. Break a light beam so that a ball drops from a holder above the plate, catch the ball on the plate and settle it at the centre, carry it through two waypoints without letting it roll off, settle it again, and tip it into a basin that slides back and forth, all within 30 s of the first motion.",
+     "family": "s02_plate_catch_transport_release",
+     "robot": "i2rt-yam-real",
+     "body": "arm",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "pandadyn/s02_plate_catch_transport_release",
+      "title": "S02 Plate Catch Transport Release"
+     },
+     "setup": "One YAM arm on a low riser holds a white square plate about two hands wide, with no rim. An orange ball the size of a ping-pong ball waits in a small tube on an arm above the plate, an invisible light beam crosses the table in front of the plate, and a blue open box sits on a motor-driven rail beside it, starting to slide back and forth when the beam is broken. Done: the ball caught on the plate after falling free and settled at its centre, carried through both waypoints, settled again, and lying still in the moving basin for a second, off the plate, in that order and within 30 s. The scene is set from the task's layout before each trial, then the agent starts. Two fixed cameras show it the scene, and more cameras record it for the judges only. The agent may ask for a reset up to three times; only the last episode is judged, and its 30 s count from the robot's first motion. Two judges who were not at the trial score it from the recordings and the robot's own record of its motion, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s02-plate-catch-transport-release.jpg?v=a314eb35",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s02-plate-catch-transport-release_card.jpg?v=822fc919",
+      "aspect": 2.227,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_s02-plate-catch-transport-release.jpg?v=a967ce7d",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_s02-plate-catch-transport-release.mp4?v=f9a8eb6e",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 11,
+      "note": "The same task in simulation, on one I2RT YAM arm"
+     }
+    },
+    {
+     "id": "s03_clear_gate_hockey",
+     "title": "S03 Clear Gate Hockey",
+     "sentence": "One arm holds an upright paddle beside an air table. Break a light beam so that a puck is knocked towards you, touch it, strike it into a blue blocker bar hard enough to push the bar aside, let the puck slide back by itself, then strike it again so that it banks off the green rail, without touching the grey one, and crosses the goal line, all within 30 s of the first motion.",
+     "family": "s03_clear_gate_hockey",
+     "robot": "i2rt-yam-real",
+     "body": "arm",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "pandadyn/s03_clear_gate_hockey",
+      "title": "S03 Clear Gate Hockey"
+     },
+     "setup": "One YAM arm on a riser at the edge of an air table holds a blue paddle; an orange square puck waits in a cradle at the far end, where a small pendulum knocks it towards the arm once a light beam across the table is broken. A blue bar hanging from two rods stands in front of the goal and can slide sideways; a green rail runs in front of the arm, a grey rail along one side and an orange backstop behind the goal. Done: the puck struck into the bar so the bar slides more than 65 mm aside, back across the recovery line by itself, struck again, banked off the green rail without touching the grey one, and across the goal line, in that order and within 30 s. The scene is set from the task's layout before each trial, then the agent starts. Two fixed cameras show it the scene, and more cameras record it for the judges only. The agent may ask for a reset up to three times; only the last episode is judged, and its 30 s count from the robot's first motion. Two judges who were not at the trial score it from the recordings and the robot's own record of its motion, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s03-clear-gate-hockey.jpg?v=c9805361",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s03-clear-gate-hockey_card.jpg?v=45526579",
+      "aspect": 2.55,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_s03-clear-gate-hockey.jpg?v=bcf810fe",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_s03-clear-gate-hockey.mp4?v=6673de79",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 22,
+      "note": "The same task in simulation, on one I2RT YAM arm"
+     }
+    },
+    {
+     "id": "s04_impact_release_relay",
+     "title": "S04 Impact Release Relay",
+     "sentence": "One arm holds an upright paddle. Strike a rolling cue ball into the tail of a gate so that the gate swings open and lets a ball roll down a chute, then hit that ball through a passage between two walls and stop it in a target circle, all within 30 s of the first motion.",
+     "family": "s04_impact_release_relay",
+     "robot": "i2rt-yam-real",
+     "body": "arm",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "pandadyn/s04_impact_release_relay",
+      "title": "S04 Impact Release Relay"
+     },
+     "setup": "One YAM arm on the table holds a blue paddle above a raised blue deck; a small orange cue ball waits at the top of a short ramp at the deck's far end and rolls along the deck when the robot first breaks a light beam across it. Beside the deck an orange ball rests in a sloping grey chute behind an orange gate, whose long tail reaches over the deck, and two orange walls form a passage leading to a circle taped on the table. Done: the cue ball struck into the gate's tail, the gate swung open and the ball rolling down the chute, the ball hit through the passage, then touched again and at rest inside the circle for a second, in that order and within 30 s. The scene is set from the task's layout before each trial, then the agent starts. Two fixed cameras show it the scene, and more cameras record it for the judges only. The agent may ask for a reset up to three times; only the last episode is judged, and its 30 s count from the robot's first motion. Two judges who were not at the trial score it from the recordings and the robot's own record of its motion, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s04-impact-release-relay.jpg?v=344f82a3",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s04-impact-release-relay_card.jpg?v=1030a45d",
+      "aspect": 2.478,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_s04-impact-release-relay.jpg?v=dac59bec",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_s04-impact-release-relay.mp4?v=a8b54067",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 4,
+      "note": "The same task in simulation, on one I2RT YAM arm"
+     }
+    },
+    {
+     "id": "s05_sliding_receive_align_deliver",
+     "title": "S05 Sliding Receive Align Deliver",
+     "sentence": "One arm holds a shallow tray that is open on one side. Break a light beam so that a small cube slides down a slippery lane, catch it on the tray as it slides off the end, nudge the level tray so the cube slides to a mark, carry it past two waypoints, move along with a sliding platform and set the cube down on it, all within 30 s of the first motion.",
+     "family": "s05_sliding_receive_align_deliver",
+     "robot": "i2rt-yam-real",
+     "body": "arm",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "pandadyn/s05_sliding_receive_align_deliver",
+      "title": "S05 Sliding Receive Align Deliver"
+     },
+     "setup": "One YAM arm clamped on the table holds a blue square tray, open on the side facing a gently sloping orange lane. An orange cube waits at the top of the lane behind a small latch, and a blue platform beside the lane starts sliding slowly back and forth on a rail when a light beam under the tray is broken. Done: the cube received on the tray, slid to the drawn mark by the tray's own motion while the tray stays level, carried past two waypoints, the tray moving alongside the platform, and the cube resting on the moving platform for a second, clear of the tray, in that order and within 30 s. The scene is set from the task's layout before each trial, then the agent starts. Two fixed cameras show it the scene, and more cameras record it for the judges only. The agent may ask for a reset up to three times; only the last episode is judged, and its 30 s count from the robot's first motion. Two judges who were not at the trial score it from the recordings and the robot's own record of its motion, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s05-sliding-receive-align-deliver.jpg?v=eb70173a",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s05-sliding-receive-align-deliver_card.jpg?v=ebd8b1b9",
+      "aspect": 2.842,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_s05-sliding-receive-align-deliver.jpg?v=0bcb91b4",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_s05-sliding-receive-align-deliver.mp4?v=335b1a16",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 9,
+      "note": "The same task in simulation, on one I2RT YAM arm"
+     }
+    },
+    {
+     "id": "s06_cube_flip_route_recover",
+     "title": "S06 Cube Flip Route Recover",
+     "sentence": "One arm holds a small pusher blade. Tip the cube over with a short push so that it finishes the tip by itself with its marked face on top, push it onto the chute, let it slide down, meet it from below near the chute's end while it still slides, and bring it to rest in the pocket with the same face up, all within 30 s of the first motion.",
+     "family": "s06_cube_flip_route_recover",
+     "robot": "i2rt-yam-real",
+     "body": "arm",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "pandadyn/s06_cube_flip_route_recover",
+      "title": "S06 Cube Flip Route Recover"
+     },
+     "setup": "One YAM arm on the table holds a small blue pusher blade beside a short route. An orange cube the size of a large dice stands on a raised orange launch surface, with a black dot on the face turned away from a grey chute that runs down from the surface's edge to a blue pocket on the table. Done: after a short push the cube tipped over by itself so that its dotted face is on top, slid down the chute untouched for at least 120 mm, met by the blade from the downhill side while still sliding fast, and lying still in the pocket with the dot on top, in that order and within 30 s. The scene is set from the task's layout before each trial, then the agent starts. Two fixed cameras show it the scene, and more cameras record it for the judges only. The agent may ask for a reset up to three times; only the last episode is judged, and its 30 s count from the robot's first motion. Two judges who were not at the trial score it from the recordings and the robot's own record of its motion, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s06-cube-flip-route-recover.jpg?v=d44b7e1a",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s06-cube-flip-route-recover_card.jpg?v=85d88286",
+      "aspect": 2.483,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_s06-cube-flip-route-recover.jpg?v=64cba3b4",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_s06-cube-flip-route-recover.mp4?v=620c5990",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 10,
+      "note": "The same task in simulation, on one I2RT YAM arm"
+     }
+    },
+    {
+     "id": "s07_conveyor_load_brake_unload",
+     "title": "S07 Conveyor Load Brake Unload",
+     "sentence": "A small cube rides a running belt conveyor, and a carriage runs along a rail beside it. Pick the cube off the moving belt, set it on the running carriage and let go, grip the carriage's handle so that it stops, then pick the cube up again and put it in a small box, all within 30 s of the first motion.",
+     "family": "s07_conveyor_load_brake_unload",
+     "robot": "i2rt-yam-real",
+     "body": "arm",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "pandadyn/s07_conveyor_load_brake_unload",
+      "title": "S07 Conveyor Load Brake Unload"
+     },
+     "setup": "One I2RT YAM arm stands at the table with a short dark belt conveyor in front of it, a 36 mm orange cube lying on the belt, a blue tray with an upright grey handle on a straight rail beside it, and a small blue open box behind. The belt and the carriage stand still until the arm's fingers first break a light beam over the belt; then the belt carries the cube along and the carriage runs slowly along its rail, and gripping the handle stops it. Done: the five states in order within 30 s: the cube gripped on the moving belt and lifted, let go on the running carriage, the handle gripped with the carriage stopped and the cube still on it, the cube lifted off again, and the cube at rest near the middle of the box. The scene is set from the task's layout before each trial, then the agent starts. Two fixed cameras show it the scene, and more cameras record it for the judges only. The agent may ask for a reset up to three times; only the last episode is judged, and its 30 s count from the robot's first motion. Two judges who were not at the trial score it from the recordings and the robot's own record of its motion, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s07-conveyor-load-brake-unload.jpg?v=275153f9",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s07-conveyor-load-brake-unload_card.jpg?v=631c0469",
+      "aspect": 2.633,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_s07-conveyor-load-brake-unload.jpg?v=5385de40",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_s07-conveyor-load-brake-unload.mp4?v=d62d9ee6",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 18,
+      "note": "The same task in simulation, on one I2RT YAM arm"
+     }
+    },
+    {
+     "id": "s08_load_switch_recover",
+     "title": "S08 Load Switch Recover",
+     "sentence": "Press the start button, pick a small cube off a running conveyor and drop it into a cart that a slow belt carries towards a switch, push the switch over so that it sends the cart into the lane nearer the robot, and lift the cube back out of the cart before the cart runs far down that lane, all within 30 s of the first motion.",
+     "family": "s08_load_switch_recover",
+     "robot": "i2rt-yam-real",
+     "body": "arm",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "pandadyn/s08_load_switch_recover",
+      "title": "S08 Load Switch Recover"
+     },
+     "setup": "One YAM arm stands beside two belts: a short grey conveyor with an orange 36 mm cube on it, and a wide, low lane belt carrying an open blue cart towards a yellow switch blade that splits the belt into two lanes. A red start button beside the robot starts both belts. Done: the five states in order within 30 s: the cube picked off the moving conveyor and lifted, dropped into the moving cart, the switch pushed over before the cart arrives, the cart turned into the near lane, and the cube lifted back out and held clear of the cart for 1 s. The scene is set from the task's layout before each trial, then the agent starts. Two fixed cameras show it the scene, and more cameras record it for the judges only. The agent may ask for a reset up to three times; only the last episode is judged, and its 30 s count from the robot's first motion. Two judges who were not at the trial score it from the recordings and the robot's own record of its motion, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s08-load-switch-recover.jpg?v=2ee8ad8c",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s08-load-switch-recover_card.jpg?v=345ed915",
+      "aspect": 2.057,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_s08-load-switch-recover.jpg?v=b17b99bf",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_s08-load-switch-recover.mp4?v=f4a43580",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 23,
+      "note": "The same task in simulation, on one I2RT YAM arm"
+     }
+    },
+    {
+     "id": "s09_toss_recatch_delivery",
+     "title": "S09 Toss Recatch Delivery",
+     "sentence": "One arm holds a shallow cup on a long side bar, with a ball in it. Bring the cup to the launch point, toss the ball straight up out of the cup, move the cup sideways and catch the ball again, then drop it into a box that slides back and forth on a rail, all within 30 s of the first motion.",
+     "family": "s09_toss_recatch_delivery",
+     "robot": "i2rt-yam-real",
+     "body": "arm",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "pandadyn/s09_toss_recatch_delivery",
+      "title": "S09 Toss Recatch Delivery"
+     },
+     "setup": "One I2RT YAM arm stands on a grey riser block, a shallow blue cup open on one side clamped to its gripper on a long bar, with a small orange ball lying in the cup. In front of the arm a blue open box slides slowly back and forth on a rail, driven by a motor. Done: the five states in order within 30 s: the ball steady in the cup, the cup at the launch point, a real toss with the ball flying free above the cup, the ball caught again with the cup moved sideways, and the ball at rest in the moving box, clear of the cup. The scene is set from the task's layout before each trial, then the agent starts. Two fixed cameras show it the scene, and more cameras record it for the judges only. The agent may ask for a reset up to three times; only the last episode is judged, and its 30 s count from the robot's first motion. Two judges who were not at the trial score it from the recordings and the robot's own record of its motion, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s09-toss-recatch-delivery.jpg?v=4f50d066",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s09-toss-recatch-delivery_card.jpg?v=702deaa7",
+      "aspect": 2.425,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_s09-toss-recatch-delivery.jpg?v=8a6a12f9",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_s09-toss-recatch-delivery.mp4?v=205906a8",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 15,
+      "note": "The same task in simulation, on one I2RT YAM arm"
+     }
+    },
+    {
      "id": "s10_swinging_load_transit_dock",
      "title": "S10 Swinging Load Transit Dock",
      "sentence": "Grip the bar of a carrier with a pendulum hanging from it, lift it off its ledges and let the pendulum settle. Carry it past an obstacle through one waypoint, stop at a second and let the swing settle again, then lower it slowly until the pendulum's ball rests in a small open box, still holding the bar, all within 30 s of the first motion.",
@@ -426,6 +1428,70 @@
       "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s10-swinging-load-transit-dock_card.jpg?v=2931e26f",
       "aspect": 3.177,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     }
+    },
+    {
+     "id": "s11_cylinder_rescue_route_deliver",
+     "title": "S11 Cylinder Rescue Route Deliver",
+     "sentence": "Press the start pad with the tray on the arm to release a cylinder down a short lane, catch it in the tray and settle it lying left to right, send it rolling through a guide channel, catch it again at the far end, and lay it, still left to right, into a pocket sliding back and forth, all within 30 s of the first motion.",
+     "family": "s11_cylinder_rescue_route_deliver",
+     "robot": "i2rt-yam-real",
+     "body": "arm",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "pandadyn/s11_cylinder_rescue_route_deliver",
+      "title": "S11 Cylinder Rescue Route Deliver"
+     },
+     "setup": "One YAM arm stands on a riser with a small blue tray, open on one side, clamped to its gripper. An orange cylinder with rounded ends, about as long as a finger and as thick as a broom handle, lies behind a gate on a short grey lane; beside it are a grey guide channel on a block and a blue open box riding on a motorised rail, and pressing a small start pad drops the gate and sets the box sliding. Done: the five states in order within 30 s: the cylinder caught in the tray, at rest in it lying left to right, rolled through the channel from its entry past its far end, caught and at rest in the tray again, and at rest lying left to right in the sliding box for 1 s while it moves. The scene is set from the task's layout before each trial, then the agent starts. Two fixed cameras show it the scene, and more cameras record it for the judges only. The agent may ask for a reset up to three times; only the last episode is judged, and its 30 s count from the robot's first motion. Two judges who were not at the trial score it from the recordings and the robot's own record of its motion, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s11-cylinder-rescue-route-deliver.jpg?v=cbde3dc1",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s11-cylinder-rescue-route-deliver_card.jpg?v=0ca055a5",
+      "aspect": 2.408,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_s11-cylinder-rescue-route-deliver.jpg?v=cfbd6bbc",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_s11-cylinder-rescue-route-deliver.mp4?v=50ca7cb5",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 14,
+      "note": "The same task in simulation, on one I2RT YAM arm"
+     }
+    },
+    {
+     "id": "s12_moving_bridge_puck_relay",
+     "title": "S12 Moving Bridge Puck Relay",
+     "sentence": "One arm with a paddle on its gripper faces a puck that is kicked towards it the moment the robot starts. Strike the puck back onto a turning bridge while it still slides fast, let the bridge carry it onto the exit lane, touch it there with the paddle, then strike it again through a gate's doorway while the gate is wide open and on across the goal line, all within 30 s of the first motion.",
+     "family": "s12_moving_bridge_puck_relay",
+     "robot": "i2rt-yam-real",
+     "body": "arm",
+     "modes": [
+      "real robot"
+     ],
+     "budget_min": 60,
+     "twin": {
+      "task": "pandadyn/s12_moving_bridge_puck_relay",
+      "title": "S12 Moving Bridge Puck Relay"
+     },
+     "setup": "One YAM arm holds a black paddle on its gripper above a short white lane, where a small square orange puck waits in front of a little kicker arm. Beside the lane a blue platform about as long as a hand turns slowly, and across a second, longer white lane a yellow gate swings open and shut every few seconds, with a dark backstop at the lane's end. Done: the five states in order within 30 s: the puck struck while still fast, carried by the bridge onto the exit lane, touched by the paddle, struck again after a gap, and slid through the open doorway without touching the gate and across the goal line with the gate still open. The scene is set from the task's layout before each trial, then the agent starts. Two fixed cameras show it the scene, and more cameras record it for the judges only. The agent may ask for a reset up to three times; only the last episode is judged, and its 30 s count from the robot's first motion. Two judges who were not at the trial score it from the recordings and the robot's own record of its motion, without knowing which agent ran.",
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s12-moving-bridge-puck-relay.jpg?v=e8e3564b",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s12-moving-bridge-puck-relay_card.jpg?v=c388f03f",
+      "aspect": 3.098,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_s12-moving-bridge-puck-relay.jpg?v=6c59545c",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/yam_s12-moving-bridge-puck-relay.mp4?v=adf9bc83",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 22,
+      "note": "The same task in simulation, on one I2RT YAM arm"
      }
     }
    ]

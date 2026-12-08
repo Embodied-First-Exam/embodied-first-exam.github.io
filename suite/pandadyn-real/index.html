@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RoboDynamicExam · Embodied First Exam</title>
-<meta name="description" content="RoboDynamicExam, a suite of the Embodied First Exam, an agentic robotics benchmark for coding agents. Two RoboDynamicExam tasks on real Franka Panda arms: a…">
+<meta name="description" content="RoboDynamicExam, a suite of the Embodied First Exam, an agentic robotics benchmark for coding agents. Twenty-five RoboDynamicExam tasks on real Franka Panda…">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%230f141a'/%3E%3Crect x='8.8' y='22.6' width='10.4' height='3' rx='1.5' fill='%23f4f6f9'/%3E%3Crect x='12.1' y='10' width='3.8' height='12' fill='%23f4f6f9'/%3E%3Cpath d='M14 10L9.2 14.8' stroke='%23f4f6f9' stroke-width='3.5'/%3E%3Cpath d='M10.5 16.2L7.9 13.6M10.5 16.2L9.2 17.5M7.9 13.6L6.6 14.9' stroke='%23f4f6f9' stroke-width='1.8'/%3E%3Ccircle cx='14' cy='21.4' r='2.8' fill='%23f4f6f9'/%3E%3Ccircle cx='14' cy='10' r='2.8' fill='%234fc1d4'/%3E%3Cpath d='M18.6 18.6L20.9 20.9L25.2 15.8' stroke='%23ff7b4f' stroke-width='2.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.embodied-first-exam.ai/suite/pandadyn-real/">
 <meta property="og:title" content="RoboDynamicExam · Embodied First Exam">
-<meta property="og:description" content="RoboDynamicExam, a suite of the Embodied First Exam, an agentic robotics benchmark for coding agents. Two RoboDynamicExam tasks on real Franka Panda arms: a…">
+<meta property="og:description" content="RoboDynamicExam, a suite of the Embodied First Exam, an agentic robotics benchmark for coding agents. Twenty-five RoboDynamicExam tasks on real Franka Panda…">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@ManlingLi_">
 <meta name="twitter:creator" content="@ManlingLi_">
@@ -48,13 +48,13 @@
       <div>
         <p class="kicker"><span class="code-mark" title="RoboDynamicExam">PDR</span> &nbsp;a real-robot suite · One or two arms, real robots</p>
         <h1 style="margin:10px 0 0;font:800 clamp(40px,5.6vw,76px)/.95 var(--display);letter-spacing:-.035em">RoboDynamicExam</h1>
-        <p class="lead" style="margin:16px 0 0;font-size:18px;color:var(--ink-2)">Two RoboDynamicExam tasks on real Franka Panda arms: a ball rolling in a carried tray and a swinging load, each within 30 seconds.</p>
-        <p class="desc">Two tasks of the RoboDynamicExam suite, set up on real robots. In each, something moves by itself, a ball rolling in a tray or a swinging pendulum, and the robot must pass through a sequence of states in order within 30 s of its first motion. Two Franka Panda arms facing each other carry a tray between their support forks, and one Franka Panda with a Franka Hand carries a swinging load. Two fixed cameras show the scene. The agent may reset the scene up to three times, and only the last episode is judged: two judges score it from its recordings and from the robots' own record of their motion. Each task links to its simulation twin in the RoboDynamicExam suite.</p>
+        <p class="lead" style="margin:16px 0 0;font-size:18px;color:var(--ink-2)">Twenty-five RoboDynamicExam tasks on real Franka Panda and I2RT YAM arms: balls, pucks, cubes and loads in motion, each sequence within 30 seconds.</p>
+        <p class="desc">Twenty-five tasks of the RoboDynamicExam suite, set up on real robots. In each, something moves by itself or is set moving: a falling or flying ball, a sliding puck, a moving cart, a conveyor, a pendulum or a swinging gate, and the robot must pass through a sequence of states in order within 30 s of its first motion. Two tasks run on Franka Panda arms: two arms facing each other carry a tray between their support forks, and one arm with a Franka Hand carries a swinging load. The other twenty-three run on I2RT YAM arms, twelve on two arms and eleven on one, each arm with its gripper or a printed tool such as a cup, a paddle, a scoop or a tray. Two fixed cameras show the scene. The agent may reset the scene up to three times, and only the last episode is judged: two judges score it from its recordings and from the robots' own record of their motion. Each task links to its simulation twin in the RoboDynamicExam suite; a task whose card shows a simulation video shows the same task on YAM arms in simulation.</p>
         
         
       </div>
  <div><div class="cover frame"></div>
-        <table class="facts-table" style="margin-top:16px"><tbody><tr><th>Origin</th><td>built by the exam’s team: two tasks of the RoboDynamicExam suite, on real robots</td></tr><tr><th>Simulator</th><td>None: a real robot</td></tr><tr><th>Robot</th><td>Two Franka Panda arms facing each other, each with a support fork, One Franka Panda arm with a Franka Hand</td></tr><tr><th>Tasks</th><td>2 tasks · 2 tests</td></tr><tr><th>Agent time</th><td>60 min</td></tr></tbody></table></div>
+        <table class="facts-table" style="margin-top:16px"><tbody><tr><th>Origin</th><td>built by the exam’s team: twenty-five tasks of the RoboDynamicExam suite, on real robots</td></tr><tr><th>Simulator</th><td>None: a real robot</td></tr><tr><th>Robot</th><td>Two Franka Panda arms facing each other, each with a support fork, One Franka Panda arm with a Franka Hand, Two I2RT YAM arms, each with its gripper or a printed tool, One I2RT YAM arm with its gripper or a printed tool</td></tr><tr><th>Tasks</th><td>25 tasks · 25 tests</td></tr><tr><th>Agent time</th><td>60 min</td></tr></tbody></table></div>
     </div><!--/pre:suite-head--></header>
 
   <!-- the suite's videos on a real robot (data: suites[].real_robot), shown only when the suite has some -->
@@ -83,15 +83,84 @@
       <div class="sec-index">02</div>
       <div class="sec-title">
         <h2>Tasks</h2>
-        <p id="suite-tasks-count" data-pre><!--pre:suite-tasks-count-->2 tasks · 2 tests<!--/pre:suite-tasks-count--></p>
+        <p id="suite-tasks-count" data-pre><!--pre:suite-tasks-count-->25 tasks · 25 tests<!--/pre:suite-tasks-count--></p>
       </div>
     </div>
-    <div id="tasks" data-pre><!--pre:tasks--><div class="task-grid"><button class="task-card" data-task="pandadyn-real/d04_shared_tray_transport_discharge">
+    <div id="tasks" data-pre><!--pre:tasks--><div class="task-grid"><button class="task-card" data-task="pandadyn-real/d01_reciprocal_cup_relay">
+    <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
+    <div class="body"><h4>D01 Reciprocal Cup Relay</h4>
+      </div></button><button class="task-card" data-task="pandadyn-real/d02_strike_catch_merge">
+    <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
+    <div class="body"><h4>D02 Strike Catch Merge</h4>
+      </div></button><button class="task-card" data-task="pandadyn-real/d03_cooperative_puck_course">
+    <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
+    <div class="body"><h4>D03 Cooperative Puck Course</h4>
+      </div></button><button class="task-card" data-task="pandadyn-real/d04_shared_tray_transport_discharge">
     <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
     <div class="body"><h4>D04 Shared Tray Transport Discharge</h4>
+      </div></button><button class="task-card" data-task="pandadyn-real/d05_moving_ramp_relay">
+    <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
+    <div class="body"><h4>D05 Moving Ramp Relay</h4>
+      </div></button><button class="task-card" data-task="pandadyn-real/d06_moving_bank_relay">
+    <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
+    <div class="body"><h4>D06 Moving Bank Relay</h4>
+      </div></button><button class="task-card" data-task="pandadyn-real/d07_spring_gate_switchyard">
+    <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
+    <div class="body"><h4>D07 Spring Gate Switchyard</h4>
+      </div></button><button class="task-card" data-task="pandadyn-real/d08_pendulum_energy_relay">
+    <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
+    <div class="body"><h4>D08 Pendulum Energy Relay</h4>
+      </div></button><button class="task-card" data-task="pandadyn-real/d09_lever_launch_catch_reload">
+    <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
+    <div class="body"><h4>D09 Lever Launch Catch Reload</h4>
+      </div></button><button class="task-card" data-task="pandadyn-real/d10_moving_grasp_handover">
+    <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
+    <div class="body"><h4>D10 Moving Grasp Handover</h4>
+      </div></button><button class="task-card" data-task="pandadyn-real/d11_moving_fixture_unlock">
+    <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
+    <div class="body"><h4>D11 Moving Fixture Unlock</h4>
+      </div></button><button class="task-card" data-task="pandadyn-real/d12_reciprocal_sliding_transfer">
+    <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
+    <div class="body"><h4>D12 Reciprocal Sliding Transfer</h4>
+      </div></button><button class="task-card" data-task="pandadyn-real/d13_supported_cube_flip_relay">
+    <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
+    <div class="body"><h4>D13 Supported Cube Flip Relay</h4>
+      </div></button><button class="task-card" data-task="pandadyn-real/s01_cup_route_delivery">
+    <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
+    <div class="body"><h4>S01 Cup Route Delivery</h4>
+      </div></button><button class="task-card" data-task="pandadyn-real/s02_plate_catch_transport_release">
+    <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
+    <div class="body"><h4>S02 Plate Catch Transport Release</h4>
+      </div></button><button class="task-card" data-task="pandadyn-real/s03_clear_gate_hockey">
+    <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
+    <div class="body"><h4>S03 Clear Gate Hockey</h4>
+      </div></button><button class="task-card" data-task="pandadyn-real/s04_impact_release_relay">
+    <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
+    <div class="body"><h4>S04 Impact Release Relay</h4>
+      </div></button><button class="task-card" data-task="pandadyn-real/s05_sliding_receive_align_deliver">
+    <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
+    <div class="body"><h4>S05 Sliding Receive Align Deliver</h4>
+      </div></button><button class="task-card" data-task="pandadyn-real/s06_cube_flip_route_recover">
+    <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
+    <div class="body"><h4>S06 Cube Flip Route Recover</h4>
+      </div></button><button class="task-card" data-task="pandadyn-real/s07_conveyor_load_brake_unload">
+    <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
+    <div class="body"><h4>S07 Conveyor Load Brake Unload</h4>
+      </div></button><button class="task-card" data-task="pandadyn-real/s08_load_switch_recover">
+    <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
+    <div class="body"><h4>S08 Load Switch Recover</h4>
+      </div></button><button class="task-card" data-task="pandadyn-real/s09_toss_recatch_delivery">
+    <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
+    <div class="body"><h4>S09 Toss Recatch Delivery</h4>
       </div></button><button class="task-card" data-task="pandadyn-real/s10_swinging_load_transit_dock">
     <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
     <div class="body"><h4>S10 Swinging Load Transit Dock</h4>
+      </div></button><button class="task-card" data-task="pandadyn-real/s11_cylinder_rescue_route_deliver">
+    <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
+    <div class="body"><h4>S11 Cylinder Rescue Route Deliver</h4>
+      </div></button><button class="task-card" data-task="pandadyn-real/s12_moving_bridge_puck_relay">
+    <div class="media"><span class="code-mark" title="RoboDynamicExam">PDR</span></div>
+    <div class="body"><h4>S12 Moving Bridge Puck Relay</h4>
       </div></button></div><!--/pre:tasks--></div>
   </section>
 
