@@ -505,13 +505,13 @@
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
      "media": {
-      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_ikea365.jpg?v=13e4f027",
-      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_ikea365.mp4?v=31055cd1",
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_ikea365.jpg?v=12d317c6",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_ikea365.mp4?v=5aa7c05c",
       "motion": true,
       "sim": true,
-      "aspect": 1.778,
+      "aspect": 1.333,
       "seconds": 20,
-      "note": "The same task in simulation, on two I2RT YAM arms · 1.5× speed"
+      "note": "The same task in simulation, on two I2RT YAM arms · 41× speed"
      }
     },
     {
@@ -561,10 +561,10 @@
       "task": "roboarc/knot_untying_01",
       "title": "Knot Untying 01"
      },
-     "setup": "A soft orange rope, 8 mm thick and about 1 m long, lies flat on the table in a ribbon shape: both ends near the arms, a loop on the far side and one crossing. Done: seen from above, no crossing and no overlap, the rope flat on the table, released and still. Before each trial the scene is set from a printed table template and checked against the reference picture, then the agent starts. It sees only the robot's cameras, one above the table and one on each wrist. It may ask for a reset up to twice, and the scene is set again; only the last episode is judged. Two judges who were not at the trial score it from the recordings and a photo of the end state, without knowing which agent ran.",
+     "setup": "A soft orange rope, 8 mm thick and about 1 m long, lies flat on the table in a ribbon shape: both ends on the far side, a loop near the arms and one crossing. Done: seen from above, no crossing and no overlap, the rope flat on the table, released and still. Before each trial the scene is set from a printed table template and checked against the reference picture, then the agent starts. It sees only the robot's cameras, one above the table and one on each wrist. It may ask for a reset up to twice, and the scene is set again; only the last episode is judged. Two judges who were not at the trial score it from the recordings and a photo of the end state, without knowing which agent ran.",
      "sop": {
-      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_knot-untying.jpg?v=72538ce4",
-      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_knot-untying_card.jpg?v=ad40a745",
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_knot-untying.jpg?v=c4d05697",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_knot-untying_card.jpg?v=47123653",
       "aspect": 2.632,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      }
