@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Each real-robot task's text in data/realworld.json (`setup`, the panel's Task section) from its prompt: the `## Task`
 section of the task's instruction.md in the realworld repo (owner, 2026-12-08: the short prompt the agent gets, in place
-of the long setup paragraph). Every task of every real-robot suite must map to a task folder, or the script stops.
+of the long setup paragraph), and `repo_dir`, the task's folder in that repo (the panel's link to its files and SOP on
+GitHub). Every task of every real-robot suite must map to a task folder, or the script stops.
 
 usage: python3 scripts/realworld_prompts.py [<realworld repo checkout>] [--check]
   default checkout: $RW_REPO, else ../embodied-first-exam-realworld next to this site
@@ -47,9 +48,11 @@ def main() -> int:
             if not text:
                 missing.append(f"{s['id']}/{t['id']}: no ## Task in {p}")
                 continue
-            if t.get("setup") != text:
+            rel = task_dir(s["id"], t["id"])
+            if t.get("setup") != text or t.get("repo_dir") != rel:
                 changed += 1
                 t["setup"] = text
+                t["repo_dir"] = rel     # the task's folder in the realworld repo (the panel's GitHub link)
     if missing:
         print("not mapped:\n  " + "\n  ".join(missing), file=sys.stderr)
         return 1

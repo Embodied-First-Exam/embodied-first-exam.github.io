@@ -56,6 +56,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 /** Escaped text with Markdown's inline code (`x`) as <code>. */
+const RW_REPO = 'https://github.com/mll-lab-nu/embodied-first-exam-realworld';   // the real-robot tasks' repo (realworld.json repo_dir)
 const prose = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
 const site = (p) => (!p ? '' : /^https?:/.test(p) ? p : p.startsWith('media/') ? MEDIA + p.slice(6) : BASE + p);   // a picture or a video
 const exam = (p) => BASE + (p || '');                               // a page of this site
@@ -90,7 +91,8 @@ const loadTasks = () => (taskData ??= getJSON('data/tasks.json'));
 /** The real-world suites (data/realworld.json, edited by hand; `make data` leaves it alone): tasks set up on real robots, each
  *  suite with the fields of an exam.json suite and its tasks (`tasks`) with those of a tasks.json task, plus `twin` (the
  *  simulated task), `setup` (the prompt the agent gets: the ## Task section of its instruction.md, the panel's Task
- *  section; scripts/realworld_prompts.py) and `sop` (the task's SOP picture), `media` (its real-robot
+ *  section; scripts/realworld_prompts.py), `repo_dir` (its folder in the realworld repo: the panel's GitHub link) and
+ *  `sop` (the task's SOP picture), `media` (its real-robot
  *  clip: `note`, and `cover`, the clip on its card), `teaser` (the suite's cover: a real-robot clip, or its simulation twin's video),
  *  `origin_label` (the Origin line) and `results_note` (in place of the results;
  *  without it the suite page has no Results section) (owner, 2026-12-05: a Real-world group on the Suites page,
@@ -843,7 +845,7 @@ function openTask(ex, t, runs) {
     ${t.setup || t.sop ? `<h3>${t.setup ? 'Task <small>(the prompt the agent gets)</small>' : 'Setup <small>(from the task\'s SOP)</small>'}</h3>${t.sop?.poster && !m.sop ? `<div class="media" style="margin:0 0 12px"><img src="${esc(site(t.sop.poster))}" alt=""><span class="note">${esc(t.sop.note || '')}</span></div>` : ''}${t.setup ? taskText(t.setup) : ''}` : ''}
     <h3>About the task</h3><table class="facts-table"><tbody>${facts.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>
     <div id="drawer-related"></div>
-    <div class="link-list" id="drawer-links"><a class="btn small" href="${exam('suite/')}${s.id}/">More from ${esc(s.name)} <span class="arr">→</span></a></div>`;
+    <div class="link-list" id="drawer-links"><a class="btn small" href="${exam('suite/')}${s.id}/">More from ${esc(s.name)} <span class="arr">→</span></a>${t.repo_dir ? `<a class="btn small" href="${RW_REPO}/tree/main/${esc(t.repo_dir)}" target="_blank" rel="noopener">Task files and SOP on GitHub <span class="arr">↗</span></a>` : ''}</div>`;
   // the runs to watch: this suite's runs index, fetched when the drawer opens; a placeholder holds the place meanwhile
   const key = `${t.suite}/${t.id}`;
   watchable(t.suite).then((m) => {

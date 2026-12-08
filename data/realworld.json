@@ -1,5 +1,5 @@
 {
- "_about": "Real-robot suites: tasks set up on real robots, listed on the Suites page under Real-robot Suites, each with its own page suite/<id>/ (scripts/prerender.py). Edited by hand; make data does not touch this file. A suite takes the fields of a suite in exam.json and a task those of a task in tasks.json, plus: twin (the simulated task, '<suite>/<task id>', and its title), media (the task's real-robot clip, if any: poster, video, note, cover; with sim: true, a clip of the same task in simulation on the real robot's arms, shown as a simulation video), sop (its SOP picture: poster, card, aspect, note), teaser (the suite's cover: a real-robot clip where there is one, else its simulation twin's video), origin_label (the suite's Origin line) and results_note (shown in place of the results; a suite without it has no Results section). A task without twin has no Simulation twin line, and one without media.video no video. setup: the prompt the agent gets, the ## Task section of the task's instruction.md in the realworld repo (make realworld, scripts/realworld_prompts.py; the panel's Task section). The suite's task and test counts, robot bodies and previews follow from its tasks (assets/app.js, realWorld). To add a task with its video: append one entry to the suite's tasks. To add a suite: append one entry to suites. New media go to the HF dataset under site/<suite id>/ (scripts/upload_media.py) with ?v=<sha256[:8]> in the address. A real-world suite's page has no On a real robot section: its videos are in the task panels.",
+ "_about": "Real-robot suites: tasks set up on real robots, listed on the Suites page under Real-robot Suites, each with its own page suite/<id>/ (scripts/prerender.py). Edited by hand; make data does not touch this file. A suite takes the fields of a suite in exam.json and a task those of a task in tasks.json, plus: twin (the simulated task, '<suite>/<task id>', and its title), media (the task's real-robot clip, if any: poster, video, note, cover; with sim: true, a clip of the same task in simulation on the real robot's arms, shown as a simulation video), sop (its SOP picture: poster, card, aspect, note), teaser (the suite's cover: a real-robot clip where there is one, else its simulation twin's video), origin_label (the suite's Origin line) and results_note (shown in place of the results; a suite without it has no Results section). A task without twin has no Simulation twin line, and one without media.video no video. setup: the prompt the agent gets, the ## Task section of the task's instruction.md in the realworld repo (make realworld, scripts/realworld_prompts.py; the panel's Task section). repo_dir: the task's folder in the realworld repo (github.com/mll-lab-nu/embodied-first-exam-realworld, tree/main/<repo_dir>), the panel's link to its files and SOP; set by the same script. The suite's task and test counts, robot bodies and previews follow from its tasks (assets/app.js, realWorld). To add a task with its video: append one entry to the suite's tasks. To add a suite: append one entry to suites. New media go to the HF dataset under site/<suite id>/ (scripts/upload_media.py) with ?v=<sha256[:8]> in the address. A real-world suite's page has no On a real robot section: its videos are in the task panels.",
  "_covers": "Covers (owner, 2026-12-05). A task's card and the picture at the top of its panel: its real-robot clip (media.video; media.cover, if given, is the clip on the card), else its simulation twin's video (twin.task, from data/tasks.json), else its SOP picture (sop). The task's panel always has its SOP: the overview picture (sop.poster, the layout from above beside the same scene in simulation) and the setup text (setup). A suite's cover (teaser): a real-robot clip where it has one, else a simulation video, ideally its twin tasks'. assets/app.js (realWorld) resolves the task covers.",
  "suites": [
   {
@@ -65,7 +65,8 @@
       "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/sop_arrange-largest-number_card.jpg?v=4f347114",
       "aspect": 2.655,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
-     }
+     },
+     "repo_dir": "tasks/robodojo/robodojo-arrange-largest-number-real"
     },
     {
      "id": "cover_blocks",
@@ -96,7 +97,8 @@
       "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/sop_cover-blocks_card.jpg?v=412fea0c",
       "aspect": 2.66,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
-     }
+     },
+     "repo_dir": "tasks/robodojo/robodojo-cover-blocks-real"
     },
     {
      "id": "play_tic_tac_toe",
@@ -127,7 +129,8 @@
       "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/sop_play-tic-tac-toe_card.jpg?v=c6b3d6c0",
       "aspect": 2.515,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
-     }
+     },
+     "repo_dir": "tasks/robodojo/robodojo-play-tic-tac-toe-real"
     },
     {
      "id": "push_t",
@@ -158,7 +161,8 @@
       "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/sop_push-t_card.jpg?v=bd94e4c5",
       "aspect": 2.653,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
-     }
+     },
+     "repo_dir": "tasks/robodojo/robodojo-push-t-real"
     },
     {
      "id": "stack_blocks",
@@ -181,7 +185,8 @@
       "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/sop_stack-blocks_card.jpg?v=66f1fc5e",
       "aspect": 2.64,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
-     }
+     },
+     "repo_dir": "tasks/robodojo/robodojo-stack-blocks-real"
     },
     {
      "id": "stack_bowls",
@@ -204,7 +209,8 @@
       "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/sop_stack-bowls_card.jpg?v=f0063120",
       "aspect": 2.64,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
-     }
+     },
+     "repo_dir": "tasks/robodojo/robodojo-stack-bowls-real"
     },
     {
      "id": "swap_blocks",
@@ -227,7 +233,8 @@
       "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/sop_swap-blocks_card.jpg?v=54d9daa0",
       "aspect": 2.653,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
-     }
+     },
+     "repo_dir": "tasks/robodojo/robodojo-swap-blocks-real"
     }
    ]
   },
@@ -294,7 +301,8 @@
       "seconds": 20,
       "note": "The same task in simulation, on two I2RT YAM arms · 1.5× speed"
      },
-     "setup": "Two real I2RT YAM arms, each with a parallel two-finger gripper, stand side by side at a table.\nA soft blanket lies on the table with one corner folded back over itself.\n1. Unfold the blanket and spread it flat on the table, with no part folded over another and without stretching it.\n2. Let go of it and move both arms clear of it."
+     "setup": "Two real I2RT YAM arms, each with a parallel two-finger gripper, stand side by side at a table.\nA soft blanket lies on the table with one corner folded back over itself.\n1. Unfold the blanket and spread it flat on the table, with no part folded over another and without stretching it.\n2. Let go of it and move both arms clear of it.",
+     "repo_dir": "tasks/roboarc/roboarc-blanket-flatten-real"
     },
     {
      "id": "buzz_wire",
@@ -329,7 +337,8 @@
        "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/buzzwire_cover.jpg?v=eb55c207",
        "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/buzzwire_cover.mp4?v=8b6ca736"
       }
-     }
+     },
+     "repo_dir": "tasks/roboarc/roboarc-buzz-wire-real"
     },
     {
      "id": "cast_coil",
@@ -361,7 +370,8 @@
       "seconds": 20,
       "note": "The same task in simulation, on two I2RT YAM arms · 26× speed"
      },
-     "setup": "Two real I2RT YAM arms, each with a parallel two-finger gripper, stand side by side at a table.\nTwo comb-shaped pieces, one gold and one silver, lie apart on the table. Together they make a cube.\n1. Fit the two pieces together into the cube: every finger all the way into its slot, the outer faces flush.\n2. Leave the cube resting on the table, let go of it and move both grippers clear of it."
+     "setup": "Two real I2RT YAM arms, each with a parallel two-finger gripper, stand side by side at a table.\nTwo comb-shaped pieces, one gold and one silver, lie apart on the table. Together they make a cube.\n1. Fit the two pieces together into the cube: every finger all the way into its slot, the outer faces flush.\n2. Leave the cube resting on the table, let go of it and move both grippers clear of it.",
+     "repo_dir": "tasks/roboarc/roboarc-cast-coil-real"
     },
     {
      "id": "cast_keyhole",
@@ -384,7 +394,8 @@
       "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_cast-keyhole_card.jpg?v=86e79ab4",
       "aspect": 2.632,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
-     }
+     },
+     "repo_dir": "tasks/roboarc/roboarc-cast-keyhole-real"
     },
     {
      "id": "fiber_bundling",
@@ -416,7 +427,8 @@
       "seconds": 20,
       "note": "The same task in simulation, on two I2RT YAM arms · 4× speed"
      },
-     "setup": "Two real I2RT YAM arms, each with a parallel two-finger gripper, stand side by side at a table.\nA thick black cable comes out of a fixed box, hangs in a loop and lies in a cradle. Two fine red fibers stick out of\nits front end, which points at a fixed copper ring standing on a post.\n1. Feed both fibers, tip first, and then the front end of the cable through the ring.\n2. Touch only the thick black cable with the grippers, never a fiber.\n3. Leave the cable's rear end anchored in its box."
+     "setup": "Two real I2RT YAM arms, each with a parallel two-finger gripper, stand side by side at a table.\nA thick black cable comes out of a fixed box, hangs in a loop and lies in a cradle. Two fine red fibers stick out of\nits front end, which points at a fixed copper ring standing on a post.\n1. Feed both fibers, tip first, and then the front end of the cable through the ring.\n2. Touch only the thick black cable with the grippers, never a fiber.\n3. Leave the cable's rear end anchored in its box.",
+     "repo_dir": "tasks/roboarc/roboarc-fiber-bundling-real"
     },
     {
      "id": "hedgehog_in_cage",
@@ -448,7 +460,8 @@
       "seconds": 20,
       "note": "The same task in simulation, on two I2RT YAM arms · 1.8× speed"
      },
-     "setup": "Two real I2RT YAM arms, each with a parallel two-finger gripper, stand side by side at a table.\nA spiky ball, the hedgehog, lies inside a cage with three wide windows; the cage is fixed to the table.\n1. Take the hedgehog out of the cage and lay all of it, every spike included, inside the green square taped on the\n   table.\n2. Let go of it."
+     "setup": "Two real I2RT YAM arms, each with a parallel two-finger gripper, stand side by side at a table.\nA spiky ball, the hedgehog, lies inside a cage with three wide windows; the cage is fixed to the table.\n1. Take the hedgehog out of the cage and lay all of it, every spike included, inside the green square taped on the\n   table.\n2. Let go of it.",
+     "repo_dir": "tasks/roboarc/roboarc-hedgehog-in-cage-real"
     },
     {
      "id": "horseshoe_ring",
@@ -480,7 +493,8 @@
       "seconds": 20,
       "note": "The same task in simulation, on two I2RT YAM arms · 2× speed"
      },
-     "setup": "Two real I2RT YAM arms, each with a parallel two-finger gripper, stand side by side at a table.\nA puzzle lies on the table: two flat horseshoes joined by two chain links, and a copper ring caught around one of the\nhorseshoes.\n1. Take the ring off the puzzle and lay all of it inside the green square taped on the table.\n2. Leave the horseshoes and the chain links left of the blue line taped on the table, every chain link still hooked in\n   its horseshoes.\n3. Let go of everything."
+     "setup": "Two real I2RT YAM arms, each with a parallel two-finger gripper, stand side by side at a table.\nA puzzle lies on the table: two flat horseshoes joined by two chain links, and a copper ring caught around one of the\nhorseshoes.\n1. Take the ring off the puzzle and lay all of it inside the green square taped on the table.\n2. Leave the horseshoes and the chain links left of the blue line taped on the table, every chain link still hooked in\n   its horseshoes.\n3. Let go of everything.",
+     "repo_dir": "tasks/roboarc/roboarc-horseshoe-ring-real"
     },
     {
      "id": "ikea_ikea365",
@@ -512,7 +526,8 @@
       "seconds": 20,
       "note": "The same task in simulation, on two I2RT YAM arms · 41× speed"
      },
-     "setup": "Two real I2RT YAM arms, each with a parallel two-finger gripper, stand side by side at a table.\nOn the table lie the parts of an IKEA 365+ serving stand (two wooden members that cross, joined by one screw), a bowl\nand a cross-head screwdriver. Rebuild the stand, in this order:\n1. Take the screw out of member A by turning it, and set it down on the table by itself, away from both members.\n2. Lay member B across member A, down in its notch.\n3. Put the screw back and turn it in through member B into member A until its head seats.\n4. Lift the stand about a hand's width off the table, turn it upside down in the air and set it down.\n5. Put the bowl on the stand.\n6. Let go of everything and move both arms clear of the parts."
+     "setup": "Two real I2RT YAM arms, each with a parallel two-finger gripper, stand side by side at a table.\nOn the table lie the parts of an IKEA 365+ serving stand (two wooden members that cross, joined by one screw), a bowl\nand a cross-head screwdriver. Rebuild the stand, in this order:\n1. Take the screw out of member A by turning it, and set it down on the table by itself, away from both members.\n2. Lay member B across member A, down in its notch.\n3. Put the screw back and turn it in through member B into member A until its head seats.\n4. Lift the stand about a hand's width off the table, turn it upside down in the air and set it down.\n5. Put the bowl on the stand.\n6. Let go of everything and move both arms clear of the parts.",
+     "repo_dir": "tasks/roboarc/roboarc-ikea365-real"
     },
     {
      "id": "interlocked_claws",
@@ -544,7 +559,8 @@
       "seconds": 20,
       "note": "The same task in simulation, on two I2RT YAM arms · 6× speed"
      },
-     "setup": "Two real I2RT YAM arms, each with a parallel two-finger gripper, stand side by side at a table.\nTwo claw-shaped pieces, one brown and one blue, lie on the table hooked into each other. There are two goals, and both\nmust hold at the end:\n1. **Brown claw in the green square**: take the brown claw off the blue one and lay all of it inside the green square\n   taped on the table.\n2. **Blue claw stays left of the red line**: the blue claw stays behind; no part of it may reach the red line taped\n   between the claws and the square.\n3. Let go of both claws."
+     "setup": "Two real I2RT YAM arms, each with a parallel two-finger gripper, stand side by side at a table.\nTwo claw-shaped pieces, one brown and one blue, lie on the table hooked into each other. There are two goals, and both\nmust hold at the end:\n1. **Brown claw in the green square**: take the brown claw off the blue one and lay all of it inside the green square\n   taped on the table.\n2. **Blue claw stays left of the red line**: the blue claw stays behind; no part of it may reach the red line taped\n   between the claws and the square.\n3. Let go of both claws.",
+     "repo_dir": "tasks/roboarc/roboarc-interlocked-claws-real"
     },
     {
      "id": "knot_untying",
@@ -576,7 +592,8 @@
       "aspect": 1.333,
       "seconds": 20,
       "note": "The same task in simulation, on two I2RT YAM arms · 1.4× speed"
-     }
+     },
+     "repo_dir": "tasks/roboarc/roboarc-knot-untying-real"
     },
     {
      "id": "lock_picking",
@@ -608,7 +625,8 @@
       "seconds": 20,
       "note": "The same task in simulation, on two I2RT YAM arms · 10× speed"
      },
-     "setup": "Two real I2RT YAM arms, each with a parallel two-finger gripper, stand side by side at a table.\nA key with two tabs lies on its rest, in line with a lock of three upright plates: two rotor plates that turn and a\nfixed END plate.\n1. Pick up the key and push it through both rotor plates and the END plate, passing its tabs only through the plates'\n   keyways, until its long tab is clear past the END plate.\n2. Let go of the key."
+     "setup": "Two real I2RT YAM arms, each with a parallel two-finger gripper, stand side by side at a table.\nA key with two tabs lies on its rest, in line with a lock of three upright plates: two rotor plates that turn and a\nfixed END plate.\n1. Pick up the key and push it through both rotor plates and the END plate, passing its tabs only through the plates'\n   keyways, until its long tab is clear past the END plate.\n2. Let go of the key.",
+     "repo_dir": "tasks/roboarc/roboarc-lock-picking-real"
     },
     {
      "id": "orbits",
@@ -640,7 +658,8 @@
       "seconds": 20,
       "note": "The same task in simulation, on two I2RT YAM arms · 4× speed"
      },
-     "setup": "Two real I2RT YAM arms, each with a parallel two-finger gripper, stand side by side at a table.\nA thin post with a wooden ball on top stands on a board fixed to the table. A loop of cord, both ends fixed in a small\nwooden handle, lies around the post.\n1. Take the cord loop off the post, over the ball, and put the cord and its handle entirely inside the green square\n   taped on the table.\n2. Leave the board, the post and the ball where they are, and let go of the cord and the handle."
+     "setup": "Two real I2RT YAM arms, each with a parallel two-finger gripper, stand side by side at a table.\nA thin post with a wooden ball on top stands on a board fixed to the table. A loop of cord, both ends fixed in a small\nwooden handle, lies around the post.\n1. Take the cord loop off the post, over the ball, and put the cord and its handle entirely inside the green square\n   taped on the table.\n2. Leave the board, the post and the ball where they are, and let go of the cord and the handle.",
+     "repo_dir": "tasks/roboarc/roboarc-orbits-real"
     },
     {
      "id": "slotted_post_ring",
@@ -672,7 +691,8 @@
       "seconds": 19,
       "note": "The same task in simulation, on two I2RT YAM arms"
      },
-     "setup": "Two real I2RT YAM arms, each with a parallel two-finger gripper, stand side by side at a table.\nA wooden post with a slot stands on a base board fixed to the table. A dark brown ring lies around the foot of the\npost, and a cord runs through the slot and under the ring; each end of the cord carries a wooden bead and is tied to a\ndark brown disc.\n1. Take the ring off the post and lay it entirely inside the green square taped on the table, right of the post.\n2. Leave the cord, the beads and the discs left of the blue line taped between the post and the square.\n3. Let go of the ring."
+     "setup": "Two real I2RT YAM arms, each with a parallel two-finger gripper, stand side by side at a table.\nA wooden post with a slot stands on a base board fixed to the table. A dark brown ring lies around the foot of the\npost, and a cord runs through the slot and under the ring; each end of the cord carries a wooden bead and is tied to a\ndark brown disc.\n1. Take the ring off the post and lay it entirely inside the green square taped on the table, right of the post.\n2. Leave the cord, the beads and the discs left of the blue line taped between the post and the square.\n3. Let go of the ring.",
+     "repo_dir": "tasks/roboarc/roboarc-slotted-post-ring-real"
     }
    ]
   },
@@ -751,7 +771,8 @@
       "seconds": 24,
       "note": "The same task in simulation, on two I2RT YAM arms"
      },
-     "setup": "Two real I2RT YAM arms face each other across a table, each holding an open square cup. A ball waits in a\nrelease holder high above the table. Working together, in this order:\n1. Press the start button with the right cup; the holder drops the ball. Catch it in the left cup.\n2. Send the ball flying freely through the air from the left cup to the right cup, which must be moving as it catches\n   the ball.\n3. Carry the ball in the right cup to the second transfer point and send it back through the air from there.\n4. Catch it again in the left cup and drop it into the sliding cart while the cart is moving, so that it rests there.\n\nAll of it must be done within **30 s of the robots' first motion**."
+     "setup": "Two real I2RT YAM arms face each other across a table, each holding an open square cup. A ball waits in a\nrelease holder high above the table. Working together, in this order:\n1. Press the start button with the right cup; the holder drops the ball. Catch it in the left cup.\n2. Send the ball flying freely through the air from the left cup to the right cup, which must be moving as it catches\n   the ball.\n3. Carry the ball in the right cup to the second transfer point and send it back through the air from there.\n4. Catch it again in the left cup and drop it into the sliding cart while the cart is moving, so that it rests there.\n\nAll of it must be done within **30 s of the robots' first motion**.",
+     "repo_dir": "tasks/pandadyn/pandadyn-d01-reciprocal-cup-relay-real"
     },
     {
      "id": "d02_strike_catch_merge",
@@ -783,7 +804,8 @@
       "seconds": 10,
       "note": "The same task in simulation, on two I2RT YAM arms"
      },
-     "setup": "Two real I2RT YAM arms work on a table with two sloping ball lanes: the left arm holds a flat paddle, the\nright arm an open square cup. A ball waits at the top of each lane behind a closed gate. Working together, in this\norder:\n1. Press the start button with the right cup: the first gate opens 0.25 s later and the second about 3.8 s later.\n2. Touch each ball with the paddle once it has flown off the end of its lane.\n3. Catch the first ball in the cup and carry it well away from where it was caught; then catch the second ball in the\n   same cup while still holding the first.\n4. Put both balls into the basin.\n\nAll of it must be done within **30 s of the robots' first motion**."
+     "setup": "Two real I2RT YAM arms work on a table with two sloping ball lanes: the left arm holds a flat paddle, the\nright arm an open square cup. A ball waits at the top of each lane behind a closed gate. Working together, in this\norder:\n1. Press the start button with the right cup: the first gate opens 0.25 s later and the second about 3.8 s later.\n2. Touch each ball with the paddle once it has flown off the end of its lane.\n3. Catch the first ball in the cup and carry it well away from where it was caught; then catch the second ball in the\n   same cup while still holding the first.\n4. Put both balls into the basin.\n\nAll of it must be done within **30 s of the robots' first motion**.",
+     "repo_dir": "tasks/pandadyn/pandadyn-d02-strike-catch-merge-real"
     },
     {
      "id": "d03_cooperative_puck_course",
@@ -815,7 +837,8 @@
       "seconds": 22,
       "note": "The same task in simulation, on two I2RT YAM arms"
      },
-     "setup": "Two real I2RT YAM arms face each other across a table, each holding a flat paddle. Between them a row of four\nposts stands across the table, with a side rail beyond its far end and a backstop near the right arm. A puck lies in\nfront of the left paddle. Hit the puck with the paddles in turn, left, right, left, right:\n1. Left: through the end gap of the row away from the side rail, towards the right arm.\n2. Right: back through the end gap next to the side rail, towards the left arm.\n3. Left: through the middle gap, towards the right arm.\n4. Right: across the goal line in front of the middle of the backstop.\n\nAll four must be done within **30 s of the robots' first motion**."
+     "setup": "Two real I2RT YAM arms face each other across a table, each holding a flat paddle. Between them a row of four\nposts stands across the table, with a side rail beyond its far end and a backstop near the right arm. A puck lies in\nfront of the left paddle. Hit the puck with the paddles in turn, left, right, left, right:\n1. Left: through the end gap of the row away from the side rail, towards the right arm.\n2. Right: back through the end gap next to the side rail, towards the left arm.\n3. Left: through the middle gap, towards the right arm.\n4. Right: across the goal line in front of the middle of the backstop.\n\nAll four must be done within **30 s of the robots' first motion**.",
+     "repo_dir": "tasks/pandadyn/pandadyn-d03-cooperative-puck-course-real"
     },
     {
      "id": "d04_shared_tray_transport_discharge",
@@ -838,7 +861,8 @@
       "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_d04-shared-tray-transport-discharge_card.jpg?v=ef9af4b7",
       "aspect": 3.68,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
-     }
+     },
+     "repo_dir": "tasks/pandadyn/pandadyn-d04-shared-tray-transport-discharge-real"
     },
     {
      "id": "d05_moving_ramp_relay",
@@ -870,7 +894,8 @@
       "seconds": 28,
       "note": "The same task in simulation, on two I2RT YAM arms"
      },
-     "setup": "Two real I2RT YAM arms face each other across a table: the left one holds an open square cup with a ball in\nit, the right one a straight open channel. Working together, in this order:\n1. Pass the ball from the cup into the inlet half of the channel.\n2. Let it run out of the channel's outlet end while the outlet is moving briskly, and catch it again in the cup after\n   it has flown free.\n3. Do this a second time with the channel held at a clearly different angle from the first time.\n4. Put the ball into the raised basin.\n\nAll of it must be done within **30 s of the robots' first motion**."
+     "setup": "Two real I2RT YAM arms face each other across a table: the left one holds an open square cup with a ball in\nit, the right one a straight open channel. Working together, in this order:\n1. Pass the ball from the cup into the inlet half of the channel.\n2. Let it run out of the channel's outlet end while the outlet is moving briskly, and catch it again in the cup after\n   it has flown free.\n3. Do this a second time with the channel held at a clearly different angle from the first time.\n4. Put the ball into the raised basin.\n\nAll of it must be done within **30 s of the robots' first motion**.",
+     "repo_dir": "tasks/pandadyn/pandadyn-d05-moving-ramp-relay-real"
     },
     {
      "id": "d06_moving_bank_relay",
@@ -902,7 +927,8 @@
       "seconds": 21,
       "note": "The same task in simulation, on two I2RT YAM arms"
      },
-     "setup": "Two real I2RT YAM arms face each other across a table, each holding a flat paddle. Between them stands a wall\nof posts with two gaps, a side rail and a backstop; on the left arm's side a motor slides a yellow bank board back and\nforth. A puck lies in front of the right paddle. Working together, in this order:\n1. Strike the puck with the right paddle briskly back towards the left arm, so that it goes through the gap in front\n   of it, bounces off the moving bank board and then hits the left paddle.\n2. Strike it back again with the right paddle (after the left paddle has returned it) so that it comes through the\n   other gap, next to the side rail, and hits the left paddle, now held at a clearly different place and angle.\n3. Send it with the left paddle back out through that gap and across the goal line in front of the middle of the\n   backstop.\n\nAll of it must be done within **30 s of the robots' first motion**."
+     "setup": "Two real I2RT YAM arms face each other across a table, each holding a flat paddle. Between them stands a wall\nof posts with two gaps, a side rail and a backstop; on the left arm's side a motor slides a yellow bank board back and\nforth. A puck lies in front of the right paddle. Working together, in this order:\n1. Strike the puck with the right paddle briskly back towards the left arm, so that it goes through the gap in front\n   of it, bounces off the moving bank board and then hits the left paddle.\n2. Strike it back again with the right paddle (after the left paddle has returned it) so that it comes through the\n   other gap, next to the side rail, and hits the left paddle, now held at a clearly different place and angle.\n3. Send it with the left paddle back out through that gap and across the goal line in front of the middle of the\n   backstop.\n\nAll of it must be done within **30 s of the robots' first motion**.",
+     "repo_dir": "tasks/pandadyn/pandadyn-d06-moving-bank-relay-real"
     },
     {
      "id": "d07_spring_gate_switchyard",
@@ -934,7 +960,8 @@
       "seconds": 21,
       "note": "The same task in simulation, on two I2RT YAM arms"
      },
-     "setup": "Two real I2RT YAM arms face each other across a table. A small yard on the table is fenced by low rails on\nthree sides; inside it a spring gate swings on an upright hinge, and it springs back shut whenever it is let go. The\nleft arm has no tool: its gripper works the gate by the handle on the gate's free end. The right arm holds a flat\npaddle, and a puck lies in front of it. Working together, in this order:\n1. With the left gripper, take the gate by its handle and swing it open towards the right arm; keep holding the handle\n   from then on.\n2. Hit the puck with the right paddle so that it runs past the gate's hinge, deep into the yard towards the far rail.\n3. While the puck runs round, swing the gate over the other way, towards the left arm, so that it stands open that way\n   when the puck hits the side rail on the left arm's left.\n4. Intercept the returning puck with the right paddle.\n5. Send it across the goal line in front of the middle of the backstop, beyond the yard's open end.\n\nAll of it must be done within **30 s of the robots' first motion**."
+     "setup": "Two real I2RT YAM arms face each other across a table. A small yard on the table is fenced by low rails on\nthree sides; inside it a spring gate swings on an upright hinge, and it springs back shut whenever it is let go. The\nleft arm has no tool: its gripper works the gate by the handle on the gate's free end. The right arm holds a flat\npaddle, and a puck lies in front of it. Working together, in this order:\n1. With the left gripper, take the gate by its handle and swing it open towards the right arm; keep holding the handle\n   from then on.\n2. Hit the puck with the right paddle so that it runs past the gate's hinge, deep into the yard towards the far rail.\n3. While the puck runs round, swing the gate over the other way, towards the left arm, so that it stands open that way\n   when the puck hits the side rail on the left arm's left.\n4. Intercept the returning puck with the right paddle.\n5. Send it across the goal line in front of the middle of the backstop, beyond the yard's open end.\n\nAll of it must be done within **30 s of the robots' first motion**.",
+     "repo_dir": "tasks/pandadyn/pandadyn-d07-spring-gate-switchyard-real"
     },
     {
      "id": "d08_pendulum_energy_relay",
@@ -966,7 +993,8 @@
       "seconds": 5,
       "note": "The same task in simulation, on two I2RT YAM arms"
      },
-     "setup": "Two real I2RT YAM arms face each other across a table, each with a flat paddle fixed to its hand; between\nthem a pendulum hangs still from a stand. Working together, in this order:\n1. Push the pendulum with the left paddle so that it swings out towards the right arm.\n2. Catch it with the right paddle while it still swings fast, and brake it almost to a stop.\n3. Push it back with the right paddle so that it swings out towards the left arm.\n4. Touch it again with the left paddle.\n5. Let it hang still, straight down, the right paddle no longer touching it.\n\nAll five must be done within **30 s of the robots' first motion**."
+     "setup": "Two real I2RT YAM arms face each other across a table, each with a flat paddle fixed to its hand; between\nthem a pendulum hangs still from a stand. Working together, in this order:\n1. Push the pendulum with the left paddle so that it swings out towards the right arm.\n2. Catch it with the right paddle while it still swings fast, and brake it almost to a stop.\n3. Push it back with the right paddle so that it swings out towards the left arm.\n4. Touch it again with the left paddle.\n5. Let it hang still, straight down, the right paddle no longer touching it.\n\nAll five must be done within **30 s of the robots' first motion**.",
+     "repo_dir": "tasks/pandadyn/pandadyn-d08-pendulum-energy-relay-real"
     },
     {
      "id": "d09_lever_launch_catch_reload",
@@ -998,7 +1026,8 @@
       "seconds": 16,
       "note": "The same task in simulation, on two I2RT YAM arms"
      },
-     "setup": "Two real I2RT YAM arms face each other across a table. The left arm carries a mallet, the right arm an open\ncup with a ball in it. Between them stands a launcher: a lever with a small basket at one end and a sprung strike pad on\na side arm. Beside it a box slides back and forth on a rail by itself. Working together, in this order:\n1. Pour the ball from the cup into the launcher's basket, then move the cup well clear of the launcher.\n2. Strike the pad (or the lever) with the mallet so that the ball flies up out of the basket.\n3. Catch the ball in the cup.\n4. Load it into the basket again and move the cup clear again.\n5. Launch it again with the mallet.\n6. Get the ball into the sliding box while the box is moving, and let it ride there.\n\nThe mallet must never touch the ball. All six must be done within **30 s of the robots' first motion**."
+     "setup": "Two real I2RT YAM arms face each other across a table. The left arm carries a mallet, the right arm an open\ncup with a ball in it. Between them stands a launcher: a lever with a small basket at one end and a sprung strike pad on\na side arm. Beside it a box slides back and forth on a rail by itself. Working together, in this order:\n1. Pour the ball from the cup into the launcher's basket, then move the cup well clear of the launcher.\n2. Strike the pad (or the lever) with the mallet so that the ball flies up out of the basket.\n3. Catch the ball in the cup.\n4. Load it into the basket again and move the cup clear again.\n5. Launch it again with the mallet.\n6. Get the ball into the sliding box while the box is moving, and let it ride there.\n\nThe mallet must never touch the ball. All six must be done within **30 s of the robots' first motion**.",
+     "repo_dir": "tasks/pandadyn/pandadyn-d09-lever-launch-catch-reload-real"
     },
     {
      "id": "d10_moving_grasp_handover",
@@ -1030,7 +1059,8 @@
       "seconds": 15,
       "note": "The same task in simulation, on two I2RT YAM arms"
      },
-     "setup": "Two real I2RT YAM arms face each other across a table. An orange bar lies on a stopped conveyor belt, and a\nblue box (the slot) stands on a linear stage that can slide it back and forth. In this order:\n1. Press the start button with a gripper's fingertips: the belt and the slot start moving.\n2. Grasp the bar with the left gripper while it rides the running belt, and lift it a few centimetres.\n3. Carry it, still moving, through the presentation point.\n4. Hand it to the right gripper while it keeps moving: both grippers hold it together for a moment, then the left\n   gripper opens wide and lets go.\n5. Lay the bar into the sliding slot and let go while the slot is moving, so that it lies in the slot as the slot moves.\n\nAll of it must be done within **30 s of the robots' first motion**."
+     "setup": "Two real I2RT YAM arms face each other across a table. An orange bar lies on a stopped conveyor belt, and a\nblue box (the slot) stands on a linear stage that can slide it back and forth. In this order:\n1. Press the start button with a gripper's fingertips: the belt and the slot start moving.\n2. Grasp the bar with the left gripper while it rides the running belt, and lift it a few centimetres.\n3. Carry it, still moving, through the presentation point.\n4. Hand it to the right gripper while it keeps moving: both grippers hold it together for a moment, then the left\n   gripper opens wide and lets go.\n5. Lay the bar into the sliding slot and let go while the slot is moving, so that it lies in the slot as the slot moves.\n\nAll of it must be done within **30 s of the robots' first motion**.",
+     "repo_dir": "tasks/pandadyn/pandadyn-d10-moving-grasp-handover-real"
     },
     {
      "id": "d11_moving_fixture_unlock",
@@ -1062,7 +1092,8 @@
       "seconds": 12,
       "note": "The same task in simulation, on two I2RT YAM arms"
      },
-     "setup": "Two real I2RT YAM arms face each other across a table. A small fixture with a ball locked inside stands on\na post; the right arm carries a square peg. Working together, in this order:\n1. Grip the fixture by its handle with the left gripper and lift it off its stand.\n2. While the fixture is still moving, push the peg into the fixture's socket.\n3. Press the latch button inside the socket down with the peg until the gate opens.\n4. Pull the peg back out, the left hand still holding the fixture.\n5. Let the ball run out of the outlet into the top of the chute, down the chute and into the basin at its foot.\n\nAll five must be done within **30 s of the robots' first motion**."
+     "setup": "Two real I2RT YAM arms face each other across a table. A small fixture with a ball locked inside stands on\na post; the right arm carries a square peg. Working together, in this order:\n1. Grip the fixture by its handle with the left gripper and lift it off its stand.\n2. While the fixture is still moving, push the peg into the fixture's socket.\n3. Press the latch button inside the socket down with the peg until the gate opens.\n4. Pull the peg back out, the left hand still holding the fixture.\n5. Let the ball run out of the outlet into the top of the chute, down the chute and into the basin at its foot.\n\nAll five must be done within **30 s of the robots' first motion**.",
+     "repo_dir": "tasks/pandadyn/pandadyn-d11-moving-fixture-unlock-real"
     },
     {
      "id": "d12_reciprocal_sliding_transfer",
@@ -1094,7 +1125,8 @@
       "seconds": 13,
       "note": "The same task in simulation, on two I2RT YAM arms"
      },
-     "setup": "Two real I2RT YAM arms face each other across a table, each holding a flat scoop open towards the other; a\ncube lies on the left scoop. Without tilting the scoops, in this order:\n1. Let the cube slide along the left scoop towards its open edge.\n2. Slide it onto the right scoop, which must be moving along with the left one when the cube arrives, then stop the\n   right scoop with the cube resting on it.\n3. Carry the cube on the right scoop to a new place.\n4. Slide it back the same way onto the left scoop, which must be moving along with the right one when the cube\n   arrives, then stop the left scoop with the cube resting on it.\n5. Set the cube down on the output platform and leave it there at rest, clear of both scoops.\n\nAll five must be done within **30 s of the robots' first motion**."
+     "setup": "Two real I2RT YAM arms face each other across a table, each holding a flat scoop open towards the other; a\ncube lies on the left scoop. Without tilting the scoops, in this order:\n1. Let the cube slide along the left scoop towards its open edge.\n2. Slide it onto the right scoop, which must be moving along with the left one when the cube arrives, then stop the\n   right scoop with the cube resting on it.\n3. Carry the cube on the right scoop to a new place.\n4. Slide it back the same way onto the left scoop, which must be moving along with the right one when the cube\n   arrives, then stop the left scoop with the cube resting on it.\n5. Set the cube down on the output platform and leave it there at rest, clear of both scoops.\n\nAll five must be done within **30 s of the robots' first motion**.",
+     "repo_dir": "tasks/pandadyn/pandadyn-d12-reciprocal-sliding-transfer-real"
     },
     {
      "id": "d13_supported_cube_flip_relay",
@@ -1126,7 +1158,8 @@
       "seconds": 8,
       "note": "The same task in simulation, on two I2RT YAM arms"
      },
-     "setup": "Two real I2RT YAM arms face each other across a table. The left arm holds a shallow tray with a cube on it;\nthe right arm holds a small pusher plate. Working together, in this order:\n1. Bring the tray, with the cube on it, to the presentation point.\n2. While the tray keeps moving, tip the cube over with a short push of the pusher, so that its red face (the face\n   towards the right arm at the start) ends up on top.\n3. Move the cube on the tray to a new place.\n4. While the tray keeps moving, tip it once more the same way, so that its blue face (its bottom face at the start)\n   ends up on top.\n5. Bring the tray to the output point and hold it there, the cube resting on it, blue face up.\n\nAll five must be done within **30 s of the robots' first motion**."
+     "setup": "Two real I2RT YAM arms face each other across a table. The left arm holds a shallow tray with a cube on it;\nthe right arm holds a small pusher plate. Working together, in this order:\n1. Bring the tray, with the cube on it, to the presentation point.\n2. While the tray keeps moving, tip the cube over with a short push of the pusher, so that its red face (the face\n   towards the right arm at the start) ends up on top.\n3. Move the cube on the tray to a new place.\n4. While the tray keeps moving, tip it once more the same way, so that its blue face (its bottom face at the start)\n   ends up on top.\n5. Bring the tray to the output point and hold it there, the cube resting on it, blue face up.\n\nAll five must be done within **30 s of the robots' first motion**.",
+     "repo_dir": "tasks/pandadyn/pandadyn-d13-supported-cube-flip-relay-real"
     },
     {
      "id": "s01_cup_route_delivery",
@@ -1158,7 +1191,8 @@
       "seconds": 16,
       "note": "The same task in simulation, on one I2RT YAM arm"
      },
-     "setup": "One real I2RT YAM arm stands on a pedestal at the edge of a table and holds a square cup. A ball hangs in a\ndropper high above the cup; it drops when a light beam beside the cup is first broken. Two level channels run along the\ntable beside the arm, each ending above a tilted rebound plate, and a small open cart slides to and fro on a rail in\nfront of the arm, started by the same beam. In this order:\n1. Catch the falling ball in the cup.\n2. Pour it into the channel farther from the arm, without it touching the nearer channel.\n3. Let it roll along the channel by itself, drop off its end and bounce off the rebound plate below.\n4. Catch it again in the cup while it is in the air.\n5. Put it into the cart while the cart is moving, so that it rests there, clear of the cup.\n\nAll of it must be done within **30 s of the robot's first motion**."
+     "setup": "One real I2RT YAM arm stands on a pedestal at the edge of a table and holds a square cup. A ball hangs in a\ndropper high above the cup; it drops when a light beam beside the cup is first broken. Two level channels run along the\ntable beside the arm, each ending above a tilted rebound plate, and a small open cart slides to and fro on a rail in\nfront of the arm, started by the same beam. In this order:\n1. Catch the falling ball in the cup.\n2. Pour it into the channel farther from the arm, without it touching the nearer channel.\n3. Let it roll along the channel by itself, drop off its end and bounce off the rebound plate below.\n4. Catch it again in the cup while it is in the air.\n5. Put it into the cart while the cart is moving, so that it rests there, clear of the cup.\n\nAll of it must be done within **30 s of the robot's first motion**.",
+     "repo_dir": "tasks/pandadyn/pandadyn-s01-cup-route-delivery-real"
     },
     {
      "id": "s02_plate_catch_transport_release",
@@ -1190,7 +1224,8 @@
       "seconds": 11,
       "note": "The same task in simulation, on one I2RT YAM arm"
      },
-     "setup": "One real I2RT YAM arm stands on a riser at a table and holds a flat square plate with no rim. A ball hangs in\na dropper above the plate; it drops when a light beam in front of the plate is first broken. A small open basin slides\nto and fro on a rail beside the plate, started by the same beam. In this order:\n1. Catch the falling ball on the plate and bring it to rest near the plate's centre.\n2. Carry it on the plate through waypoint A, then waypoint B, without letting it roll off.\n3. Bring it to rest near the plate's centre again.\n4. Tip it from the plate into the basin while the basin is moving, so that it rests there, off the plate.\n\nAll of it must be done within **30 s of the robot's first motion**."
+     "setup": "One real I2RT YAM arm stands on a riser at a table and holds a flat square plate with no rim. A ball hangs in\na dropper above the plate; it drops when a light beam in front of the plate is first broken. A small open basin slides\nto and fro on a rail beside the plate, started by the same beam. In this order:\n1. Catch the falling ball on the plate and bring it to rest near the plate's centre.\n2. Carry it on the plate through waypoint A, then waypoint B, without letting it roll off.\n3. Bring it to rest near the plate's centre again.\n4. Tip it from the plate into the basin while the basin is moving, so that it rests there, off the plate.\n\nAll of it must be done within **30 s of the robot's first motion**.",
+     "repo_dir": "tasks/pandadyn/pandadyn-s02-plate-catch-transport-release-real"
     },
     {
      "id": "s03_clear_gate_hockey",
@@ -1222,7 +1257,8 @@
       "seconds": 22,
       "note": "The same task in simulation, on one I2RT YAM arm"
      },
-     "setup": "One real I2RT YAM arm stands at the edge of an air table (a puck floats on it, nearly without friction) and\nholds an upright paddle. A puck waits in a cradle at the far end of the table; it is knocked towards the arm when a light\nbeam across the table is first broken. A blue blocker bar, free to slide sideways on a rail, stands in front of the\ngoal. In this order:\n1. Touch the incoming puck with the paddle.\n2. Strike it into the blocker bar hard enough to push the bar aside.\n3. Let the puck slide back towards you by itself.\n4. Strike it again so that it banks off the green rail, without touching the grey one, and crosses the goal line in\n   front of the middle of the backstop while the bar is still pushed aside.\n\nAll of it must be done within **30 s of the robot's first motion**."
+     "setup": "One real I2RT YAM arm stands at the edge of an air table (a puck floats on it, nearly without friction) and\nholds an upright paddle. A puck waits in a cradle at the far end of the table; it is knocked towards the arm when a light\nbeam across the table is first broken. A blue blocker bar, free to slide sideways on a rail, stands in front of the\ngoal. In this order:\n1. Touch the incoming puck with the paddle.\n2. Strike it into the blocker bar hard enough to push the bar aside.\n3. Let the puck slide back towards you by itself.\n4. Strike it again so that it banks off the green rail, without touching the grey one, and crosses the goal line in\n   front of the middle of the backstop while the bar is still pushed aside.\n\nAll of it must be done within **30 s of the robot's first motion**.",
+     "repo_dir": "tasks/pandadyn/pandadyn-s03-clear-gate-hockey-real"
     },
     {
      "id": "s04_impact_release_relay",
@@ -1254,7 +1290,8 @@
       "seconds": 4,
       "note": "The same task in simulation, on one I2RT YAM arm"
      },
-     "setup": "One real I2RT YAM arm stands on a table and holds an upright paddle. On a raised deck beside it a small cue\nball waits at the top of a short launch ramp; it is let go when a light beam across the deck is first broken, and rolls\nalong the deck past the paddle. Next to the deck a ball rests in a sloping chute behind a gate; the gate's long tail\nreaches across the deck. In this order:\n1. Strike the rolling cue ball with the paddle.\n2. Send it into the gate's tail so that the gate swings open and the ball rolls down the chute.\n3. Once the ball has left the chute, hit it with the paddle through the passage between two walls.\n4. Touch it again beyond the passage and stop it in the target circle.\n\nAll of it must be done within **30 s of the robot's first motion**."
+     "setup": "One real I2RT YAM arm stands on a table and holds an upright paddle. On a raised deck beside it a small cue\nball waits at the top of a short launch ramp; it is let go when a light beam across the deck is first broken, and rolls\nalong the deck past the paddle. Next to the deck a ball rests in a sloping chute behind a gate; the gate's long tail\nreaches across the deck. In this order:\n1. Strike the rolling cue ball with the paddle.\n2. Send it into the gate's tail so that the gate swings open and the ball rolls down the chute.\n3. Once the ball has left the chute, hit it with the paddle through the passage between two walls.\n4. Touch it again beyond the passage and stop it in the target circle.\n\nAll of it must be done within **30 s of the robot's first motion**.",
+     "repo_dir": "tasks/pandadyn/pandadyn-s04-impact-release-relay-real"
     },
     {
      "id": "s05_sliding_receive_align_deliver",
@@ -1286,7 +1323,8 @@
       "seconds": 9,
       "note": "The same task in simulation, on one I2RT YAM arm"
      },
-     "setup": "One real I2RT YAM arm stands on a table and holds a shallow square tray, open on one side. A small cube waits at\nthe top of a slightly sloping, slippery lane; when a light beam under the tray is first broken, a latch lets the cube\ngo and it slides down the lane and off its end. Beside the lane a flat platform slides slowly to and fro on a rail,\nstarted by the same beam. In this order:\n1. Receive the cube on the tray as it slides off the lane.\n2. With the tray kept level, move the tray so that the cube slides across it by itself to the staging mark, and comes to\n   rest there.\n3. Carry the cube on the tray through waypoint A, then waypoint B.\n4. Bring the tray to the match point beside the moving platform and move along with the platform.\n5. Put the cube onto the platform, so that it rests there, clear of the tray.\n\nAll of it must be done within **30 s of the robot's first motion**."
+     "setup": "One real I2RT YAM arm stands on a table and holds a shallow square tray, open on one side. A small cube waits at\nthe top of a slightly sloping, slippery lane; when a light beam under the tray is first broken, a latch lets the cube\ngo and it slides down the lane and off its end. Beside the lane a flat platform slides slowly to and fro on a rail,\nstarted by the same beam. In this order:\n1. Receive the cube on the tray as it slides off the lane.\n2. With the tray kept level, move the tray so that the cube slides across it by itself to the staging mark, and comes to\n   rest there.\n3. Carry the cube on the tray through waypoint A, then waypoint B.\n4. Bring the tray to the match point beside the moving platform and move along with the platform.\n5. Put the cube onto the platform, so that it rests there, clear of the tray.\n\nAll of it must be done within **30 s of the robot's first motion**.",
+     "repo_dir": "tasks/pandadyn/pandadyn-s05-sliding-receive-align-deliver-real"
     },
     {
      "id": "s06_cube_flip_route_recover",
@@ -1318,7 +1356,8 @@
       "seconds": 10,
       "note": "The same task in simulation, on one I2RT YAM arm"
      },
-     "setup": "One real I2RT YAM arm stands on a table beside a short route and holds a small pusher blade. An orange cube\nstands on a raised launch surface; past the surface's edge a chute runs down to a pocket on the table. In this order:\n1. With a short push of the blade, tip the cube over so that its −x face (the one turned away from the chute, marked\n   with a black dot) ends up on top: the blade leaves the cube before it has tipped 45°, and the cube finishes the tip\n   on its own.\n2. Push the cube onto the chute with that face still on top.\n3. Let it slide down by itself, then meet it with the blade near the chute's lower end, from the downhill side, while\n   it is still sliding.\n4. Bring it to rest in the pocket with the same face on top.\n\nAll of it must be done within **30 s of the robot's first motion**."
+     "setup": "One real I2RT YAM arm stands on a table beside a short route and holds a small pusher blade. An orange cube\nstands on a raised launch surface; past the surface's edge a chute runs down to a pocket on the table. In this order:\n1. With a short push of the blade, tip the cube over so that its −x face (the one turned away from the chute, marked\n   with a black dot) ends up on top: the blade leaves the cube before it has tipped 45°, and the cube finishes the tip\n   on its own.\n2. Push the cube onto the chute with that face still on top.\n3. Let it slide down by itself, then meet it with the blade near the chute's lower end, from the downhill side, while\n   it is still sliding.\n4. Bring it to rest in the pocket with the same face on top.\n\nAll of it must be done within **30 s of the robot's first motion**.",
+     "repo_dir": "tasks/pandadyn/pandadyn-s06-cube-flip-route-recover-real"
     },
     {
      "id": "s07_conveyor_load_brake_unload",
@@ -1350,7 +1389,8 @@
       "seconds": 18,
       "note": "The same task in simulation, on one I2RT YAM arm"
      },
-     "setup": "One real I2RT YAM arm with its linear two-finger gripper (parallel, 94 mm stroke) stands at a table.\nA small part lies on a belt conveyor, and a carriage stands on a straight rail beside it; both start moving by\nthemselves when the robot first breaks a light beam over the belt. In this order:\n1. Grip the part with both fingers while it is still riding the running belt, and lift it.\n2. Set the part on the running carriage's tray and let go of it while the carriage is still running.\n3. Grip the carriage's upright handle with both fingers, so that the carriage stops, the part still on its tray.\n4. Grip the part again and lift it off the carriage.\n5. Set the part down in a small open box (the dock), near its centre, and leave it there at rest.\n\nAll five must be done within **30 s of the robot's first motion**."
+     "setup": "One real I2RT YAM arm with its linear two-finger gripper (parallel, 94 mm stroke) stands at a table.\nA small part lies on a belt conveyor, and a carriage stands on a straight rail beside it; both start moving by\nthemselves when the robot first breaks a light beam over the belt. In this order:\n1. Grip the part with both fingers while it is still riding the running belt, and lift it.\n2. Set the part on the running carriage's tray and let go of it while the carriage is still running.\n3. Grip the carriage's upright handle with both fingers, so that the carriage stops, the part still on its tray.\n4. Grip the part again and lift it off the carriage.\n5. Set the part down in a small open box (the dock), near its centre, and leave it there at rest.\n\nAll five must be done within **30 s of the robot's first motion**.",
+     "repo_dir": "tasks/pandadyn/pandadyn-s07-conveyor-load-brake-unload-real"
     },
     {
      "id": "s08_load_switch_recover",
@@ -1382,7 +1422,8 @@
       "seconds": 23,
       "note": "The same task in simulation, on one I2RT YAM arm"
      },
-     "setup": "One real I2RT YAM arm with an I2RT linear gripper (parallel, 94 mm stroke) stands at a table with two belts.\nA short conveyor carries a small cube (the part) under the gripper; a wide, slow lane belt carries an open cart\ntowards a switch, a pivoting blade that sends the cart into one of two lanes. First press the start button with a\nfingertip: it starts both belts. Then, in this order:\n1. Grip the part with both fingers while it still rides the conveyor, and lift it about a hand's width.\n2. Drop it into the moving cart and let go, without stopping the cart.\n3. Before the cart reaches the switch, push the switch over with a finger so that it sends the cart into the lane\n   nearer to you; it must stay there.\n4. Let the switch turn the cart into that lane.\n5. Grip the part again, lift it out of the cart and hold it up, clear of the cart, before the cart runs far down the\n   lane.\n\nAll five must be done within **30 s of the robot's first motion**."
+     "setup": "One real I2RT YAM arm with an I2RT linear gripper (parallel, 94 mm stroke) stands at a table with two belts.\nA short conveyor carries a small cube (the part) under the gripper; a wide, slow lane belt carries an open cart\ntowards a switch, a pivoting blade that sends the cart into one of two lanes. First press the start button with a\nfingertip: it starts both belts. Then, in this order:\n1. Grip the part with both fingers while it still rides the conveyor, and lift it about a hand's width.\n2. Drop it into the moving cart and let go, without stopping the cart.\n3. Before the cart reaches the switch, push the switch over with a finger so that it sends the cart into the lane\n   nearer to you; it must stay there.\n4. Let the switch turn the cart into that lane.\n5. Grip the part again, lift it out of the cart and hold it up, clear of the cart, before the cart runs far down the\n   lane.\n\nAll five must be done within **30 s of the robot's first motion**.",
+     "repo_dir": "tasks/pandadyn/pandadyn-s08-load-switch-recover-real"
     },
     {
      "id": "s09_toss_recatch_delivery",
@@ -1414,7 +1455,8 @@
       "seconds": 15,
       "note": "The same task in simulation, on one I2RT YAM arm"
      },
-     "setup": "One real I2RT YAM arm stands on a riser at a table. A shallow cup, open on one side, is clamped to its\ngripper on a long side bar, and a small ball lies in the cup. A box slides back and forth on a rail by itself. In this\norder:\n1. Hold the ball steadily in the cup.\n2. Bring the cup to the launch point, the ball still in it.\n3. Toss the ball straight up out of the cup with a real throw, the cup about level, so that it flies free.\n4. Move the cup sideways and catch the ball again as it comes down.\n5. Drop the ball into the sliding box, so that it lies there, clear of the cup, while the box moves.\n\nAll five must be done within **30 s of the robot's first motion**."
+     "setup": "One real I2RT YAM arm stands on a riser at a table. A shallow cup, open on one side, is clamped to its\ngripper on a long side bar, and a small ball lies in the cup. A box slides back and forth on a rail by itself. In this\norder:\n1. Hold the ball steadily in the cup.\n2. Bring the cup to the launch point, the ball still in it.\n3. Toss the ball straight up out of the cup with a real throw, the cup about level, so that it flies free.\n4. Move the cup sideways and catch the ball again as it comes down.\n5. Drop the ball into the sliding box, so that it lies there, clear of the cup, while the box moves.\n\nAll five must be done within **30 s of the robot's first motion**.",
+     "repo_dir": "tasks/pandadyn/pandadyn-s09-toss-recatch-delivery-real"
     },
     {
      "id": "s10_swinging_load_transit_dock",
@@ -1437,7 +1479,8 @@
       "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/sop_s10-swinging-load-transit-dock_card.jpg?v=2931e26f",
       "aspect": 3.177,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
-     }
+     },
+     "repo_dir": "tasks/pandadyn/pandadyn-s10-swinging-load-transit-dock-real"
     },
     {
      "id": "s11_cylinder_rescue_route_deliver",
@@ -1469,7 +1512,8 @@
       "seconds": 14,
       "note": "The same task in simulation, on one I2RT YAM arm"
      },
-     "setup": "One real I2RT YAM arm stands on a riser at a table; a receiver tray, open on one side, is clamped to its\ngripper. A cylinder lies on a short sloping lane, held by a gate. In this order:\n1. Press the start pad with the tray's underside: the gate drops and the cylinder rolls off the lane's end. Catch it\n   in the tray.\n2. Bring it to rest in the tray, lying left to right.\n3. Put it into the guide channel near its entry and let it roll out past the channel's far end by itself.\n4. Catch it again in the tray and bring it to rest there, lying left to right.\n5. Lay it, still left to right, into the sliding pocket while the pocket moves, and leave it at rest there.\n\nAll five must be done within **30 s of the robot's first motion**."
+     "setup": "One real I2RT YAM arm stands on a riser at a table; a receiver tray, open on one side, is clamped to its\ngripper. A cylinder lies on a short sloping lane, held by a gate. In this order:\n1. Press the start pad with the tray's underside: the gate drops and the cylinder rolls off the lane's end. Catch it\n   in the tray.\n2. Bring it to rest in the tray, lying left to right.\n3. Put it into the guide channel near its entry and let it roll out past the channel's far end by itself.\n4. Catch it again in the tray and bring it to rest there, lying left to right.\n5. Lay it, still left to right, into the sliding pocket while the pocket moves, and leave it at rest there.\n\nAll five must be done within **30 s of the robot's first motion**.",
+     "repo_dir": "tasks/pandadyn/pandadyn-s11-cylinder-rescue-route-deliver-real"
     },
     {
      "id": "s12_moving_bridge_puck_relay",
@@ -1501,7 +1545,8 @@
       "seconds": 22,
       "note": "The same task in simulation, on one I2RT YAM arm"
      },
-     "setup": "One real I2RT YAM arm stands at a table, with a paddle fixed to its gripper. When the robot starts, a kicker\nsends a puck sliding along a short lane towards the paddle; beside the lane a bridge keeps turning, and a gate across a\nsecond lane, the exit lane, keeps opening and closing. In this order:\n1. Strike the incoming puck with the paddle while it still slides fast, back towards the turning bridge.\n2. Let the puck slide onto the bridge and from the bridge onto the exit lane.\n3. Touch the puck with the paddle on the exit lane.\n4. Let the paddle come away from the puck, then strike it again.\n5. Send the puck through the gate's doorway while the gate is wide open, without touching the gate, and on across the\n   goal line in front of the backstop, not touching the paddle and with the gate still open.\n\nAll five must be done within **30 s of the robot's first motion**."
+     "setup": "One real I2RT YAM arm stands at a table, with a paddle fixed to its gripper. When the robot starts, a kicker\nsends a puck sliding along a short lane towards the paddle; beside the lane a bridge keeps turning, and a gate across a\nsecond lane, the exit lane, keeps opening and closing. In this order:\n1. Strike the incoming puck with the paddle while it still slides fast, back towards the turning bridge.\n2. Let the puck slide onto the bridge and from the bridge onto the exit lane.\n3. Touch the puck with the paddle on the exit lane.\n4. Let the paddle come away from the puck, then strike it again.\n5. Send the puck through the gate's doorway while the gate is wide open, without touching the gate, and on across the\n   goal line in front of the backstop, not touching the paddle and with the gate still open.\n\nAll five must be done within **30 s of the robot's first motion**.",
+     "repo_dir": "tasks/pandadyn/pandadyn-s12-moving-bridge-puck-relay-real"
     }
    ]
   },
@@ -1555,7 +1600,8 @@
       "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/sop_enso-taido_card.jpg?v=969d50eb",
       "aspect": 2.56,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
-     }
+     },
+     "repo_dir": "tasks/robopaint/robopaint-enso-taido-real"
     },
     {
      "id": "kaishu_yong",
@@ -1578,7 +1624,8 @@
       "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/sop_kaishu-yong_card.jpg?v=459a9333",
       "aspect": 2.56,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
-     }
+     },
+     "repo_dir": "tasks/robopaint/robopaint-kaishu-yong-real"
     }
    ]
   }
