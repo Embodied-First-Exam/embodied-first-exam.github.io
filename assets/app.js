@@ -89,7 +89,8 @@ const loadExam = () => (examData ??= getJSON('data/exam.json').then((ex) => { fo
 const loadTasks = () => (taskData ??= getJSON('data/tasks.json'));
 /** The real-world suites (data/realworld.json, edited by hand; `make data` leaves it alone): tasks set up on real robots, each
  *  suite with the fields of an exam.json suite and its tasks (`tasks`) with those of a tasks.json task, plus `twin` (the
- *  simulated task), `setup` and `sop` (the task's SOP text and picture, the panel's Setup section), `media` (its real-robot
+ *  simulated task), `setup` (the prompt the agent gets: the ## Task section of its instruction.md, the panel's Task
+ *  section; scripts/realworld_prompts.py) and `sop` (the task's SOP picture), `media` (its real-robot
  *  clip: `note`, and `cover`, the clip on its card), `teaser` (the suite's cover: a real-robot clip, or its simulation twin's video),
  *  `origin_label` (the Origin line) and `results_note` (in place of the results;
  *  without it the suite page has no Results section) (owner, 2026-12-05: a Real-world group on the Suites page,
@@ -839,7 +840,7 @@ function openTask(ex, t, runs) {
     <div id="drawer-atlas"></div>
     ${res ? `<h3>Results</h3><div class="lbh-task" style="--ncol:${cols.length}"><div class="lbh-res lbh-rh"><span></span><span>Model</span>${cols.map((m) => `<span><i class="sw ${RK[m]}"></i>${{ standard: 'Standard', 'realtime': 'Realtime', privileged: 'Privileged' }[m]}</span>`).join('')}</div>${res}</div>` : ''}
     ${allRuns.some((r) => t.results[r.id]?.s?.r) ? '<p class="board-foot">A standard trial marked with resets ran with resets allowed. It is reported apart and counts in no ranking (protocol §4.5).</p>' : ''}
-    ${t.setup || t.sop ? `<h3>Setup <small>(from the task's SOP)</small></h3>${t.sop?.poster && !m.sop ? `<div class="media" style="margin:0 0 12px"><img src="${esc(site(t.sop.poster))}" alt=""><span class="note">${esc(t.sop.note || '')}</span></div>` : ''}${t.setup ? `<p class="sentence setup" style="margin:0">${prose(t.setup)}</p>` : ''}` : ''}
+    ${t.setup || t.sop ? `<h3>${t.setup ? 'Task <small>(the prompt the agent gets)</small>' : 'Setup <small>(from the task\'s SOP)</small>'}</h3>${t.sop?.poster && !m.sop ? `<div class="media" style="margin:0 0 12px"><img src="${esc(site(t.sop.poster))}" alt=""><span class="note">${esc(t.sop.note || '')}</span></div>` : ''}${t.setup ? taskText(t.setup) : ''}` : ''}
     <h3>About the task</h3><table class="facts-table"><tbody>${facts.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>
     <div id="drawer-related"></div>
     <div class="link-list" id="drawer-links"><a class="btn small" href="${exam('suite/')}${s.id}/">More from ${esc(s.name)} <span class="arr">→</span></a></div>`;
@@ -2296,6 +2297,23 @@ function resultsNote(el, n) {
  *  example if it has one (`example`: {title, text, note}; owner, 2026-11-26: RoboDojo's Hang Mugs instruction under each
  *  version), then one task's three prompts, collapsed. */
 const promptText = (t) => prose(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+/** A real-robot task's prompt (realworld.json `setup`: the ## Task section of its instruction.md, scripts/realworld_prompts.py)
+ *  in the panel: its paragraphs, numbered and bulleted lists (an indented line continues the item above), bold and code. */
+const taskText = (src) => {
+  let out = '', para = [], list = null, tag = '';
+  const P = 'class="sentence setup" style="margin:0 0 8px"';
+  const flushP = () => { if (para.length) out += `<p ${P}>${promptText(para.join(' '))}</p>`; para = []; };
+  const flushL = () => { if (list) out += `<${tag} ${P.replace('0 0 8px', '0 0 8px;padding-left:22px')}>${list.map((x) => `<li>${promptText(x)}</li>`).join('')}</${tag}>`; list = null; };
+  for (const raw of String(src).split('\n')) {
+    const l = raw.trim(), n = l.match(/^\d+\.\s+(.*)$/), b = l.match(/^[-*]\s+(.*)$/);
+    if (!l) { flushP(); flushL(); continue; }
+    if (n || b) { flushP(); const k = n ? 'ol' : 'ul'; if (list && tag !== k) flushL(); if (!list) { list = []; tag = k; } list.push((n || b)[1]); continue; }
+    if (list && /^\s/.test(raw)) { list[list.length - 1] += ' ' + l; continue; }
+    flushL(); para.push(l);
+  }
+  flushP(); flushL();
+  return out;
+};
 /** A suite's paragraph under its description, on its page only (exam.json suites[].about; not in the gallery pop-up):
  *  escaped text with **bold** and [text](https://...) links, nothing else. */
 const aboutText = (t) => promptText(t)
