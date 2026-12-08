@@ -567,6 +567,15 @@
       "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_knot-untying_card.jpg?v=47123653",
       "aspect": 2.632,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_knot-untying.jpg?v=3a5caafe",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/yam_knot-untying.mp4?v=ff77128f",
+      "motion": true,
+      "sim": true,
+      "aspect": 1.333,
+      "seconds": 20,
+      "note": "The same task in simulation, on two I2RT YAM arms · 1.4× speed"
      }
     },
     {
