@@ -828,6 +828,8 @@ function openTask(ex, t, runs) {
       return `${x ? codeMark(x) + ' ' : ''}<a class="link" href="${exam('suite/')}${esc(ts)}/?task=${encodeURIComponent(t.twin.task)}">${esc(t.twin.title || t.twin.task)}</a>${x ? ` · ${esc(x.name)}` : ''}`; })() : ''],
     ['Modes', (t.modes || []).map((x) => `<span class="pill ${MK[x] || ''}">${esc(x)}</span>`).join(' ')],
     ['Reference solution', esc({ full: 'Full: the oracle solves it', partial: 'Partial: the oracle reaches part of the goal', none: 'None: solvability shown in human review' }[t.oracle] || '')],
+    // a real-robot task's SOP (the setup and run procedure for the robot operator), in the public realworld repo
+    ['SOP', t.repo_dir ? `<a class="link" href="${RW_REPO}/blob/main/${esc(t.repo_dir)}/SOP.md" target="_blank" rel="noopener">SOP.md on GitHub ↗</a>` : ''],
     ['Agent time', t.budget_min ? `${t.budget_min} min per attempt` : ''],
     ['Family', `<span class="mono">${esc(t.family || '')}</span>`],
     ['Tests', (t.dirs || []).map((d) => `<span class="mono" style="font-size:12px">${esc(d)}</span>`).join('<br>')],
@@ -845,7 +847,7 @@ function openTask(ex, t, runs) {
     ${t.setup || t.sop ? `<h3>${t.setup ? 'Task <small>(the prompt the agent gets)</small>' : 'Setup <small>(from the task\'s SOP)</small>'}</h3>${t.sop?.poster && !m.sop ? `<div class="media" style="margin:0 0 12px"><img src="${esc(site(t.sop.poster))}" alt=""><span class="note">${esc(t.sop.note || '')}</span></div>` : ''}${t.setup ? taskText(t.setup) : ''}` : ''}
     <h3>About the task</h3><table class="facts-table"><tbody>${facts.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>
     <div id="drawer-related"></div>
-    <div class="link-list" id="drawer-links"><a class="btn small" href="${exam('suite/')}${s.id}/">More from ${esc(s.name)} <span class="arr">→</span></a>${t.repo_dir ? `<a class="btn small" href="${RW_REPO}/tree/main/${esc(t.repo_dir)}" target="_blank" rel="noopener">Task files and SOP on GitHub <span class="arr">↗</span></a>` : ''}</div>`;
+    <div class="link-list" id="drawer-links"><a class="btn small" href="${exam('suite/')}${s.id}/">More from ${esc(s.name)} <span class="arr">→</span></a>${t.repo_dir ? `<a class="btn small" href="${RW_REPO}/blob/main/${esc(t.repo_dir)}/SOP.md" target="_blank" rel="noopener">SOP <span class="arr">↗</span></a><a class="btn small" href="${RW_REPO}/tree/main/${esc(t.repo_dir)}" target="_blank" rel="noopener">Task files on GitHub <span class="arr">↗</span></a>` : ''}</div>`;
   // the runs to watch: this suite's runs index, fetched when the drawer opens; a placeholder holds the place meanwhile
   const key = `${t.suite}/${t.id}`;
   watchable(t.suite).then((m) => {
