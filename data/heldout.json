@@ -1,9 +1,9 @@
 {
- "_about": "Held-out suites (owner, 2026-12-05): tasks the agents have not seen, listed on the Suites page under Private Suites (owner 2026-12-08: shown as \"private\"; ids and addresses keep -heldout), each suite with its own page suite/<id>/ (scripts/prerender.py). Edited by hand; make data does not touch this file. A suite takes the fields of a real-world suite (data/realworld.json; assets/app.js, realWorld) and shows only its tasks' titles and a picture of each scene (media.poster, media.card); a held-out suite has no code mark, and a task without media shows an empty frame. note: the line under the group's heading. Pictures go to the HF dataset under site/heldout/<suite id>/ with ?v=<sha256[:8]> in the address.",
+ "_about": "Held-out suites (owner, 2026-12-05): tasks the agents have not seen, listed on the Suites page under Private Suites (owner 2026-12-08: shown as \"private\"; suite ids and addresses end in -private; the old /suite/<x>-heldout/ addresses are redirect pages), each suite with its own page suite/<id>/ (scripts/prerender.py). Edited by hand; make data does not touch this file. A suite takes the fields of a real-world suite (data/realworld.json; assets/app.js, realWorld) and shows only its tasks' titles and a picture of each scene (media.poster, media.card); a held-out suite has no code mark, and a task without media shows an empty frame. note: the line under the group's heading. Pictures go to the HF dataset under site/heldout/<suite id>/ with ?v=<sha256[:8]> in the address.",
  "note": "Private suites test agents on tasks they have not seen before, so the task details are not public.",
  "suites": [
   {
-   "id": "behavior-1k-heldout",
+   "id": "behavior-1k-private",
    "name": "BEHAVIOR-1K",
    "body": "mobile",
    "blurb": "Five household tasks in BEHAVIOR-1K homes for a mobile robot with two arms.",
@@ -84,7 +84,7 @@
    ]
   },
   {
-   "id": "daily-life-heldout",
+   "id": "daily-life-private",
    "name": "Daily Life",
    "body": "mobile",
    "blurb": "Thirteen tasks in a café and a home kitchen for a mobile robot with two arms: drinks, cooking and folding clothes.",
@@ -277,7 +277,7 @@
    ]
   },
   {
-   "id": "dexhand-heldout",
+   "id": "dexhand-private",
    "name": "DexHandExam",
    "body": "hand",
    "blurb": "Twenty-four everyday tasks for dexterous robot hands, from swapping a coin cell to hanging a picture frame.",
@@ -624,7 +624,7 @@
    ]
   },
   {
-   "id": "embodied-olympics-fun-heldout",
+   "id": "embodied-olympics-fun-private",
    "name": "Embodied Olympics - Fun",
    "body": "humanoid",
    "blurb": "Ten sports tasks for a humanoid robot, from curling and darts to the hammer throw.",
@@ -775,7 +775,7 @@
    ]
   },
   {
-   "id": "embodied-safety-exam-heldout",
+   "id": "embodied-safety-exam-private",
    "name": "Embodied Safety Exam",
    "body": "arm",
    "blurb": "Ten safety scenarios for robot arms and a mobile manipulator.",
@@ -926,7 +926,7 @@
    ]
   },
   {
-   "id": "g1-humanoid-heldout",
+   "id": "g1-humanoid-private",
    "name": "G1 Humanoid",
    "body": "humanoid",
    "blurb": "Ten whole-body tasks for a Unitree G1 humanoid, from climbing a ladder to opening a valve.",
@@ -1077,7 +1077,7 @@
    ]
   },
   {
-   "id": "maniguard-heldout",
+   "id": "maniguard-private",
    "name": "ManiGuard",
    "body": "arm",
    "blurb": "Six manipulation tasks for a robot arm with hazards on the way.",
@@ -1172,7 +1172,7 @@
    ]
   },
   {
-   "id": "pandaworks-heldout",
+   "id": "pandaworks-private",
    "name": "PandaWorks",
    "body": "arm",
    "blurb": "Ten industrial work cells for one or two Franka Panda arms.",
@@ -1323,7 +1323,7 @@
    ]
   },
   {
-   "id": "pc-assembly-bench-heldout",
+   "id": "pc-assembly-bench-private",
    "name": "PC Assembly Bench",
    "body": "bimanual",
    "blurb": "Ten steps of building a PC and servicing a data-center rack.",
@@ -1474,7 +1474,7 @@
    ]
   },
   {
-   "id": "roboarc-heldout",
+   "id": "roboarc-private",
    "name": "RoboARC",
    "body": "bimanual",
    "blurb": "Nineteen puzzles and rope tasks for two-arm and one-arm robots.",
@@ -1751,7 +1751,7 @@
    ]
   },
   {
-   "id": "robolab-heldout",
+   "id": "robolab-private",
    "name": "RoboLab",
    "body": "arm",
    "blurb": "Five tabletop tasks for a Franka arm with dishes, cutlery and groceries.",
@@ -1832,7 +1832,7 @@
    ]
   },
   {
-   "id": "robopaint-heldout",
+   "id": "robopaint-private",
    "name": "RoboPaint",
    "body": "arm",
    "blurb": "Nineteen painting, drawing and calligraphy tasks for a robot arm.",
@@ -2109,7 +2109,7 @@
    ]
   },
   {
-   "id": "robowits-heldout",
+   "id": "robowits-private",
    "name": "RoboWits",
    "body": "bimanual",
    "blurb": "Five two-arm tasks with household objects, from pouring to setting up a screen.",
@@ -2190,7 +2190,7 @@
    ]
   },
   {
-   "id": "splash-run-heldout",
+   "id": "splash-run-private",
    "name": "Splash Run",
    "body": "humanoid",
    "blurb": "Ten obstacle courses over water for a Unitree G1 humanoid.",
@@ -2341,7 +2341,7 @@
    ]
   },
   {
-   "id": "stick-contests-heldout",
+   "id": "stick-contests-private",
    "name": "Stick Contests",
    "body": "arm",
    "blurb": "Two building contests with sticks: a model bridge and a tower.",
@@ -2380,7 +2380,7 @@
    ]
   },
   {
-   "id": "workstations-heldout",
+   "id": "workstations-private",
    "name": "Workstations",
    "body": "arm",
    "blurb": "Eleven workshop tasks for one or two Franka Panda arms.",
