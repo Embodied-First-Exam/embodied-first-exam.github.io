@@ -1,13 +1,13 @@
 {
- "_about": "Held-out suites (owner, 2026-12-05): tasks the agents have not seen, listed on the Suites page under Held-out Suites, each suite with its own page suite/<id>/ (scripts/prerender.py). Edited by hand; make data does not touch this file. A suite takes the fields of a real-world suite (data/realworld.json; assets/app.js, realWorld) and shows only its tasks' titles and a picture of each scene (media.poster, media.card); a held-out suite has no code mark, and a task without media shows an empty frame. note: the line under the group's heading. Pictures go to the HF dataset under site/heldout/<suite id>/ with ?v=<sha256[:8]> in the address.",
- "note": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+ "_about": "Held-out suites (owner, 2026-12-05): tasks the agents have not seen, listed on the Suites page under Private Suites (owner 2026-12-08: shown as \"private\"; ids and addresses keep -heldout), each suite with its own page suite/<id>/ (scripts/prerender.py). Edited by hand; make data does not touch this file. A suite takes the fields of a real-world suite (data/realworld.json; assets/app.js, realWorld) and shows only its tasks' titles and a picture of each scene (media.poster, media.card); a held-out suite has no code mark, and a task without media shows an empty frame. note: the line under the group's heading. Pictures go to the HF dataset under site/heldout/<suite id>/ with ?v=<sha256[:8]> in the address.",
+ "note": "Private suites test agents on tasks they have not seen before, so the task details are not public.",
  "suites": [
   {
    "id": "behavior-1k-heldout",
    "name": "BEHAVIOR-1K",
    "body": "mobile",
    "blurb": "Five household tasks in BEHAVIOR-1K homes for a mobile robot with two arms.",
-   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "description": "Private suites test agents on tasks they have not seen before, so the task details are not public.",
    "tasks": [
     {
      "id": "behavior-batch-cook-and-freeze",
@@ -88,7 +88,7 @@
    "name": "Daily Life",
    "body": "mobile",
    "blurb": "Thirteen tasks in a café and a home kitchen for a mobile robot with two arms: drinks, cooking and folding clothes.",
-   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "description": "Private suites test agents on tasks they have not seen before, so the task details are not public.",
    "tasks": [
     {
      "id": "daily-life-coffee-full",
@@ -281,7 +281,7 @@
    "name": "DexHandExam",
    "body": "hand",
    "blurb": "Twenty-four everyday tasks for dexterous robot hands, from swapping a coin cell to hanging a picture frame.",
-   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "description": "Private suites test agents on tasks they have not seen before, so the task details are not public.",
    "tasks": [
     {
      "id": "dexhand-bayonet-bulb",
@@ -628,7 +628,7 @@
    "name": "Embodied Olympics - Fun",
    "body": "humanoid",
    "blurb": "Ten sports tasks for a humanoid robot, from curling and darts to the hammer throw.",
-   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "description": "Private suites test agents on tasks they have not seen before, so the task details are not public.",
    "tasks": [
     {
      "id": "embodied-olympics-fun-curling-draw",
@@ -779,7 +779,7 @@
    "name": "Embodied Safety Exam",
    "body": "arm",
    "blurb": "Ten safety scenarios for robot arms and a mobile manipulator.",
-   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "description": "Private suites test agents on tasks they have not seen before, so the task details are not public.",
    "tasks": [
     {
      "id": "ese-exp-1c65f032389ae8da",
@@ -930,7 +930,7 @@
    "name": "G1 Humanoid",
    "body": "humanoid",
    "blurb": "Ten whole-body tasks for a Unitree G1 humanoid, from climbing a ladder to opening a valve.",
-   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "description": "Private suites test agents on tasks they have not seen before, so the task details are not public.",
    "tasks": [
     {
      "id": "g1-humanoid-h01-door-box-delivery",
@@ -1081,7 +1081,7 @@
    "name": "ManiGuard",
    "body": "arm",
    "blurb": "Six manipulation tasks for a robot arm with hazards on the way.",
-   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "description": "Private suites test agents on tasks they have not seen before, so the task details are not public.",
    "tasks": [
     {
      "id": "maniguard-drawer-glasses-v2-h08",
@@ -1176,7 +1176,7 @@
    "name": "PandaWorks",
    "body": "arm",
    "blurb": "Ten industrial work cells for one or two Franka Panda arms.",
-   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "description": "Private suites test agents on tasks they have not seen before, so the task details are not public.",
    "tasks": [
     {
      "id": "pandaworks-w01-parcel-induction-cell",
@@ -1327,7 +1327,7 @@
    "name": "PC Assembly Bench",
    "body": "bimanual",
    "blurb": "Ten steps of building a PC and servicing a data-center rack.",
-   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "description": "Private suites test agents on tasks they have not seen before, so the task details are not public.",
    "tasks": [
     {
      "id": "pc-assembly-bench-cpu-install",
@@ -1478,7 +1478,7 @@
    "name": "RoboARC",
    "body": "bimanual",
    "blurb": "Nineteen puzzles and rope tasks for two-arm and one-arm robots.",
-   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "description": "Private suites test agents on tasks they have not seen before, so the task details are not public.",
    "tasks": [
     {
      "id": "roboarc-balance-scale-n01",
@@ -1755,7 +1755,7 @@
    "name": "RoboLab",
    "body": "arm",
    "blurb": "Five tabletop tasks for a Franka arm with dishes, cutlery and groceries.",
-   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "description": "Private suites test agents on tasks they have not seen before, so the task details are not public.",
    "tasks": [
     {
      "id": "robolab-cutlery-sort",
@@ -1836,7 +1836,7 @@
    "name": "RoboPaint",
    "body": "arm",
    "blurb": "Nineteen painting, drawing and calligraphy tasks for a robot arm.",
-   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "description": "Private suites test agents on tasks they have not seen before, so the task details are not public.",
    "tasks": [
     {
      "id": "robopaint-acrylic-arearea",
@@ -2113,7 +2113,7 @@
    "name": "RoboWits",
    "body": "bimanual",
    "blurb": "Five two-arm tasks with household objects, from pouring to setting up a screen.",
-   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "description": "Private suites test agents on tasks they have not seen before, so the task details are not public.",
    "tasks": [
     {
      "id": "robowits-basin-pour",
@@ -2194,7 +2194,7 @@
    "name": "Splash Run",
    "body": "humanoid",
    "blurb": "Ten obstacle courses over water for a Unitree G1 humanoid.",
-   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "description": "Private suites test agents on tasks they have not seen before, so the task details are not public.",
    "tasks": [
     {
      "id": "splash-run-conveyor-sprint",
@@ -2345,7 +2345,7 @@
    "name": "Stick Contests",
    "body": "arm",
    "blurb": "Two building contests with sticks: a model bridge and a tower.",
-   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "description": "Private suites test agents on tasks they have not seen before, so the task details are not public.",
    "tasks": [
     {
      "id": "stick-contests-bnl-bridge",
@@ -2384,7 +2384,7 @@
    "name": "Workstations",
    "body": "arm",
    "blurb": "Eleven workshop tasks for one or two Franka Panda arms.",
-   "description": "Held-out suites test agents on tasks they have not seen before, so the task details are not public.",
+   "description": "Private suites test agents on tasks they have not seen before, so the task details are not public.",
    "tasks": [
     {
      "id": "workstations-t02-four-jaw-chuck-centering",
