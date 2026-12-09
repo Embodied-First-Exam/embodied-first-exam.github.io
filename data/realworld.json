@@ -1577,7 +1577,7 @@
     60
    ],
    "teaser": {
-    "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint/scenes/kaishu_yongzibafa.jpg?v=25e0008f",
+    "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/kaishu_yong_cover.jpg?v=4f7db3ee",
     "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint/kaishu_yongzibafa.mp4?v=9a46a408",
     "aspect": 1.778,
     "seconds": 12
@@ -1605,6 +1605,7 @@
     },
     {
      "id": "kaishu_yong",
+     "twin_poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/kaishu_yong_cover.jpg?v=4f7db3ee",
      "title": "Kaishu · Yong",
      "sentence": "Copy the target picture, the character 永 in regular script, onto the main sheet with brush and ink in at most five strokes, each one continuous contact with the paper, pressing deeper where the stroke is wider. A practice sheet is there to try the brush on; the ink on the main sheet is permanent.",
      "family": "robopaint_kaishu_yong",

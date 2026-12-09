@@ -114,7 +114,8 @@ async function realWorld(ex, sims = []) {
   const cover = (t) => {
     const tw = t.twin && sim.get(t.twin.task)?.media, sop = t.sop || {};
     if (t.media?.video) return { ...t.media, card: t.media.cover?.poster || t.media.poster };
-    if (tw?.video) return { poster: tw.poster, video: tw.video, aspect: tw.aspect, motion: true, sim: true, card: tw.poster,
+    // twin_poster: a frame of the twin's video to show before it plays, when the twin's own picture is not the scene
+    if (tw?.video) return { poster: t.twin_poster || tw.poster, video: tw.video, aspect: tw.aspect, motion: true, sim: true, card: t.twin_poster || tw.poster,
       note: `the simulation twin, ${t.twin.title || t.twin.task}, in simulation` };
     return sop.poster ? { poster: sop.poster, card: sop.card, aspect: sop.aspect, note: sop.note, sop: true } : t.media;
   };
