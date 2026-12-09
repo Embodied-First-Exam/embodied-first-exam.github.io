@@ -570,8 +570,18 @@ function suitesGrid(el, ex, filter = {}) {
   // the example task comes last
   const shown = [...list.filter((s) => !s.example), ...(filter.body ? [] : list.filter((s) => s.example))];
   // the held-out group says, under its heading, why its tasks show only a title and a picture (data/heldout.json note)
-  el.innerHTML = suiteGroups(shown).map(([title, items]) => `<div class="suite-group reveal">${groupHead(title, items.length)}${items[0]?.heldout && ex._heldout_note ? `<p class="sg-note">${esc(ex._heldout_note)}</p>` : ''}
-    <div class="suite-grid">${items.map((s) => suiteCard(ex, s)).join('')}</div></div>`).join('') || '<div class="empty-state">No suite here.</div>';
+  // three sets (owner, 2026-12-09), the suites under each: the Public Set (in its groups: EFE Suites, Existing Suites),
+  // the Private Set (with the note on why its tasks show only a title and a picture) and the Real-robot Set
+  const grid = (items) => `<div class="suite-grid">${items.map((s) => suiteCard(ex, s)).join('')}</div>`;
+  const pub = shown.filter((s) => !s.real), hid = shown.filter((s) => s.heldout), real = shown.filter((s) => s.real && !s.heldout);
+  const flat = (title, items, note = '') => `<section class="suite-set">${setHead(title, items.length)}<div class="suite-group reveal">${note ? `<p class="sg-note">${esc(note)}</p>` : ''}
+    ${grid(items)}</div></section>`;
+  const sets = [];
+  if (pub.length) sets.push(`<section class="suite-set">${setHead('Public Set', pub.length)}${suiteGroups(pub).map(([title, items]) => `<div class="suite-group reveal">${groupHead(title, items.length)}
+    ${grid(items)}</div>`).join('')}</section>`);
+  if (hid.length) sets.push(flat('Private Set', hid, ex._heldout_note));
+  if (real.length) sets.push(flat('Real-robot Set', real));
+  el.innerHTML = sets.join('') || '<div class="empty-state">No suite here.</div>';
   // the demo plays on hover, as on the home page; a click goes straight to the suite's page, no dialog (owner, 2026-10-19)
   hoverPlay($$('.suite-card', el));
   reveal(el);
@@ -585,6 +595,7 @@ function suiteGroups(list) {
     ['Real-robot Suites', list.filter((s) => s.real && !s.heldout)],   // real-robot suites: realWorld
     ['Hidden Set', list.filter((s) => s.heldout)]].filter(([, l]) => l.length);   // held-out suites: realWorld, data/heldout.json
 }
+const setHead = (title, n) => `<h2 class="set-head">${title}<small>${n} suite${n === 1 ? '' : 's'}</small></h2>`;
 const groupHead = (title, n) => `<h3 class="sg-head">${title}<small>${n} suite${n === 1 ? '' : 's'}</small></h3>`;
 
 /* -------------------------------------------------------------------------------------- coverage (taxonomy) */
@@ -2236,9 +2247,9 @@ async function suitePage(ex) {
   await realWorld(ex, id.endsWith('-real') ? await loadTasks() : []);
   const s = ex._suites[Q.get('id') || document.body.dataset.suite] || ranked(ex)[0];
   // a held-out suite shares its name with a suite of the exam: its page says held-out in the title
-  document.title = `${s.name}${s.heldout ? ' (hidden)' : ''} · Embodied First Exam`;
+  document.title = `${s.name}${s.heldout ? ' (private)' : ''} · Embodied First Exam`;
   { // search results show about 160 characters: cut the blurb at a word, never mid-word
-    let d = `${s.name}, ${s.heldout ? 'part of the hidden set' : 'a suite'} of the Embodied First Exam, an agentic robotics benchmark for coding agents. ${s.blurb || ''}`.trim();
+    let d = `${s.name}, ${s.heldout ? 'part of the private set' : 'a suite'} of the Embodied First Exam, an agentic robotics benchmark for coding agents. ${s.blurb || ''}`.trim();
     if (d.length > 160) d = d.slice(0, 159).replace(/[\s,;:.]+\S*$/, '') + '\u2026';
     document.querySelector('meta[name="description"]')?.setAttribute('content', d); }
   const cover = coverOf(s);
@@ -2264,7 +2275,7 @@ async function suitePage(ex) {
   $('#suite-head').innerHTML = `
     <div class="suite-hero">
       <div>
-        <p class="kicker">${s.code ? `${codeMark(s)} &nbsp;` : ''}${s.example ? 'example task' : s.heldout ? 'in the hidden set' : s.real ? 'a real-robot suite' : 'a suite of the exam'} · ${esc(bodyLabel(ex, s))}</p>
+        <p class="kicker">${s.code ? `${codeMark(s)} &nbsp;` : ''}${s.example ? 'example task' : s.heldout ? 'in the private set' : s.real ? 'a real-robot suite' : 'a suite of the exam'} · ${esc(bodyLabel(ex, s))}</p>
         <h1 style="margin:10px 0 0;font:800 clamp(40px,5.6vw,76px)/.95 var(--display);letter-spacing:-.035em">${esc(s.name)}${nameTag(s)}</h1>
         <p class="lead" style="margin:16px 0 0;font-size:18px;color:var(--ink-2)">${esc(s.blurb || '')}</p>
         <p class="desc">${prose(s.description || '')}</p>${s.about ? `<p class="desc">${aboutText(s.about)}</p>` : ''}

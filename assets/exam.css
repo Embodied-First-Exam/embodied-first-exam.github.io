@@ -1920,3 +1920,11 @@ html { overflow-x: clip; }
 .task-card.ho-card { cursor: default; }
 .task-card.ho-card:hover { transform: none; box-shadow: none; border-color: var(--line); }
 .task-card.ho-card .media { aspect-ratio: 16 / 10; }
+
+/* ---------- the three sets on the Suites page (owner, 2026-12-09): Public Set (EFE, Existing Suites), Private Set,
+   Real-robot Set; a set's heading sits above its groups' headings ---------- */
+.suite-set + .suite-set { margin-top: clamp(64px, 7vw, 96px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--line); }
+.suite-set > h2.set-head { display: flex; align-items: baseline; gap: 14px; margin: 0 0 26px; font: 750 clamp(28px, 3vw, 38px)/1.1 var(--display); letter-spacing: -.025em; }
+.suite-set > h2.set-head small { font: 500 12px/1 var(--mono); color: var(--ink-3); letter-spacing: .05em; text-transform: uppercase; }
+.suite-set > .suite-group > h3.sg-head { font-size: clamp(19px, 1.8vw, 23px); }
+.suite-set > .suite-group > p.sg-note { margin-top: 0; }

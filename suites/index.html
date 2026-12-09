@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../assets/exam.css?v=10f7bb8e">
+<link rel="stylesheet" href="../assets/exam.css?v=75ad3f4d">
 <script>try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('exam-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
-<script type="module" src="../assets/app.js?v=3ae0a693"></script>
+<script type="module" src="../assets/app.js?v=04081dca"></script>
 <!-- search-meta:start -->
 <link rel="canonical" href="https://www.embodied-first-exam.ai/suites/">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -46,7 +46,7 @@
   <section class="section tight">
     <div class="filters" id="suite-filter" role="group" aria-label="Filter suites" data-pre><!--pre:suite-filter--><button class="chip on" data-b="">All</button><button class="chip" data-b="arm">One arm</button><button class="chip" data-b="bimanual">Two arms</button><button class="chip" data-b="mobile">Mobile robot</button><button class="chip" data-b="humanoid">Humanoid</button><button class="chip" data-b="quadruped">Quadruped</button><button class="chip" data-b="hand">Dexterous hand</button><button class="chip" data-b="musculoskeletal">Musculoskeletal</button><button class="chip" data-b="aerial">Aerial robot</button>
     <button class="chip" data-o="ours">EFE Originals</button><!--/pre:suite-filter--></div>
-    <div id="suites" data-pre><!--pre:suites--><div class="suite-group reveal in"><h3 class="sg-head">EFE Suites<small>9 suites</small></h3>
+    <div id="suites" data-pre><!--pre:suites--><section class="suite-set"><h2 class="set-head">Public Set<small>35 suites</small></h2><div class="suite-group reveal in"><h3 class="sg-head">EFE Suites<small>9 suites</small></h3>
     <div class="suite-grid"><a class="suite-card" href="/suite/dexhand/">
     <div class="media"><span class="rel-tag" title="Built by the Embodied First Exam team and released with the exam"><i aria-hidden="true">✦</i>EFE Original</span></div>
     <div class="body"><h4>DexHandExam<span class="name-tag" title="Built by the Embodied First Exam team and released with the exam"><i aria-hidden="true">✦</i>EFE Original</span></h4><p>Tests dexterous hand manipulation. Five-finger robot hands turn book pages, open jars, stir coffee, plug in a USB stick, fold paper and build a hamburger.</p>
@@ -153,20 +153,7 @@
       <div class="meta">10 tasks · 20 tests · Two I2RT YAM arms</div></div></a><a class="suite-card" href="/suite/vlabench/">
     <div class="media"></div>
     <div class="body"><h4>VLABench</h4><p>Manipulation from language: attributes, common sense and multi-step chores.</p>
-      <div class="meta">36 tasks · 72 tests · Franka Panda</div></div></a></div></div><div class="suite-group reveal"><h3 class="sg-head">Real-robot Suites<small>4 suites</small></h3>
-    <div class="suite-grid"><a class="suite-card" href="/suite/roboarc-real/">
-    <div class="media"></div>
-    <div class="body"><h4>RoboARC</h4><p>Thirteen RoboARC tasks on a real two-arm robot: puzzles to take apart or fit together, a buzz wire, a rope, a blanket, a cable and an IKEA stand.</p>
-      <div class="meta">13 tasks · 13 tests · A real two-arm robot</div></div></a><a class="suite-card" href="/suite/robodojo-real/">
-    <div class="media"></div>
-    <div class="body"><h4>RoboDojo</h4><p>Seven RoboDojo tasks on a real two-arm robot, from tic-tac-toe and push-T to stacking bowls and swapping blocks.</p>
-      <div class="meta">7 tasks · 7 tests · A real two-arm robot</div></div></a><a class="suite-card" href="/suite/pandadyn-real/">
-    <div class="media"></div>
-    <div class="body"><h4>RoboDynamicExam</h4><p>Twenty-five RoboDynamicExam tasks on real Franka Panda and I2RT YAM arms: balls, pucks, cubes and loads in motion, each sequence within 30 seconds.</p>
-      <div class="meta">25 tasks · 25 tests · Real Franka Panda and I2RT YAM arms</div></div></a><a class="suite-card" href="/suite/robopaint-real/">
-    <div class="media"></div>
-    <div class="body"><h4>RoboPaint</h4><p>Two brush-calligraphy tasks on a real Franka Panda arm: a one-stroke Zen circle and the character 永.</p>
-      <div class="meta">2 tasks · 2 tests · A real arm with a brush</div></div></a></div></div><div class="suite-group reveal"><h3 class="sg-head">Hidden Set<small>16 suites</small></h3><p class="sg-note">Hidden-set tasks test agents on tasks they have not seen before, so their details are not public.</p>
+      <div class="meta">36 tasks · 72 tests · Franka Panda</div></div></a></div></div></section><section class="suite-set"><h2 class="set-head">Private Set<small>16 suites</small></h2><div class="suite-group reveal"><p class="sg-note">Private-set tasks test agents on tasks they have not seen before, so their details are not public.</p>
     <div class="suite-grid"><a class="suite-card" href="/suite/behavior-1k-private/">
     <div class="media"></div>
     <div class="body"><h4>BEHAVIOR-1K</h4><p>Five household tasks in BEHAVIOR-1K homes for a mobile robot with two arms.</p>
@@ -215,7 +202,20 @@
       <div class="meta">2 tasks</div></div></a><a class="suite-card" href="/suite/workstations-private/">
     <div class="media"></div>
     <div class="body"><h4>Workstations</h4><p>Eleven workshop tasks for one or two Franka Panda arms.</p>
-      <div class="meta">11 tasks</div></div></a></div></div><!--/pre:suites--></div>
+      <div class="meta">11 tasks</div></div></a></div></div></section><section class="suite-set"><h2 class="set-head">Real-robot Set<small>4 suites</small></h2><div class="suite-group reveal">
+    <div class="suite-grid"><a class="suite-card" href="/suite/roboarc-real/">
+    <div class="media"></div>
+    <div class="body"><h4>RoboARC</h4><p>Thirteen RoboARC tasks on a real two-arm robot: puzzles to take apart or fit together, a buzz wire, a rope, a blanket, a cable and an IKEA stand.</p>
+      <div class="meta">13 tasks · 13 tests · A real two-arm robot</div></div></a><a class="suite-card" href="/suite/robodojo-real/">
+    <div class="media"></div>
+    <div class="body"><h4>RoboDojo</h4><p>Seven RoboDojo tasks on a real two-arm robot, from tic-tac-toe and push-T to stacking bowls and swapping blocks.</p>
+      <div class="meta">7 tasks · 7 tests · A real two-arm robot</div></div></a><a class="suite-card" href="/suite/pandadyn-real/">
+    <div class="media"></div>
+    <div class="body"><h4>RoboDynamicExam</h4><p>Twenty-five RoboDynamicExam tasks on real Franka Panda and I2RT YAM arms: balls, pucks, cubes and loads in motion, each sequence within 30 seconds.</p>
+      <div class="meta">25 tasks · 25 tests · Real Franka Panda and I2RT YAM arms</div></div></a><a class="suite-card" href="/suite/robopaint-real/">
+    <div class="media"></div>
+    <div class="body"><h4>RoboPaint</h4><p>Two brush-calligraphy tasks on a real Franka Panda arm: a one-stroke Zen circle and the character 永.</p>
+      <div class="meta">2 tasks · 2 tests · A real arm with a brush</div></div></a></div></div></section><!--/pre:suites--></div>
   </section>
 
 </main>
