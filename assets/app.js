@@ -583,7 +583,7 @@ function suitesGrid(el, ex, filter = {}) {
 function suiteGroups(list) {
   return [['EFE Suites', list.filter((s) => isOurs(s) && !s.real)], ['Existing Suites', list.filter((s) => !isOurs(s) && !s.real)],
     ['Real-robot Suites', list.filter((s) => s.real && !s.heldout)],   // real-robot suites: realWorld
-    ['Private Suites', list.filter((s) => s.heldout)]].filter(([, l]) => l.length);   // held-out suites: realWorld, data/heldout.json
+    ['Private Tasks', list.filter((s) => s.heldout)]].filter(([, l]) => l.length);   // held-out suites: realWorld, data/heldout.json
 }
 const groupHead = (title, n) => `<h3 class="sg-head">${title}<small>${n} suite${n === 1 ? '' : 's'}</small></h3>`;
 
@@ -2238,7 +2238,7 @@ async function suitePage(ex) {
   // a held-out suite shares its name with a suite of the exam: its page says held-out in the title
   document.title = `${s.name}${s.heldout ? ' (private)' : ''} · Embodied First Exam`;
   { // search results show about 160 characters: cut the blurb at a word, never mid-word
-    let d = `${s.name}, a ${s.heldout ? 'private ' : ''}suite of the Embodied First Exam, an agentic robotics benchmark for coding agents. ${s.blurb || ''}`.trim();
+    let d = `${s.name}, ${s.heldout ? 'private tasks' : 'a suite'} of the Embodied First Exam, an agentic robotics benchmark for coding agents. ${s.blurb || ''}`.trim();
     if (d.length > 160) d = d.slice(0, 159).replace(/[\s,;:.]+\S*$/, '') + '\u2026';
     document.querySelector('meta[name="description"]')?.setAttribute('content', d); }
   const cover = coverOf(s);
@@ -2264,7 +2264,7 @@ async function suitePage(ex) {
   $('#suite-head').innerHTML = `
     <div class="suite-hero">
       <div>
-        <p class="kicker">${s.code ? `${codeMark(s)} &nbsp;` : ''}${s.example ? 'example task' : s.heldout ? 'a private suite' : s.real ? 'a real-robot suite' : 'a suite of the exam'} · ${esc(bodyLabel(ex, s))}</p>
+        <p class="kicker">${s.code ? `${codeMark(s)} &nbsp;` : ''}${s.example ? 'example task' : s.heldout ? 'private tasks' : s.real ? 'a real-robot suite' : 'a suite of the exam'} · ${esc(bodyLabel(ex, s))}</p>
         <h1 style="margin:10px 0 0;font:800 clamp(40px,5.6vw,76px)/.95 var(--display);letter-spacing:-.035em">${esc(s.name)}${nameTag(s)}</h1>
         <p class="lead" style="margin:16px 0 0;font-size:18px;color:var(--ink-2)">${esc(s.blurb || '')}</p>
         <p class="desc">${prose(s.description || '')}</p>${s.about ? `<p class="desc">${aboutText(s.about)}</p>` : ''}
