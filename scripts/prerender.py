@@ -216,9 +216,8 @@ def main() -> int:
            "roboolympics:'embodied-olympics-fun','ikea-mujoco':'roboarc'},q=new URLSearchParams(location.search),i=q.get('id');"
            "i=a[i]||i;if(i&&k.indexOf(i)>=0){q.delete('id');var s=q.toString();location.replace(i+'/'+(s?'?'+s:'')+location.hash);}})();</script>\n")
     template = re.sub(r'<script>/\* suite/\?id= forwards.*?</script>\n', "", template, flags=re.S)
-    # suite/ alone shows one suite of many: the suites' own pages are the ones to index
-    noindex = '<meta name="robots" content="noindex, follow">\n'
-    template = template.replace(noindex, "").replace("<!-- search-meta:start -->", fwd + noindex + "<!-- search-meta:start -->", 1)
+    template = template.replace('<meta name="robots" content="noindex, follow">\n', "")
+    template = template.replace("<!-- search-meta:start -->", fwd + "<!-- search-meta:start -->", 1)
     (ROOT / "suite/index.html").write_text(template, encoding="utf-8")
     # 3. render every page and write back what app.js drew
     paths = pages(suite_ids)
