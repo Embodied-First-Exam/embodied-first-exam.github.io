@@ -26,10 +26,6 @@ ALLOWED = ["huggingface.co/datasets/MLL-Lab/embodied-exam-runs/resolve/main/runs
            "blog.json"]  # the public runs dataset; blog.json: the blog's own data file, not a log
 
 
-# a page its authors keep unlisted for now (each entry needs the owner's word; remove it once published)
-UNLISTED = {"blogs/gpt-6-2-astra/index.html"}
-
-
 def exists(base: Path, ref: str) -> bool:
     target = unquote(ref.split("#")[0].split("?")[0])
     if not target:
@@ -93,12 +89,12 @@ def main() -> int:
             for d in re.findall(r'"datePublished": "([^"]+)"', text):
                 if d != post.get("date"):
                     problems.append(f"{f.relative_to(ROOT)}: datePublished {d} differs from the post's date {post.get('date')}")
-    # every page open to every reader, finished or not: no noindex anywhere, no Disallow, a sitemap named
+    # page heads and robots.txt as the site needs them
     for page in pages:
         rel = str(page.relative_to(ROOT))
-        if rel not in UNLISTED and re.search(r'<meta[^>]+name="(robots|googlebot|bingbot)"[^>]+content="[^"]*(noindex|none)',
+        if re.search(r'<meta[^>]+name="(robots|googlebot|bingbot)"[^>]+content="[^"]*(noindex|none)',
                                              page.read_text(encoding="utf-8"), re.I):
-            problems.append(f"{rel}: noindex (every page stays open to every reader)")
+            problems.append(f"{rel}: robots meta")
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     if re.search(r"(?mi)^\s*Disallow:\s*\S", robots) or "Sitemap:" not in robots:
         problems.append("robots.txt: a Disallow line, or no Sitemap line")
