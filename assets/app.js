@@ -816,7 +816,6 @@ const watchable = (suite) => {
  *  twin's official trials (`rw_videos`: {run: {realtime, realtime-practice: {video, poster, s}}}), one per agent and
  *  board, labelled with the agent, the board and the verdict; they load only when played. The practice texts are the
  *  task's -real-practice folder's (`versions['real-practice'].dir`): its prompt's practice section and its SOP's section 5. */
-const RW_BOARD_LABEL = { realtime: 'Realtime', 'realtime-practice': 'Realtime-practice' };
 // the real-robot fold-outs (owner, 2026-12-13: the details are long, so they start closed): closed in a reader's browser,
 // open in the prerendered page (drawn by a headless browser, navigator.webdriver), so the page reads in full without script
 const rwOpen = () => (navigator.webdriver ? ' open' : '');
@@ -825,16 +824,15 @@ document.addEventListener('toggle', (e) => {
   if (!e.target.matches?.('details.rw-clips-fold') || !e.target.open) return;
   $$('video[data-src]', e.target).forEach((v) => { if (v.dataset.poster) v.poster = v.dataset.poster; v.src = v.dataset.src; v.removeAttribute('data-src'); });
 }, true);
-const rwCell = (c) => `<span class="lbh-c"><span class="lbh-v ${c === 'S' ? 'S t' : c ? esc(c) : 'na'}">${c ? stateWord(c) : '–'}</span></span>`;
 function rwVersions(t, s) {
   const P = t.versions?.['realtime-practice'] || {}, runs = s.boards?.runs || [], pd = t.versions?.['real-practice']?.dir;
   const rp = pd ? `<a class="link" href="${RW_REPO}/tree/main/${esc(pd)}" target="_blank" rel="noopener">real-practice</a>` : 'real-practice';
   const more = (title, text) => (text ? `<details class="rw-more"${rwOpen()}><summary>${esc(title)}</summary><div class="rw-box">${taskText(text)}</div></details>` : '');
-  const clips = runs.flatMap((r) => Object.keys(RW_BOARD_LABEL).map((m) => [r, m, t.rw_videos?.[r.id]?.[m]])).filter(([, , c]) => c?.video);
+  const clips = runs.flatMap((r) => (s.boards?.columns || []).map((col) => [r, col.id, t.rw_videos?.[r.id]?.[col.id], col])).filter(([, , c]) => c?.video);
   return `<h3>Versions</h3><p class="sentence setup" style="margin:0 0 8px">The task runs on the real robot without or with simulator practice (real, ${rp}). With practice, the agent may first try the task on a simulated copy for as long as it likes within its time limit; the copy is perturbed, pausable and never graded, and it closes at the agent’s first live command.</p>
     ${more('Real-practice: the prompt’s Practice simulator section', P.practice)}${more('Real-practice: the SOP’s section 5, Simulator practice', P.sop)}
-    ${clips.length ? `<details class="rw-more rw-clips-fold"${rwOpen()}><summary>Agents on the simulated twin (${clips.length} clip${clips.length === 1 ? '' : 's'})</summary><div class="rw-clips">${clips.map(([r, m, c]) => `<figure class="rw-clip"><div class="media"><video data-src="${esc(c.video)}"${c.poster ? ` data-poster="${esc(c.poster)}"` : ''} controls muted playsinline preload="none"></video></div>
-      <figcaption>${makerMark(r.model)}<span><b>${esc(r.model)}</b> · ${RW_BOARD_LABEL[m]} · <span class="lbh-v ${c.s === 'S' ? 'S t' : 'F'}">${c.s === 'S' ? 'success' : 'fail'}</span></span></figcaption></figure>`).join('')}</div></details>` : ''}`;
+    ${runs.length ? `<details class="rw-more rw-clips-fold"${rwOpen()}><summary>${RW_TITLE}</summary>${rwTable(runs, s.boards.columns || [], (r, c) => rwVerdict(t.rw_results?.[r.id]?.[c.id]))}${clips.length ? `<div class="rw-clips">${clips.map(([r, , c, col]) => `<figure class="rw-clip"><div class="media"><video data-src="${esc(c.video)}"${c.poster ? ` data-poster="${esc(c.poster)}"` : ''} controls muted playsinline preload="none"></video></div>
+      <figcaption>${makerMark(r.model)}<span><b>${esc(r.model)}</b> · ${esc(rwColLabel(col))} · <span class="lbh-v ${c.s === 'S' ? 'S t' : 'F'}">${c.s === 'S' ? 'success' : 'fail'}</span></span></figcaption></figure>`).join('')}</div>` : ''}</details>` : ''}`;
 }
 
 function openTask(ex, t, runs) {
@@ -2318,6 +2316,8 @@ async function suitePage(ex) {
   const tasks = s.real ? s.tasks : (await loadTasks()).filter((t) => t.suite === s.id);
   $('#suite-tasks-count').textContent = s.heldout ? `${int(tasks.length)} task${tasks.length === 1 ? '' : 's'}`
     : tasksTests(tasks.length, s.real ? null : tasks.reduce((n, t) => n + (t.modes?.length || 0), 0));
+  // the Results heading: a real-robot suite's results are its simulated twins' (owner, 2026-12-13)
+  { const h = $('#suite-results-title'); if (h) h.textContent = s.real && s.boards ? RW_TITLE : 'Results'; }
   if (s.boards) rwBoards($('#suite-results'), s);   // a real-robot suite's two boards, then its note if it has one
   else if (s.results_note) resultsNote($('#suite-results'), s.results_note);
   else if (s.real) {   // a real-world suite without a note has no Results section; the sections after it move up a number
@@ -2335,39 +2335,31 @@ async function suitePage(ex) {
   });
 }
 
-/** A real-robot suite's two boards (realworld.json `boards`, written only once every task has a valid result for every
- *  model in both versions; owner, 2026-12-13): realtime and realtime-practice, the tasks' two simulated-twin versions, each model's
- *  share solved (solved / tasks with a valid result; `scores`: {mode: {run: [solved, valid, tasks]}}) in the
- *  leaderboard's rows, the coverage under them, then every task's result in both versions side by side. */
-const RW_BOARD = {
-  realtime: ['Realtime', 'The simulated twin alone, on a clock that keeps running.'],
-  'realtime-practice': ['Realtime-practice', 'The simulated twin, with a practice simulator before the first live command.'],
-};
+/** A real-robot suite's results in its simulated twins (realworld.json `boards`; owner, 2026-12-13), under the heading
+ *  "Corresponding Simulation Env Results": a table with one row per agent (`runs`) and one column per environment and
+ *  version (`columns`: {id, env, version}, e.g. Sim · realtime); each cell is success / valid / total (`scores`:
+ *  {column: {run: [success, valid, total]}}), total the suite's task count. A column is a data change: an entry in
+ *  `columns` with its numbers under the same id in `scores` and in each task's `rw_results`. Then the per-task results
+ *  (success, fail, or – without a result), folded (rwOpen). */
+const rwColLabel = (c) => `${c.env} · ${c.version}`;
+const rwVerdict = (c) => `<span class="lbh-c"><span class="lbh-v ${c === 'S' ? 'S t' : c === 'F' ? 'F' : 'na'}">${c === 'S' ? 'success' : c === 'F' ? 'fail' : '–'}</span></span>`;
+const rwAgent = (r) => `<span class="rw-m">${makerMark(r.model)}<span><b>${esc(r.model)}</b><small>${esc([r.harness, r.effort].filter(Boolean).join(' · '))}</small></span></span>`;
+/** The agents × columns table: cell(run, column) gives each cell's HTML. */
+const rwTable = (runs, cols, cell, corner = 'Agent') => `<div class="rw-tt rw-board" style="--ncol:${cols.length}">
+  <div class="rw-tr rw-th"><span>${esc(corner)}</span>${cols.map((c) => `<span>${esc(rwColLabel(c))}</span>`).join('')}</div>
+  ${runs.map((r) => `<div class="rw-tr">${rwAgent(r)}${cols.map((c) => cell(r, c)).join('')}</div>`).join('')}</div>`;
+const RW_TITLE = 'Corresponding Simulation Env Results';
 function rwBoards(el, s) {
   if (!el) return;
-  const b = s.boards, runs = b.runs || [], n = s.tasks.length, modes = b.modes || Object.keys(RW_BOARD);
-  if (!runs.length) { if (s.results_note) resultsNote(el, s.results_note); return; }
-  const board = (m) => {
-    const sc = b.scores?.[m] || {}, [label, desc] = RW_BOARD[m] || [m, ''];
-    const P = (r) => pctOf(sc[r.id]) ?? -1;
-    const order = [...runs].sort((x, y) => P(y) - P(x) || x.model.localeCompare(y.model));
-    const best = Math.max(0, P(order[0]));
-    const set = { id: m, label, overall: true };
-    let rank = 0, prev = null;
-    return `<div class="lbh-sec"><b>${esc(label)}</b><span>${esc(desc)}</span></div>
-      <div class="lbh-chart rw-board"><div class="lbh-ax">${lbAxis(n, set)}</div><div class="lbh-rows">${order.map((r, i) => {
-        if (P(r) !== prev) { rank = i + 1; prev = P(r); }
-        return lbRow(r, sc[r.id], rank, best, set, { still: true }); }).join('')}</div></div>`;
-  };
-  const valid = Math.min(...modes.flatMap((m) => runs.map((r) => b.scores?.[m]?.[r.id]?.[1] ?? 0)));
-  const head = `<div class="rw-tr rw-th"><span></span>${runs.map((r) => `<span class="rw-m">${makerMark(r.model)}<b>${esc(r.model)}</b></span>`).join('')}</div>
-    <div class="rw-tr rw-th rw-sub"><span>Task</span>${runs.map(() => modes.map((m) => `<span><i class="sw t"></i>${esc(RW_BOARD[m]?.[0] || m)}</span>`).join('')).join('')}</div>`;
-  const rows = s.tasks.map((t) => `<button type="button" class="rw-tr" data-task="${esc(t.suite)}/${esc(t.id)}"><span class="rw-t">${t.code ? `<em>${esc(t.code)}</em> ` : ''}${esc(t.title)}</span>${runs.map((r) => modes.map((m) => rwCell(t.rw_results?.[r.id]?.[m])).join('')).join('')}</button>`).join('');
-  el.innerHTML = `<p class="sr-read">We ran ${runs.length === 2 ? 'two agents' : `${runs.length} agents`} on the simulated twin of every task, in its realtime and realtime-practice versions: the same scene on simulated I2RT YAM arms, with a clock that keeps running while the agent thinks.</p>
-    ${modes.map(board).join('')}
-    <p class="sr-read">Each share is solved / tasks with a valid result. Coverage: ${valid === n ? `every agent has a valid result on all ${int(n)} tasks in both versions` : `${int(valid)} of ${int(n)} tasks`}.</p>
+  const b = s.boards, runs = b.runs || [], cols = b.columns || [], n = s.tasks.length;
+  if (!runs.length || !cols.length) { if (s.results_note) resultsNote(el, s.results_note); return; }
+  const num = (r, c) => { const v = b.scores?.[c.id]?.[r.id] || [0, 0, n]; return `<span class="rw-n"><b>${int(v[0])}</b> / ${int(v[1])} / ${int(v[2])}</span>`; };
+  const head = `<div class="rw-tr rw-th"><span>Task</span>${runs.map((r) => `<span class="rw-span">${makerMark(r.model)}<b>${esc(r.model)}</b></span>`).join('')}</div>
+    <div class="rw-tr rw-th rw-sub"><span></span>${runs.map(() => cols.map((c) => `<span>${esc(rwColLabel(c))}</span>`).join('')).join('')}</div>`;
+  const rows = s.tasks.map((t) => `<button type="button" class="rw-tr" data-task="${esc(t.suite)}/${esc(t.id)}"><span class="rw-t">${t.code ? `<em>${esc(t.code)}</em> ` : ''}${esc(t.title)}</span>${runs.map((r) => cols.map((c) => rwVerdict(t.rw_results?.[r.id]?.[c.id])).join('')).join('')}</button>`).join('');
+  el.innerHTML = `${rwTable(runs, cols, num, 'Agent · success / valid / total')}
     <details class="rw-more rw-tt-fold"${rwOpen()}><summary>Per-task results (${int(n)} task${n === 1 ? '' : 's'})</summary>
-    <div class="rw-tt" style="--nrun:${runs.length};--nmode:${modes.length}">${head}${rows}</div></details>
+    <div class="rw-tt rw-pt" style="--ncol:${runs.length * cols.length};--nsub:${cols.length}">${head}${rows}</div></details>
     ${s.results_note ? `<div class="rw-note">${resultsNoteHTML(s.results_note)}</div>` : ''}`;
 }
 

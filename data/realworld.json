@@ -602,9 +602,17 @@
       "effort": "high"
      }
     ],
-    "modes": [
-     "realtime",
-     "realtime-practice"
+    "columns": [
+     {
+      "id": "realtime",
+      "env": "Sim",
+      "version": "realtime"
+     },
+     {
+      "id": "realtime-practice",
+      "env": "Sim",
+      "version": "realtime-practice"
+     }
     ],
     "scores": {
      "realtime": {
@@ -1272,7 +1280,61 @@
      },
      "repo_dir": "tasks/roboarc/roboarc-slotted-post-ring-real"
     }
-   ]
+   ],
+   "boards": {
+    "runs": [
+     {
+      "id": "codex-gpt6_1_sol_rwsim-high",
+      "model": "GPT-6.1 Sol",
+      "harness": "Codex",
+      "effort": "high"
+     },
+     {
+      "id": "claude_code-opus_5_5_rwsim-high",
+      "model": "Claude Opus 5.5",
+      "harness": "Claude Code",
+      "effort": "high"
+     }
+    ],
+    "columns": [
+     {
+      "id": "realtime",
+      "env": "Sim",
+      "version": "realtime"
+     },
+     {
+      "id": "realtime-practice",
+      "env": "Sim",
+      "version": "realtime-practice"
+     }
+    ],
+    "scores": {
+     "realtime": {
+      "codex-gpt6_1_sol_rwsim-high": [
+       0,
+       0,
+       13
+      ],
+      "claude_code-opus_5_5_rwsim-high": [
+       0,
+       0,
+       13
+      ]
+     },
+     "realtime-practice": {
+      "codex-gpt6_1_sol_rwsim-high": [
+       0,
+       0,
+       13
+      ],
+      "claude_code-opus_5_5_rwsim-high": [
+       0,
+       0,
+       13
+      ]
+     }
+    }
+   }
   },
   {
    "id": "pandadyn-real",
@@ -3407,9 +3469,17 @@
       "effort": "high"
      }
     ],
-    "modes": [
-     "realtime",
-     "realtime-practice"
+    "columns": [
+     {
+      "id": "realtime",
+      "env": "Sim",
+      "version": "realtime"
+     },
+     {
+      "id": "realtime-practice",
+      "env": "Sim",
+      "version": "realtime-practice"
+     }
     ],
     "scores": {
      "realtime": {
@@ -4053,9 +4123,17 @@
       "effort": "high"
      }
     ],
-    "modes": [
-     "realtime",
-     "realtime-practice"
+    "columns": [
+     {
+      "id": "realtime",
+      "env": "Sim",
+      "version": "realtime"
+     },
+     {
+      "id": "realtime-practice",
+      "env": "Sim",
+      "version": "realtime-practice"
+     }
     ],
     "scores": {
      "realtime": {
