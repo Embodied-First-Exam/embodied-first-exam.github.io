@@ -644,7 +644,31 @@
       "aspect": 2.632,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/roboarc/roboarc-blanket-flatten-real"
+     "repo_dir": "tasks/roboarc/roboarc-blanket-flatten-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": "S"
+      }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/92/925f50abd96780fd934992037c6c7271.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/b8/b80ba585f55996459a9d9c637f64bd6e.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/bf/bf75970e26c10a8cf3d51598e7e25293.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/cd/cd9a974306be621aa1ab1e63042700dd.jpg",
+        "s": "S"
+       }
+      }
+     }
     },
     {
      "id": "buzz_wire",
@@ -686,7 +710,31 @@
       "aspect": 2.632,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/roboarc/roboarc-buzz-wire-real"
+     "repo_dir": "tasks/roboarc/roboarc-buzz-wire-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": "F"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": "F"
+      }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/90/907b8386d49c3114f453478d391a900c.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/44/44f371e7058fbb70fbff355083bdc3fc.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/13/13593846b7062b3ae733679c4693b66e.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/ec/ec4224e2ab94711432c4af601a222912.jpg",
+        "s": "F"
+       }
+      }
+     }
     },
     {
      "id": "cast_coil",
@@ -728,7 +776,31 @@
       "aspect": 2.632,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/roboarc/roboarc-cast-coil-real"
+     "repo_dir": "tasks/roboarc/roboarc-cast-coil-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": "S"
+      }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/a8/a8e82155404909ee0e29bf1ffd333384.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/00/000b6aa9c0ed9cffb623fa9bfc390766.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/e1/e1232ff4c1695c10c057191e59c120ea.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/f1/f19d0b78cdc34f2ba045d655095655a0.jpg",
+        "s": "S"
+       }
+      }
+     }
     },
     {
      "id": "cast_keyhole",
@@ -770,7 +842,31 @@
       "aspect": 2.632,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/roboarc/roboarc-cast-keyhole-real"
+     "repo_dir": "tasks/roboarc/roboarc-cast-keyhole-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": "F"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": "F"
+      }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/7c/7cc605906ffa8918f1b65a5d9eac1dab.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/f7/f75ee9dad2355c1ba3b4dc293db06056.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/b9/b975b5bd30b7a3a95f86ed4b4adea173.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/02/0273c583bbf6081a2128e62d24923bc2.jpg",
+        "s": "F"
+       }
+      }
+     }
     },
     {
      "id": "fiber_bundling",
@@ -812,7 +908,31 @@
       "aspect": 2.632,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/roboarc/roboarc-fiber-bundling-real"
+     "repo_dir": "tasks/roboarc/roboarc-fiber-bundling-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": "F"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": "F"
+      }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/c5/c5ec2734251fded284f158596ca991c4.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/da/dae29d0e02591e3c9bce14038940c5b0.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/6a/6a5116363c4bf5d6a57105d9faf55711.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/03/033b3df5d00783fbe562ac0baf77f7a7.jpg",
+        "s": "F"
+       }
+      }
+     }
     },
     {
      "id": "hedgehog_in_cage",
@@ -854,7 +974,31 @@
       "aspect": 2.632,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/roboarc/roboarc-hedgehog-in-cage-real"
+     "repo_dir": "tasks/roboarc/roboarc-hedgehog-in-cage-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": "S"
+      }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/73/73ddc6b5c3c0807b2ff50aa15cec4a43.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/ed/ed3c44a214c897d56fe78699454e1b52.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/2c/2cb125a2cdc86bb4ce2534f3819834d2.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/50/50ca2e4e375d8ce4e0a4dfbaa6c3a82a.jpg",
+        "s": "S"
+       }
+      }
+     }
     },
     {
      "id": "horseshoe_ring",
@@ -896,7 +1040,31 @@
       "aspect": 2.632,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/roboarc/roboarc-horseshoe-ring-real"
+     "repo_dir": "tasks/roboarc/roboarc-horseshoe-ring-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": "S"
+      }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/3e/3e4c12b533d1975f2d250eba1dad1bd8.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/75/75a18b2a4c297ad667aaabfea7b7f4cc.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/a2/a27e1d5ffa21bf83b756915fea48781e.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/58/58835064ed77aeb816238e6c7797da67.jpg",
+        "s": "S"
+       }
+      }
+     }
     },
     {
      "id": "ikea_ikea365",
@@ -938,7 +1106,31 @@
       "aspect": 2.632,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/roboarc/roboarc-ikea365-real"
+     "repo_dir": "tasks/roboarc/roboarc-ikea365-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": "F"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": "F"
+      }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/f5/f5341e92707fb4e28fea8a36463c0041.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/0b/0b5bca138a4082fcf9acf3a2c12dd471.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/5c/5c91c08cfb502a0e5cc645f4f44c3180.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/51/51fadce33a52c00f69d7a13587279fae.jpg",
+        "s": "F"
+       }
+      }
+     }
     },
     {
      "id": "interlocked_claws",
@@ -980,7 +1172,31 @@
       "aspect": 2.632,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/roboarc/roboarc-interlocked-claws-real"
+     "repo_dir": "tasks/roboarc/roboarc-interlocked-claws-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": "S"
+      }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/43/43c7eaee178b324adf3ac2c13ef04df6.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/6b/6b09eccd8a3081be3cdfbfd9ac35186f.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/d7/d7c7ce6ec6d9eee61b25a1627fe932b6.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/76/76bb39890ba2c449d56a242354a62426.jpg",
+        "s": "S"
+       }
+      }
+     }
     },
     {
      "id": "knot_untying",
@@ -1022,7 +1238,31 @@
       "aspect": 2.632,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/roboarc/roboarc-knot-untying-real"
+     "repo_dir": "tasks/roboarc/roboarc-knot-untying-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": "S"
+      }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/b8/b8d64c5b268fdc7184f30feee4f6fdf5.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/00/004bc2eb25451f493c81f5e57ef59681.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/d5/d5e274cb33c99d77dcdfa19974ba8246.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/03/030a680af7667f2c7171de2d1c8ae0bb.jpg",
+        "s": "S"
+       }
+      }
+     }
     },
     {
      "id": "lock_picking",
@@ -1064,7 +1304,31 @@
       "aspect": 2.632,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/roboarc/roboarc-lock-picking-real"
+     "repo_dir": "tasks/roboarc/roboarc-lock-picking-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": "F"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": "S"
+      }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/13/1301b2eb825e962754c587248aa7b33d.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/c1/c1e97b01e1f30524ab6c0c5343b39934.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/7c/7c3193697ed23243749b1498cfa5fcb5.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/f7/f7c9cae8797109ca6b2705ac108d7ece.jpg",
+        "s": "S"
+       }
+      }
+     }
     },
     {
      "id": "orbits",
@@ -1106,7 +1370,31 @@
       "aspect": 2.632,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/roboarc/roboarc-orbits-real"
+     "repo_dir": "tasks/roboarc/roboarc-orbits-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": "S"
+      }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/c5/c53c54626249ec5440fae7312dee48d9.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/58/58f4773c4beb42c17a92497be88939a6.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/d5/d5b5d096c3fd3a0dc91668d479e5ae49.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/fd/fd4de71e2fa5109f62c5215a9ebebfae.jpg",
+        "s": "S"
+       }
+      }
+     }
     },
     {
      "id": "slotted_post_ring",
@@ -1148,7 +1436,31 @@
       "aspect": 2.632,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/roboarc/roboarc-slotted-post-ring-real"
+     "repo_dir": "tasks/roboarc/roboarc-slotted-post-ring-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": "S"
+      }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/a7/a7637feeb2d2ad289b98907f2df983cd.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/ff/ff4e5b9003f38677bd469754db38e250.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/13/13c0f1ad560fe6da036e0a3a41dfbd7f.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/d4/d46c412d41c758e2a1dee8b462a4d0a4.jpg",
+        "s": "S"
+       }
+      }
+     }
     }
    ],
    "boards": {
@@ -1205,13 +1517,13 @@
      },
      "sim": {
       "codex-gpt6_1_sol_rwsim-high": [
-       0,
-       0,
+       8,
+       13,
        13
       ],
       "claude_code-opus_5_5_rwsim-high": [
-       0,
-       0,
+       9,
+       13,
        13
       ]
      }
@@ -3269,7 +3581,8 @@
        "sim-practice": "F"
       },
       "claude_code-opus_5_5_rwsim-high": {
-       "sim": "F"
+       "sim": "F",
+       "sim-practice": "F"
       }
      },
      "rw_videos": {
@@ -3289,6 +3602,11 @@
        "sim": {
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/c4/c4d7df296a54ef7f53c53d9cefae1f0a.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/bd/bd824ba476878ad4aea7119ed6f259b2.jpg",
+        "s": "F"
+       },
+       "sim-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/69/6968cbd1fc608f9ecfbe7f1cdf3c5d2f.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/21/2149bbb0f7b81d8d9093a98f3f249674.jpg",
         "s": "F"
        }
       }
@@ -3569,7 +3887,7 @@
       ],
       "claude_code-opus_5_5_rwsim-high": [
        11,
-       24,
+       25,
        25
       ]
      }
