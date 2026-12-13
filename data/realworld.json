@@ -1,5 +1,5 @@
 {
- "_about": "Real-robot suites: tasks set up on real robots, listed on the Suites page under Real-robot Suites, each with its own page suite/<id>/ (scripts/prerender.py). Edited by hand; make data does not touch this file. A suite takes the fields of a suite in exam.json and a task those of a task in tasks.json, plus: twin (the simulated task, '<suite>/<task id>', and its title), media (the task's real-robot clip, if any: poster, video, note, cover; with sim: true, a clip of the same task in simulation on the real robot's arms, shown as a simulation video), sop (its SOP picture: poster, card, aspect, note), teaser (the suite's cover: a real-robot clip where there is one, else its simulation twin's video), origin_label (the suite's Origin line) and results_note (shown in place of the results; a suite without it has no Results section). A task without twin has no Simulation twin line, and one without media.video no video. setup: the prompt the agent gets, the ## Task section of the task's instruction.md in the realworld repo (make realworld, scripts/realworld_prompts.py; the panel's Task section). repo_dir: the task's folder in the realworld repo (github.com/mll-lab-nu/embodied-first-exam-realworld, tree/main/<repo_dir>), the panel's link to its files and SOP; set by the same script. The suite's task and test counts, robot bodies and previews follow from its tasks (assets/app.js, realWorld). To add a task with its video: append one entry to the suite's tasks. To add a suite: append one entry to suites. New media go to the HF dataset under site/<suite id>/ (scripts/upload_media.py) with ?v=<sha256[:8]> in the address. A real-world suite's page has no On a real robot section: its videos are in the task panels. Every real task runs without or with simulator practice (owner, 2026-12-13): modes [\"real\", \"real-practice\"]; the simulated twins are not site tasks and are not counted (a real-robot suite shows its task count only). versions {real: {dir}, real-practice: {dir, practice, sop}, sim: {dir, twin}, sim-practice: {dir, twin}} (the four versions, as the realworld repo's twins/ALIASES.tsv names them): dir the version's folder (linked for real and real-practice), twin the exam directory a sim folder aliases (core_path; results are recorded under it; not shown), practice and sop the '### Practice simulator' section of the prompt and the '## 5. Simulator practice' section of the SOP of the -real-practice folder; the panel has a tab per real version. boards (runs; tables {id, title}: Sim Results, then Real Results; columns {id, label, tab, table}: real, real-practice, sim, sim-practice, tab the panel tab that shows the column, table the table that holds it; scores {column: {run: [success, valid, total]}}), each task's rw_results ({run: {column: S or F}}) and rw_videos ({run: {column: {video, poster, s}}}: the official trial's video, the latest valid trial per twin directory and run) come from the rwsim-exp results (tools build_boards.py), written whatever has landed: total is the suite's task count. A task's media is its cover: its real-robot clip where one exists, else (sim: true) the clean render of its simulated twin on the I2RT YAM; a task with a real-robot clip also has media2, that render, shown below the clip in its panel (buzz_wire, whose clip is of an earlier one-arm setup, has the render as media and the clip as media2).",
+ "_about": "Real-robot suites: tasks set up on real robots, listed on the Suites page under Real-robot Suites, each with its own page suite/<id>/ (scripts/prerender.py). Edited by hand; make data does not touch this file. A suite takes the fields of a suite in exam.json and a task those of a task in tasks.json, plus: twin (the simulated task, '<suite>/<task id>', and its title), media (the task's real-robot clip, if any: poster, video, note, cover; with sim: true, a clip of the same task in simulation on the real robot's arms, shown as a simulation video), sop (its SOP picture: poster, card, aspect, note), teaser (the suite's cover: a real-robot clip where there is one, else its simulation twin's video), origin_label (the suite's Origin line) and results_note (shown in place of the results; a suite without it has no Results section). A task without twin has no Simulation twin line, and one without media.video no video. setup: the prompt the agent gets, the ## Task section of the task's instruction.md in the realworld repo (make realworld, scripts/realworld_prompts.py; the panel's Task section). repo_dir: the task's folder in the realworld repo (github.com/mll-lab-nu/embodied-first-exam-realworld, tree/main/<repo_dir>), the panel's link to its files and SOP; set by the same script. The suite's task and test counts, robot bodies and previews follow from its tasks (assets/app.js, realWorld). To add a task with its video: append one entry to the suite's tasks. To add a suite: append one entry to suites. New media go to the HF dataset under site/<suite id>/ (scripts/upload_media.py) with ?v=<sha256[:8]> in the address. A real-world suite's page has no On a real robot section: its videos are in the task panels. Practice versions only in RoboDynamicExam (owner, 2026-12-13): its tasks have modes [\"real\", \"real-practice\"] and versions real, real-practice, sim, sim-practice; the other suites' tasks modes [\"real\"] and versions real, sim; the simulated twins are not site tasks and are not counted (a real-robot suite shows its task count only). versions {real: {dir}, real-practice: {dir, practice, sop}, sim: {dir, twin}, sim-practice: {dir, twin}} (the four versions, as the realworld repo's twins/ALIASES.tsv names them): dir the version's folder (linked for real and real-practice), twin the exam directory a sim folder aliases (core_path; results are recorded under it; not shown), practice and sop the '### Practice simulator' section of the prompt and the '## 5. Simulator practice' section of the SOP of the -real-practice folder; the panel has a tab per real version. boards (runs; tables {id, title}: Sim Results, then Real Results; columns {id, label, tab, table}: real, real-practice, sim, sim-practice, tab the panel tab that shows the column, table the table that holds it; scores {column: {run: [success, valid, total]}}), each task's rw_results ({run: {column: S or F}}) and rw_videos ({run: {column: {video, poster, s}}}: the official trial's video, the latest valid trial per twin directory and run) come from the rwsim-exp results (tools build_boards.py), written whatever has landed: total is the suite's task count. A task's media is its cover: its real-robot clip where one exists, else (sim: true) the clean render of its simulated twin on the I2RT YAM; a task with a real-robot clip also has media2, that render, shown below the clip in its panel (buzz_wire, whose clip is of an earlier one-arm setup, has the render as media and the clip as media2).",
  "_covers": "Covers (owner, 2026-12-05). A task's card and the picture at the top of its panel: its real-robot clip (media.video; media.cover, if given, is the clip on the card), else its simulation twin's video (twin.task, from data/tasks.json), else its SOP picture (sop). The task's panel always has its SOP: the overview picture (sop.poster, the layout from above beside the same scene in simulation) and the setup text (setup). A suite's cover (teaser): a real-robot clip where it has one, else a simulation video, ideally its twin tasks'. assets/app.js (realWorld) resolves the task covers.",
  "suites": [
   {
@@ -10,7 +10,7 @@
    "example": false,
    "edition": "seven of its tasks, on a real robot",
    "blurb": "Seven RoboDojo tasks on two real I2RT YAM arms, from tic-tac-toe and push-T to stacking bowls and swapping blocks.",
-   "description": "Seven tasks of the RoboDojo suite, set up on a real robot. Each task keeps RoboDojo's scene, objects and success checks. Two I2RT YAM arms with parallel grippers stand where RoboDojo's arms stand at a table, seen by a fixed camera above it and a camera on each wrist. The agent moves the arms with tool calls and sees the camera images. A trial is one live episode with no reset, and two judges score it from its recordings. Each task comes in four versions. real: the agent drives the robot; real-practice: it may first practise on a perturbed simulated copy before the live episode; sim / sim-practice: the same two versions on the task's simulated twin.",
+   "description": "Seven tasks of the RoboDojo suite, set up on a real robot. Each task keeps RoboDojo's scene, objects and success checks. Two I2RT YAM arms with parallel grippers stand where RoboDojo's arms stand at a table, seen by a fixed camera above it and a camera on each wrist. The agent moves the arms with tool calls and sees the camera images. A trial is one live episode with no reset, and two judges score it from its recordings. Each task comes in two versions. real: the agent drives the robot; sim: the same task on its simulated twin.",
    "simulator": "None: a real robot",
    "links": {
     "paper": "https://arxiv.org/abs/2607.04434",
@@ -52,31 +52,30 @@
      "robot": "i2rt-yam-bimanual-real",
      "body": "bimanual",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
      "twin": {
       "task": "robodojo/arrange_largest_number",
       "title": "Arrange Largest Number"
      },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_arrange-largest-number.jpg?v=33c47a35",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_arrange-largest-number.mp4?v=090cfe22",
+      "motion": true,
+      "aspect": 1.333,
+      "seconds": 30,
+      "note": "The same task in simulation, on two I2RT YAM arms · oracle demo · 1.5× speed",
+      "sim": true
+     },
      "setup": "Two real I2RT YAM arms, each with a linear_4310 parallel two-finger gripper, stand side by side at a table.\n\nDigit blocks lie on the table, and a row of mats lies across it. Place the blocks on the mats so that, read from left\nto right, they form the largest possible number: the largest digit on the leftmost mat, the smallest on the rightmost.\n\n1. Read the digit on each block.\n2. Put each block on its mat, lying flat and upright as read from the arms' side.\n3. Return both arms to their start pose.",
      "versions": {
       "real": {
        "dir": "tasks/robodojo/robodojo-arrange-largest-number-real"
       },
-      "real-practice": {
-       "dir": "tasks/robodojo/robodojo-arrange-largest-number-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`robodojo-yam-arrange-largest-number-i00-sim-practice`. It is perturbed and it is a simulation, so it does not match\nthis scene exactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run,\nand `reset` starts a new practice episode as often as you like. It never shows whether you succeeded and is never\ngraded. Reach it with the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own.\nIt closes for good when the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen\nit. Practising counts against your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/robodojo/robodojo-yam-arrange-largest-number-i00-sim-practice` where the\n   AI container can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a\n   computer with an NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name\n   rw-practice -p 8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the\n   command that closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice\n   touch /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/robodojo/robodojo-yam-arrange-largest-number-i00-sim",
        "twin": "robodojo-yam-arrange-largest-number-i00-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/robodojo/robodojo-yam-arrange-largest-number-i00-sim-practice",
-       "twin": "robodojo-yam-arrange-largest-number-i00-realtime-sim"
       }
      },
      "sop": {
@@ -88,12 +87,10 @@
      "repo_dir": "tasks/robodojo/robodojo-arrange-largest-number-real",
      "rw_results": {
       "codex-gpt6_1_sol_rwsim-high": {
-       "sim": "F",
-       "sim-practice": "S"
+       "sim": "F"
       },
       "claude_code-opus_5_5_rwsim-high": {
-       "sim": "S",
-       "sim-practice": "S"
+       "sim": "S"
       }
      },
      "rw_videos": {
@@ -102,11 +99,6 @@
         "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/67/6746eaba810c2cb8b34e3fe9262074b9.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/78/78117b96ab21d9955434a3c3fc984c9a.jpg",
         "s": "F"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/86/86e950f177c8e2b4f761fa213bab48a9.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/d3/d30ce7c8d5680b56e16f0ca93446f111.jpg",
-        "s": "S"
        }
       },
       "claude_code-opus_5_5_rwsim-high": {
@@ -114,22 +106,8 @@
         "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/5f/5ff862aad693e81b70201051c5283609.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/d6/d6fb4320de10c6bbb9b206fd60ff5ef4.jpg",
         "s": "S"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/bb/bbbe26f6e103cf26ec568525f1ebf35c.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/07/07ab67cfffb8a209b6f2b6696114d467.jpg",
-        "s": "S"
        }
       }
-     },
-     "media": {
-      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_arrange-largest-number.jpg?v=33c47a35",
-      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_arrange-largest-number.mp4?v=090cfe22",
-      "motion": true,
-      "aspect": 1.333,
-      "seconds": 30,
-      "note": "The same task in simulation, on two I2RT YAM arms · oracle demo · 1.5× speed",
-      "sim": true
      }
     },
     {
@@ -140,8 +118,7 @@
      "robot": "i2rt-yam-bimanual-real",
      "body": "bimanual",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
      "twin": {
@@ -161,18 +138,9 @@
       "real": {
        "dir": "tasks/robodojo/robodojo-cover-blocks-real"
       },
-      "real-practice": {
-       "dir": "tasks/robodojo/robodojo-cover-blocks-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`robodojo-yam-cover-blocks-i00-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/robodojo/robodojo-yam-cover-blocks-i00-sim-practice` where the AI\n   container can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer\n   with an NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice\n   -p 8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that\n   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/robodojo/robodojo-yam-cover-blocks-i00-sim",
        "twin": "robodojo-yam-cover-blocks-i00-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/robodojo/robodojo-yam-cover-blocks-i00-sim-practice",
-       "twin": "robodojo-yam-cover-blocks-i00-realtime-sim"
       }
      },
      "sop": {
@@ -184,12 +152,10 @@
      "repo_dir": "tasks/robodojo/robodojo-cover-blocks-real",
      "rw_results": {
       "codex-gpt6_1_sol_rwsim-high": {
-       "sim": "F",
-       "sim-practice": "S"
+       "sim": "F"
       },
       "claude_code-opus_5_5_rwsim-high": {
-       "sim": "S",
-       "sim-practice": "S"
+       "sim": "S"
       }
      },
      "rw_videos": {
@@ -198,11 +164,6 @@
         "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/bc/bc59935d6149b70fc9aebcacb040bc6d.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/f0/f0afce5f490d1c65b54b1ea709183be3.jpg",
         "s": "F"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/e7/e7284051f9b2d493dad8cb2923ef0f4b.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/d6/d6eb33b72c88de74ba1db4e6c7931ad5.jpg",
-        "s": "S"
        }
       },
       "claude_code-opus_5_5_rwsim-high": {
@@ -210,22 +171,8 @@
         "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/8e/8e2c4a3383a8ffdadce9b1ecfa38f56f.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/af/afca4e65bc113068f95b5d7b67b7994d.jpg",
         "s": "S"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/f0/f0283e60d8cd8a74182fe6efccf0053c.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/a6/a6117bd6af34f836d270c67cd8e81fe2.jpg",
-        "s": "S"
        }
       }
-     },
-     "media2": {
-      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_cover-blocks.jpg?v=8eabe309",
-      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_cover-blocks.mp4?v=0950b424",
-      "motion": true,
-      "aspect": 1.333,
-      "seconds": 34,
-      "note": "The same task in simulation, on two I2RT YAM arms · oracle demo",
-      "sim": true
      }
     },
     {
@@ -236,8 +183,7 @@
      "robot": "i2rt-yam-bimanual-real",
      "body": "bimanual",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
      "twin": {
@@ -257,18 +203,9 @@
       "real": {
        "dir": "tasks/robodojo/robodojo-play-tic-tac-toe-real"
       },
-      "real-practice": {
-       "dir": "tasks/robodojo/robodojo-play-tic-tac-toe-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`robodojo-yam-play-tic-tac-toe-i00-sim-practice`. It is perturbed and it is a simulation, so it does not match this\nscene exactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and\n`reset` starts a new practice episode as often as you like. It never shows whether you succeeded and is never graded.\nReach it with the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes\nfor good when the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it.\nPractising counts against your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/robodojo/robodojo-yam-play-tic-tac-toe-i00-sim-practice` where the AI\n   container can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer\n   with an NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice\n   -p 8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that\n   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/robodojo/robodojo-yam-play-tic-tac-toe-i00-sim",
        "twin": "robodojo-yam-play-tic-tac-toe-i00-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/robodojo/robodojo-yam-play-tic-tac-toe-i00-sim-practice",
-       "twin": "robodojo-yam-play-tic-tac-toe-i00-realtime-sim"
       }
      },
      "sop": {
@@ -280,12 +217,10 @@
      "repo_dir": "tasks/robodojo/robodojo-play-tic-tac-toe-real",
      "rw_results": {
       "codex-gpt6_1_sol_rwsim-high": {
-       "sim": "S",
-       "sim-practice": "S"
+       "sim": "S"
       },
       "claude_code-opus_5_5_rwsim-high": {
-       "sim": "S",
-       "sim-practice": "S"
+       "sim": "S"
       }
      },
      "rw_videos": {
@@ -294,11 +229,6 @@
         "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/da/da1e556218ae1d7eb1bf6f1a78e6e069.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/3c/3c0e967d4a1bf69566f4426f040f99aa.jpg",
         "s": "S"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/29/29ca215248d937ac3513139e51b76fe0.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/50/5014c03ea6a38df79df370ba23833523.jpg",
-        "s": "S"
        }
       },
       "claude_code-opus_5_5_rwsim-high": {
@@ -306,22 +236,8 @@
         "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/1e/1e3edcb1124cbbc381b737a760e55ab2.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/e0/e05d9870ee436ec0354bb7458b4b82d8.jpg",
         "s": "S"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/23/23fc3c41097a926b8f6e5883729f7169.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/a2/a26e5c0f8165a45baa821a0a9d33b698.jpg",
-        "s": "S"
        }
       }
-     },
-     "media2": {
-      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_play-tic-tac-toe.jpg?v=212d063e",
-      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_play-tic-tac-toe.mp4?v=d59181c4",
-      "motion": true,
-      "aspect": 1.333,
-      "seconds": 32,
-      "note": "The same task in simulation, on two I2RT YAM arms · oracle demo · 1.5× speed",
-      "sim": true
      }
     },
     {
@@ -332,8 +248,7 @@
      "robot": "i2rt-yam-bimanual-real",
      "body": "bimanual",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
      "twin": {
@@ -353,18 +268,9 @@
       "real": {
        "dir": "tasks/robodojo/robodojo-push-t-real"
       },
-      "real-practice": {
-       "dir": "tasks/robodojo/robodojo-push-t-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`robodojo-yam-push-t-i00-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene exactly.\nIt is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset` starts a\nnew practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it with the\nsame client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good when the\nlive episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts against\nyour time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/robodojo/robodojo-yam-push-t-i00-sim-practice` where the AI container can\n   reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer with an NVIDIA\n   GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice -p 8001:8001\n   sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that closes it:\n   `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/robodojo/robodojo-yam-push-t-i00-sim",
        "twin": "robodojo-yam-push-t-i00-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/robodojo/robodojo-yam-push-t-i00-sim-practice",
-       "twin": "robodojo-yam-push-t-i00-realtime-sim"
       }
      },
      "sop": {
@@ -376,12 +282,10 @@
      "repo_dir": "tasks/robodojo/robodojo-push-t-real",
      "rw_results": {
       "codex-gpt6_1_sol_rwsim-high": {
-       "sim": "S",
-       "sim-practice": "S"
+       "sim": "S"
       },
       "claude_code-opus_5_5_rwsim-high": {
-       "sim": "F",
-       "sim-practice": "S"
+       "sim": "F"
       }
      },
      "rw_videos": {
@@ -390,11 +294,6 @@
         "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/d3/d3408dd7bb2a3eabc45f163a5a15e6b0.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/d9/d9bdc4a4c0ea0c6a8f4a1e50472010f5.jpg",
         "s": "S"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/12/126558b84dd51ac5943c39a1bfc66d7e.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/a2/a2266fd6d9e590468602f6c383d1df49.jpg",
-        "s": "S"
        }
       },
       "claude_code-opus_5_5_rwsim-high": {
@@ -402,22 +301,8 @@
         "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/97/977ea8d168db0db62d1263b5862fcd06.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/a0/a04181b8b045518323e19ba0c2d50ee5.jpg",
         "s": "F"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/5f/5fc4db03d063594b6d538ef6b7145c3b.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/1c/1cc4e571ed6efc6fb9f5f3a4742d60a6.jpg",
-        "s": "S"
        }
       }
-     },
-     "media2": {
-      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_push-t.jpg?v=dcca99f2",
-      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_push-t.mp4?v=f745147a",
-      "motion": true,
-      "aspect": 1.333,
-      "seconds": 26,
-      "note": "The same task in simulation, on two I2RT YAM arms · oracle demo",
-      "sim": true
      }
     },
     {
@@ -428,31 +313,30 @@
      "robot": "i2rt-yam-bimanual-real",
      "body": "bimanual",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
      "twin": {
       "task": "robodojo/stack_blocks",
       "title": "Stack Blocks"
      },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_stack-blocks.jpg?v=1ac57a0f",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_stack-blocks.mp4?v=8e996485",
+      "motion": true,
+      "aspect": 1.333,
+      "seconds": 24,
+      "note": "The same task in simulation, on two I2RT YAM arms · oracle demo",
+      "sim": true
+     },
      "setup": "Two real I2RT YAM arms, each with a linear_4310 parallel two-finger gripper, stand side by side at a table.\n\n1. Stack the three cubes on top of each other into one tower, anywhere on the table. Any cube may be at the bottom,\n   in the middle or on top.\n2. Return both arms to their start pose.",
      "versions": {
       "real": {
        "dir": "tasks/robodojo/robodojo-stack-blocks-real"
       },
-      "real-practice": {
-       "dir": "tasks/robodojo/robodojo-stack-blocks-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`robodojo-yam-stack-blocks-i00-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/robodojo/robodojo-yam-stack-blocks-i00-sim-practice` where the AI\n   container can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer\n   with an NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice\n   -p 8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that\n   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/robodojo/robodojo-yam-stack-blocks-i00-sim",
        "twin": "robodojo-yam-stack-blocks-i00-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/robodojo/robodojo-yam-stack-blocks-i00-sim-practice",
-       "twin": "robodojo-yam-stack-blocks-i00-realtime-sim"
       }
      },
      "sop": {
@@ -464,12 +348,10 @@
      "repo_dir": "tasks/robodojo/robodojo-stack-blocks-real",
      "rw_results": {
       "codex-gpt6_1_sol_rwsim-high": {
-       "sim": "F",
-       "sim-practice": "S"
+       "sim": "F"
       },
       "claude_code-opus_5_5_rwsim-high": {
-       "sim": "S",
-       "sim-practice": "S"
+       "sim": "S"
       }
      },
      "rw_videos": {
@@ -478,11 +360,6 @@
         "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/90/900e74cdc8a274437c0d2b8461aa5f80.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/f8/f8e4420de3ac60a0c66d4bf8371029b8.jpg",
         "s": "F"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/7a/7a77813fd315246ddf9133937688beb2.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/8b/8b90dfbe9aa6192a852b4b82537e874f.jpg",
-        "s": "S"
        }
       },
       "claude_code-opus_5_5_rwsim-high": {
@@ -490,22 +367,8 @@
         "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/38/383b11e516a405d706ce38888f23657d.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/fc/fc0fafbafab12fc1905689c77d7d349f.jpg",
         "s": "S"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/68/68daf73caca2ad57340d290fda8a8a8c.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/e8/e87194892277e9b77f2ca72834f6d91a.jpg",
-        "s": "S"
        }
       }
-     },
-     "media": {
-      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_stack-blocks.jpg?v=1ac57a0f",
-      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_stack-blocks.mp4?v=8e996485",
-      "motion": true,
-      "aspect": 1.333,
-      "seconds": 24,
-      "note": "The same task in simulation, on two I2RT YAM arms · oracle demo",
-      "sim": true
      }
     },
     {
@@ -516,31 +379,30 @@
      "robot": "i2rt-yam-bimanual-real",
      "body": "bimanual",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
      "twin": {
       "task": "robodojo/stack_bowls",
       "title": "Stack Bowls"
      },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_stack-bowls.jpg?v=4b75134d",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_stack-bowls.mp4?v=aa20ac02",
+      "motion": true,
+      "aspect": 1.333,
+      "seconds": 7,
+      "note": "The same task in simulation, on two I2RT YAM arms · the scene",
+      "sim": true
+     },
      "setup": "Two real I2RT YAM arms, each with a linear_4310 parallel two-finger gripper, stand side by side at a table.\n\n1. Stack the three bowls into one stack, nested in each other, anywhere on the table. Any bowl may be at the bottom,\n   in the middle or on top.\n2. Return both arms to their start pose.",
      "versions": {
       "real": {
        "dir": "tasks/robodojo/robodojo-stack-bowls-real"
       },
-      "real-practice": {
-       "dir": "tasks/robodojo/robodojo-stack-bowls-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`robodojo-yam-stack-bowls-i00-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/robodojo/robodojo-yam-stack-bowls-i00-sim-practice` where the AI container\n   can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer with an\n   NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice -p\n   8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that\n   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/robodojo/robodojo-yam-stack-bowls-i00-sim",
        "twin": "robodojo-yam-stack-bowls-i00-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/robodojo/robodojo-yam-stack-bowls-i00-sim-practice",
-       "twin": "robodojo-yam-stack-bowls-i00-realtime-sim"
       }
      },
      "sop": {
@@ -552,12 +414,10 @@
      "repo_dir": "tasks/robodojo/robodojo-stack-bowls-real",
      "rw_results": {
       "codex-gpt6_1_sol_rwsim-high": {
-       "sim": "S",
-       "sim-practice": "S"
+       "sim": "S"
       },
       "claude_code-opus_5_5_rwsim-high": {
-       "sim": "S",
-       "sim-practice": "S"
+       "sim": "S"
       }
      },
      "rw_videos": {
@@ -566,11 +426,6 @@
         "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/d7/d7fe208e20c1ae3ab324d1e25812cd8a.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/22/22ef6cfde95552dc06d130fe2aa8cd9a.jpg",
         "s": "S"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/36/36b0ae093be7b21517c7e426a36a2c43.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/d2/d27a4793a405d522d3704c1632742574.jpg",
-        "s": "S"
        }
       },
       "claude_code-opus_5_5_rwsim-high": {
@@ -578,22 +433,8 @@
         "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/03/039c97ddbac6de5ff7c767b6bdecb9c2.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/7e/7efaef8d87453165e2f3310f00addfae.jpg",
         "s": "S"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/57/57d89932c6b400bfbb0346fcf970ab79.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/59/59ce9d2db7e9e5bf4e3fd406cc4ea4cf.jpg",
-        "s": "S"
        }
       }
-     },
-     "media": {
-      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_stack-bowls.jpg?v=4b75134d",
-      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_stack-bowls.mp4?v=aa20ac02",
-      "motion": true,
-      "aspect": 1.333,
-      "seconds": 7,
-      "note": "The same task in simulation, on two I2RT YAM arms · the scene",
-      "sim": true
      }
     },
     {
@@ -604,31 +445,30 @@
      "robot": "i2rt-yam-bimanual-real",
      "body": "bimanual",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
      "twin": {
       "task": "robodojo/swap_blocks",
       "title": "Swap Blocks"
      },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_swap-blocks.jpg?v=c8eacfcd",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_swap-blocks.mp4?v=a2905dbf",
+      "motion": true,
+      "aspect": 1.333,
+      "seconds": 30,
+      "note": "The same task in simulation, on two I2RT YAM arms · oracle demo",
+      "sim": true
+     },
      "setup": "Two real I2RT YAM arms, each with a linear_4310 parallel two-finger gripper, stand side by side at a table.\n\nTwo identical red blocks stand on two of three mats; the third mat is empty. Swap the two blocks, using the empty mat\nas a parking spot, and press the button after each move:\n1. Pick up one block and put it on the empty mat. Press the button.\n2. Pick up the other block and put it on the mat the first block came from. Press the button.\n3. Pick up the first block from the parking mat and put it on the mat the second block came from. Press the button.\n4. Return both arms to their start pose.\n\nEither block may go first.",
      "versions": {
       "real": {
        "dir": "tasks/robodojo/robodojo-swap-blocks-real"
       },
-      "real-practice": {
-       "dir": "tasks/robodojo/robodojo-swap-blocks-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`robodojo-yam-swap-blocks-i00-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/robodojo/robodojo-yam-swap-blocks-i00-sim-practice` where the AI container\n   can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer with an\n   NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice -p\n   8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that\n   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/robodojo/robodojo-yam-swap-blocks-i00-sim",
        "twin": "robodojo-yam-swap-blocks-i00-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/robodojo/robodojo-yam-swap-blocks-i00-sim-practice",
-       "twin": "robodojo-yam-swap-blocks-i00-realtime-sim"
       }
      },
      "sop": {
@@ -640,12 +480,10 @@
      "repo_dir": "tasks/robodojo/robodojo-swap-blocks-real",
      "rw_results": {
       "codex-gpt6_1_sol_rwsim-high": {
-       "sim": "S",
-       "sim-practice": "S"
+       "sim": "S"
       },
       "claude_code-opus_5_5_rwsim-high": {
-       "sim": "F",
-       "sim-practice": "S"
+       "sim": "F"
       }
      },
      "rw_videos": {
@@ -654,11 +492,6 @@
         "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/4f/4fcd0257d33a6a8882d6cd665d695166.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/e8/e87e963ab0639eb7fcaa983f4ca27999.jpg",
         "s": "S"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/02/0282ea0717ddda0cf2d0d4807c060f68.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/00/0058dfc566a5caef3edff7a368e15834.jpg",
-        "s": "S"
        }
       },
       "claude_code-opus_5_5_rwsim-high": {
@@ -666,22 +499,8 @@
         "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/ad/ad3d1e9fb57c2d13c3829906438165b4.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/48/4853a27de204408b42eae957dbd40608.jpg",
         "s": "F"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/41/41661b8eb2c03f1379223b27a7f5adcc.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/3a/3a75190bf0f062ceceab455f3c4a111a.jpg",
-        "s": "S"
        }
       }
-     },
-     "media": {
-      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_swap-blocks.jpg?v=c8eacfcd",
-      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_swap-blocks.mp4?v=a2905dbf",
-      "motion": true,
-      "aspect": 1.333,
-      "seconds": 30,
-      "note": "The same task in simulation, on two I2RT YAM arms · oracle demo",
-      "sim": true
      }
     }
    ],
@@ -718,38 +537,14 @@
       "table": "real"
      },
      {
-      "id": "real-practice",
-      "label": "real-practice",
-      "tab": "real-practice",
-      "table": "real"
-     },
-     {
       "id": "sim",
       "label": "sim",
       "tab": "real",
-      "table": "sim"
-     },
-     {
-      "id": "sim-practice",
-      "label": "sim-practice",
-      "tab": "real-practice",
       "table": "sim"
      }
     ],
     "scores": {
      "real": {
-      "codex-gpt6_1_sol_rwsim-high": [
-       0,
-       0,
-       7
-      ],
-      "claude_code-opus_5_5_rwsim-high": [
-       0,
-       0,
-       7
-      ]
-     },
-     "real-practice": {
       "codex-gpt6_1_sol_rwsim-high": [
        0,
        0,
@@ -772,18 +567,6 @@
        7,
        7
       ]
-     },
-     "sim-practice": {
-      "codex-gpt6_1_sol_rwsim-high": [
-       7,
-       7,
-       7
-      ],
-      "claude_code-opus_5_5_rwsim-high": [
-       7,
-       7,
-       7
-      ]
      }
     }
    }
@@ -796,7 +579,7 @@
    "example": false,
    "origin_label": "built by the exam’s team: thirteen tasks of the RoboARC suite, on a real robot",
    "blurb": "Thirteen RoboARC tasks on two real I2RT YAM arms: puzzles to take apart or fit together, a buzz wire, a rope, a blanket, a cable and an IKEA stand.",
-   "description": "Thirteen tasks of the RoboARC suite, set up on a real robot: guide a ring along a bent wire without touching it; take apart interlocked keyhole plates, linked horseshoes and a ring, hooked claws, a spiky ball in a cage, a ring on a slotted post and a cord loop on a post; fit two comb-shaped pieces into a cube and push a key through a lock's turning plates; untangle a rope, flatten a folded blanket, feed fibers and a cable through a ring, and rebuild an IKEA serving stand with its screw. Two I2RT YAM arms with parallel grippers stand side by side at a table, seen by a camera above it and a camera on each wrist. The agent may reset the scene up to twice, and only the last episode is judged: two judges score it from its recordings, a photo of the end state and any check the task asks for after the end, and for the buzz wire an electrical circuit logs every touch of the ring on the wire. Each task comes in four versions. real: the agent drives the robot; real-practice: it may first practise on a perturbed simulated copy before the live episode; sim / sim-practice: the same two versions on the task's simulated twin.",
+   "description": "Thirteen tasks of the RoboARC suite, set up on a real robot: guide a ring along a bent wire without touching it; take apart interlocked keyhole plates, linked horseshoes and a ring, hooked claws, a spiky ball in a cage, a ring on a slotted post and a cord loop on a post; fit two comb-shaped pieces into a cube and push a key through a lock's turning plates; untangle a rope, flatten a folded blanket, feed fibers and a cable through a ring, and rebuild an IKEA serving stand with its screw. Two I2RT YAM arms with parallel grippers stand side by side at a table, seen by a camera above it and a camera on each wrist. The agent may reset the scene up to twice, and only the last episode is judged: two judges score it from its recordings, a photo of the end state and any check the task asks for after the end, and for the buzz wire an electrical circuit logs every touch of the ring on the wire. Each task comes in two versions. real: the agent drives the robot; sim: the same task on its simulated twin.",
    "simulator": "None: a real robot",
    "links": {
     "project_page": "https://roboarc.embodied-first-exam.ai"
@@ -829,8 +612,7 @@
      "robot": "i2rt-yam-bimanual-real",
      "body": "bimanual",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
      "twin": {
@@ -851,18 +633,9 @@
       "real": {
        "dir": "tasks/roboarc/roboarc-blanket-flatten-real"
       },
-      "real-practice": {
-       "dir": "tasks/roboarc/roboarc-blanket-flatten-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`roboarc-blanket-flatten-01-i01-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/roboarc/roboarc-blanket-flatten-01-i01-sim-practice` where the AI\n   container can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer\n   with an NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice\n   -p 8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that\n   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/roboarc/roboarc-blanket-flatten-01-i01-sim",
        "twin": "roboarc-blanket-flatten-01-i01-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/roboarc/roboarc-blanket-flatten-01-i01-sim-practice",
-       "twin": "roboarc-blanket-flatten-01-i01-realtime-sim"
       }
      },
      "sop": {
@@ -881,8 +654,7 @@
      "robot": "i2rt-yam-bimanual-real",
      "body": "bimanual",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
      "twin": {
@@ -903,18 +675,9 @@
       "real": {
        "dir": "tasks/roboarc/roboarc-buzz-wire-real"
       },
-      "real-practice": {
-       "dir": "tasks/roboarc/roboarc-buzz-wire-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`roboarc-buzz-wire-3d-01-i01-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/roboarc/roboarc-buzz-wire-3d-01-i01-sim-practice` where the AI container\n   can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer with an\n   NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice -p\n   8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that\n   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/roboarc/roboarc-buzz-wire-3d-01-i01-sim",
        "twin": "roboarc-buzz-wire-3d-01-i01-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/roboarc/roboarc-buzz-wire-3d-01-i01-sim-practice",
-       "twin": "roboarc-buzz-wire-3d-01-i01-realtime-sim"
       }
      },
      "sop": {
@@ -923,15 +686,7 @@
       "aspect": 2.632,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/roboarc/roboarc-buzz-wire-real",
-     "media2": {
-      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc/real_buzzwire.jpg?v=ccb66bbc",
-      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc/real_buzzwire.mp4?v=2447dcbc",
-      "motion": true,
-      "aspect": 3.019,
-      "seconds": 31,
-      "note": "An earlier real-robot setup, one arm · GPT-6 Astra (left), Claude Opus 5.5 (right) · 1× to 50×"
-     }
+     "repo_dir": "tasks/roboarc/roboarc-buzz-wire-real"
     },
     {
      "id": "cast_coil",
@@ -941,8 +696,7 @@
      "robot": "i2rt-yam-bimanual-real",
      "body": "bimanual",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
      "twin": {
@@ -963,18 +717,9 @@
       "real": {
        "dir": "tasks/roboarc/roboarc-cast-coil-real"
       },
-      "real-practice": {
-       "dir": "tasks/roboarc/roboarc-cast-coil-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`roboarc-cast-coil-01-i01-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/roboarc/roboarc-cast-coil-01-i01-sim-practice` where the AI container can\n   reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer with an NVIDIA\n   GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice -p 8001:8001\n   sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that closes it:\n   `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/roboarc/roboarc-cast-coil-01-i01-sim",
        "twin": "roboarc-cast-coil-01-i01-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/roboarc/roboarc-cast-coil-01-i01-sim-practice",
-       "twin": "roboarc-cast-coil-01-i01-realtime-sim"
       }
      },
      "sop": {
@@ -993,40 +738,13 @@
      "robot": "i2rt-yam-bimanual-real",
      "body": "bimanual",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
      "twin": {
       "task": "roboarc/cast_keyhole_01",
       "title": "Cast Keyhole 01"
      },
-     "setup": "Two real I2RT YAM arms, each with a parallel two-finger gripper, stand side by side at a table.\nTwo flat keyhole-shaped plates, one gold and one silver, lie on the table interlocked: each passes through the other's\nslot. There are two goals, and both must hold at the end:\n1. **Silver in the green square**: take the silver plate out of the gold one and lay it entirely inside the green\n   square taped on the table.\n2. **Gold left of the blue line**: the whole gold plate must lie to the left of the blue line taped on the table,\n   on the side away from the square. At the start the gold plate lies across the blue line by about 16 mm, so you\n   must move it to the left as well.\n3. Let go of both plates.",
-     "versions": {
-      "real": {
-       "dir": "tasks/roboarc/roboarc-cast-keyhole-real"
-      },
-      "real-practice": {
-       "dir": "tasks/roboarc/roboarc-cast-keyhole-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`roboarc-cast-keyhole-01-yam-i01-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/roboarc/roboarc-cast-keyhole-01-yam-i01-sim-practice` where the AI\n   container can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer\n   with an NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice\n   -p 8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that\n   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
-      "sim": {
-       "dir": "tasks/roboarc/roboarc-cast-keyhole-01-yam-i01-sim",
-       "twin": "roboarc-cast-keyhole-01-yam-i01-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/roboarc/roboarc-cast-keyhole-01-yam-i01-sim-practice",
-       "twin": "roboarc-cast-keyhole-01-yam-i01-realtime-sim"
-      }
-     },
-     "sop": {
-      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_cast-keyhole_v2.jpg?v=8d33cbb2",
-      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_cast-keyhole_v2_card.jpg?v=7feec368",
-      "aspect": 2.632,
-      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
-     },
-     "repo_dir": "tasks/roboarc/roboarc-cast-keyhole-real",
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_cast-keyhole.jpg?v=694b950e",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_cast-keyhole.mp4?v=bcf0f273",
@@ -1035,7 +753,24 @@
       "seconds": 26,
       "note": "The same task in simulation, on two I2RT YAM arms · oracle demo · 8× speed",
       "sim": true
-     }
+     },
+     "setup": "Two real I2RT YAM arms, each with a parallel two-finger gripper, stand side by side at a table.\nTwo flat keyhole-shaped plates, one gold and one silver, lie on the table interlocked: each passes through the other's\nslot. There are two goals, and both must hold at the end:\n1. **Silver in the green square**: take the silver plate out of the gold one and lay it entirely inside the green\n   square taped on the table.\n2. **Gold left of the blue line**: the whole gold plate must lie to the left of the blue line taped on the table,\n   on the side away from the square. At the start the gold plate lies across the blue line by about 16 mm, so you\n   must move it to the left as well.\n3. Let go of both plates.",
+     "versions": {
+      "real": {
+       "dir": "tasks/roboarc/roboarc-cast-keyhole-real"
+      },
+      "sim": {
+       "dir": "tasks/roboarc/roboarc-cast-keyhole-01-yam-i01-sim",
+       "twin": "roboarc-cast-keyhole-01-yam-i01-realtime"
+      }
+     },
+     "sop": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_cast-keyhole_v2.jpg?v=8d33cbb2",
+      "card": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/sop_cast-keyhole_v2_card.jpg?v=7feec368",
+      "aspect": 2.632,
+      "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
+     },
+     "repo_dir": "tasks/roboarc/roboarc-cast-keyhole-real"
     },
     {
      "id": "fiber_bundling",
@@ -1045,8 +780,7 @@
      "robot": "i2rt-yam-bimanual-real",
      "body": "bimanual",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
      "twin": {
@@ -1067,18 +801,9 @@
       "real": {
        "dir": "tasks/roboarc/roboarc-fiber-bundling-real"
       },
-      "real-practice": {
-       "dir": "tasks/roboarc/roboarc-fiber-bundling-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`roboarc-fiber-bundling-01-i01-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/roboarc/roboarc-fiber-bundling-01-i01-sim-practice` where the AI container\n   can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer with an\n   NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice -p\n   8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that\n   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/roboarc/roboarc-fiber-bundling-01-i01-sim",
        "twin": "roboarc-fiber-bundling-01-i01-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/roboarc/roboarc-fiber-bundling-01-i01-sim-practice",
-       "twin": "roboarc-fiber-bundling-01-i01-realtime-sim"
       }
      },
      "sop": {
@@ -1097,8 +822,7 @@
      "robot": "i2rt-yam-bimanual-real",
      "body": "bimanual",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
      "twin": {
@@ -1119,18 +843,9 @@
       "real": {
        "dir": "tasks/roboarc/roboarc-hedgehog-in-cage-real"
       },
-      "real-practice": {
-       "dir": "tasks/roboarc/roboarc-hedgehog-in-cage-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`roboarc-hedgehog-in-cage-01-i01-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/roboarc/roboarc-hedgehog-in-cage-01-i01-sim-practice` where the AI\n   container can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer\n   with an NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice\n   -p 8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that\n   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/roboarc/roboarc-hedgehog-in-cage-01-i01-sim",
        "twin": "roboarc-hedgehog-in-cage-01-i01-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/roboarc/roboarc-hedgehog-in-cage-01-i01-sim-practice",
-       "twin": "roboarc-hedgehog-in-cage-01-i01-realtime-sim"
       }
      },
      "sop": {
@@ -1149,8 +864,7 @@
      "robot": "i2rt-yam-bimanual-real",
      "body": "bimanual",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
      "twin": {
@@ -1171,18 +885,9 @@
       "real": {
        "dir": "tasks/roboarc/roboarc-horseshoe-ring-real"
       },
-      "real-practice": {
-       "dir": "tasks/roboarc/roboarc-horseshoe-ring-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`roboarc-horseshoe-ring-01-i01-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/roboarc/roboarc-horseshoe-ring-01-i01-sim-practice` where the AI container\n   can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer with an\n   NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice -p\n   8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that\n   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/roboarc/roboarc-horseshoe-ring-01-i01-sim",
        "twin": "roboarc-horseshoe-ring-01-i01-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/roboarc/roboarc-horseshoe-ring-01-i01-sim-practice",
-       "twin": "roboarc-horseshoe-ring-01-i01-realtime-sim"
       }
      },
      "sop": {
@@ -1201,8 +906,7 @@
      "robot": "i2rt-yam-bimanual-real",
      "body": "bimanual",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
      "twin": {
@@ -1223,18 +927,9 @@
       "real": {
        "dir": "tasks/roboarc/roboarc-ikea365-real"
       },
-      "real-practice": {
-       "dir": "tasks/roboarc/roboarc-ikea365-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`roboarc-ikea-ikea365-i00-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/roboarc/roboarc-ikea-ikea365-i00-sim-practice` where the AI container can\n   reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer with an NVIDIA\n   GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice -p 8001:8001\n   sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that closes it:\n   `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/roboarc/roboarc-ikea-ikea365-i00-sim",
        "twin": "roboarc-ikea-ikea365-i00-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/roboarc/roboarc-ikea-ikea365-i00-sim-practice",
-       "twin": "roboarc-ikea-ikea365-i00-realtime-sim"
       }
      },
      "sop": {
@@ -1253,8 +948,7 @@
      "robot": "i2rt-yam-bimanual-real",
      "body": "bimanual",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
      "twin": {
@@ -1275,18 +969,9 @@
       "real": {
        "dir": "tasks/roboarc/roboarc-interlocked-claws-real"
       },
-      "real-practice": {
-       "dir": "tasks/roboarc/roboarc-interlocked-claws-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`roboarc-interlocked-claws-01-i01-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/roboarc/roboarc-interlocked-claws-01-i01-sim-practice` where the AI\n   container can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer\n   with an NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice\n   -p 8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that\n   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/roboarc/roboarc-interlocked-claws-01-i01-sim",
        "twin": "roboarc-interlocked-claws-01-i01-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/roboarc/roboarc-interlocked-claws-01-i01-sim-practice",
-       "twin": "roboarc-interlocked-claws-01-i01-realtime-sim"
       }
      },
      "sop": {
@@ -1305,8 +990,7 @@
      "robot": "i2rt-yam-bimanual-real",
      "body": "bimanual",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
      "twin": {
@@ -1327,18 +1011,9 @@
       "real": {
        "dir": "tasks/roboarc/roboarc-knot-untying-real"
       },
-      "real-practice": {
-       "dir": "tasks/roboarc/roboarc-knot-untying-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`roboarc-knot-untying-01-i01-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/roboarc/roboarc-knot-untying-01-i01-sim-practice` where the AI container\n   can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer with an\n   NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice -p\n   8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that\n   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/roboarc/roboarc-knot-untying-01-i01-sim",
        "twin": "roboarc-knot-untying-01-i01-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/roboarc/roboarc-knot-untying-01-i01-sim-practice",
-       "twin": "roboarc-knot-untying-01-i01-realtime-sim"
       }
      },
      "sop": {
@@ -1357,8 +1032,7 @@
      "robot": "i2rt-yam-bimanual-real",
      "body": "bimanual",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
      "twin": {
@@ -1379,18 +1053,9 @@
       "real": {
        "dir": "tasks/roboarc/roboarc-lock-picking-real"
       },
-      "real-practice": {
-       "dir": "tasks/roboarc/roboarc-lock-picking-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`roboarc-lock-picking-01-i01-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/roboarc/roboarc-lock-picking-01-i01-sim-practice` where the AI container\n   can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer with an\n   NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice -p\n   8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that\n   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/roboarc/roboarc-lock-picking-01-i01-sim",
        "twin": "roboarc-lock-picking-01-i01-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/roboarc/roboarc-lock-picking-01-i01-sim-practice",
-       "twin": "roboarc-lock-picking-01-i01-realtime-sim"
       }
      },
      "sop": {
@@ -1409,8 +1074,7 @@
      "robot": "i2rt-yam-bimanual-real",
      "body": "bimanual",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
      "twin": {
@@ -1431,18 +1095,9 @@
       "real": {
        "dir": "tasks/roboarc/roboarc-orbits-real"
       },
-      "real-practice": {
-       "dir": "tasks/roboarc/roboarc-orbits-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`roboarc-orbits-01-i01-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene exactly.\nIt is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset` starts a\nnew practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it with the\nsame client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good when the\nlive episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts against\nyour time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/roboarc/roboarc-orbits-01-i01-sim-practice` where the AI container can\n   reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer with an NVIDIA\n   GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice -p 8001:8001\n   sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that closes it:\n   `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/roboarc/roboarc-orbits-01-i01-sim",
        "twin": "roboarc-orbits-01-i01-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/roboarc/roboarc-orbits-01-i01-sim-practice",
-       "twin": "roboarc-orbits-01-i01-realtime-sim"
       }
      },
      "sop": {
@@ -1461,8 +1116,7 @@
      "robot": "i2rt-yam-bimanual-real",
      "body": "bimanual",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
      "twin": {
@@ -1483,18 +1137,9 @@
       "real": {
        "dir": "tasks/roboarc/roboarc-slotted-post-ring-real"
       },
-      "real-practice": {
-       "dir": "tasks/roboarc/roboarc-slotted-post-ring-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`roboarc-slotted-post-ring-01-i01-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/roboarc/roboarc-slotted-post-ring-01-i01-sim-practice` where the AI\n   container can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer\n   with an NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice\n   -p 8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that\n   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/roboarc/roboarc-slotted-post-ring-01-i01-sim",
        "twin": "roboarc-slotted-post-ring-01-i01-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/roboarc/roboarc-slotted-post-ring-01-i01-sim-practice",
-       "twin": "roboarc-slotted-post-ring-01-i01-realtime-sim"
       }
      },
      "sop": {
@@ -1539,38 +1184,14 @@
       "table": "real"
      },
      {
-      "id": "real-practice",
-      "label": "real-practice",
-      "tab": "real-practice",
-      "table": "real"
-     },
-     {
       "id": "sim",
       "label": "sim",
       "tab": "real",
-      "table": "sim"
-     },
-     {
-      "id": "sim-practice",
-      "label": "sim-practice",
-      "tab": "real-practice",
       "table": "sim"
      }
     ],
     "scores": {
      "real": {
-      "codex-gpt6_1_sol_rwsim-high": [
-       0,
-       0,
-       13
-      ],
-      "claude_code-opus_5_5_rwsim-high": [
-       0,
-       0,
-       13
-      ]
-     },
-     "real-practice": {
       "codex-gpt6_1_sol_rwsim-high": [
        0,
        0,
@@ -1593,18 +1214,6 @@
        0,
        13
       ]
-     },
-     "sim-practice": {
-      "codex-gpt6_1_sol_rwsim-high": [
-       0,
-       0,
-       13
-      ],
-      "claude_code-opus_5_5_rwsim-high": [
-       0,
-       0,
-       13
-      ]
      }
     }
    }
@@ -1617,7 +1226,7 @@
    "example": false,
    "origin_label": "built by the exam’s team: twenty-five tasks of the RoboDynamicExam suite, on real robots",
    "blurb": "Twenty-five RoboDynamicExam tasks on real I2RT YAM arms: balls, pucks, cubes and loads in motion, each sequence within 30 seconds.",
-   "description": "Twenty-five tasks of the RoboDynamicExam suite, set up on real robots. In each, something moves by itself or is set moving: a falling or flying ball, a sliding puck, a moving cart, a conveyor, a pendulum or a swinging gate, and the robot must pass through a sequence of states in order within 30 s of its first motion. All of them run on I2RT YAM arms, thirteen on two arms and twelve on one, each arm with its gripper or a printed tool such as a cup, a paddle, a scoop, a tray or a support fork. Two fixed cameras show the scene. The agent may reset the scene up to three times, and only the last episode is judged: two judges score it from its recordings and from the robots' own record of their motion. Each task comes in four versions. real: the agent drives the robot; real-practice: it may first practise on a perturbed simulated copy before the live episode; sim / sim-practice: the same two versions on the task's simulated twin.",
+   "description": "Twenty-five tasks of the RoboDynamicExam suite, set up on real robots. In each, something moves by itself or is set moving: a falling or flying ball, a sliding puck, a moving cart, a conveyor, a pendulum or a swinging gate, and the robot must pass through a sequence of states in order within 30 s of its first motion. All of them run on I2RT YAM arms, thirteen on two arms and twelve on one, each arm with its gripper or a printed tool such as a cup, a paddle, a scoop, a tray or a support fork. Two fixed cameras show the scene. The agent may reset the scene up to three times, and only the last episode is judged: two judges score it from its recordings and from the robots' own record of their motion. Each task comes in four versions; it has practice versions because its objects are in motion, so a first try can teach what a still picture cannot. real: the agent drives the robot; real-practice: it may first practise on a perturbed simulated copy before the live episode; sim / sim-practice: the same two versions on the task's simulated twin.",
    "simulator": "None: a real robot",
    "robots": [
     {
@@ -1928,6 +1537,15 @@
       "task": "pandadyn/d04_shared_tray_transport_discharge",
       "title": "D04 Shared Tray Transport Discharge"
      },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d04-shared-tray-transport-discharge.jpg?v=c9d2b429",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d04-shared-tray-transport-discharge.mp4?v=0eaade8f",
+      "motion": true,
+      "aspect": 1.778,
+      "seconds": 12,
+      "note": "The same task in simulation, on two I2RT YAM arms · oracle demo",
+      "sim": true
+     },
      "setup": "Two real I2RT YAM arms face each other across a table, each holding a support fork; the two forks\nhold one tray between them, with a ball in it. Working together, in this order:\n1. Hold the tray steadily, both forks supporting it.\n2. Carry it through waypoint A, then waypoint B, both forks supporting it.\n3. After B, bring the ball to rest near the tray's centre and hold it there.\n4. Move the tray to the exit point beside a basin, both forks still supporting it.\n5. Tip the ball out of the tray so that it comes to rest in the basin.\n\nAll five must be done within **30 s of the robots' first motion**.",
      "versions": {
       "real": {
@@ -1989,15 +1607,6 @@
         "s": "S"
        }
       }
-     },
-     "media": {
-      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d04-shared-tray-transport-discharge.jpg?v=c9d2b429",
-      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d04-shared-tray-transport-discharge.mp4?v=0eaade8f",
-      "motion": true,
-      "aspect": 1.778,
-      "seconds": 12,
-      "note": "The same task in simulation, on two I2RT YAM arms · oracle demo",
-      "sim": true
      }
     },
     {
@@ -3619,6 +3228,15 @@
       "task": "pandadyn/s10_swinging_load_transit_dock",
       "title": "S10 Swinging Load Transit Dock"
      },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s10-swinging-load-transit-dock.jpg?v=a7cec6cf",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s10-swinging-load-transit-dock.mp4?v=012b526f",
+      "motion": true,
+      "aspect": 1.778,
+      "seconds": 16,
+      "note": "The same task in simulation, on one I2RT YAM arm · oracle demo",
+      "sim": true
+     },
      "setup": "One real I2RT YAM arm with its linear two-finger gripper (parallel, 94 mm stroke) stands on a riser at a table.\nA carrier rests on two small ledges just under the gripper's open fingers: a short bar with a pendulum (a rod ending in\na ball) hanging from a hinge under the bar's centre. At the start the pendulum hangs still. In this order:\n1. Lower the hand onto the bar, grip the bar at its centre with both fingers, lift it off the ledges and let the\n   pendulum settle.\n2. Carry the carrier, still gripped, past a block obstacle so that the bar's centre passes through waypoint A. Neither\n   the carrier nor the pendulum may touch the obstacle.\n3. Stop the bar's centre at waypoint B.\n4. Cancel the swing that the stop causes: let the pendulum settle again.\n5. Lower the carrier slowly until the ball rests on the floor of a small open box (the dock), near its centre, with\n   the pendulum settled and the bar still gripped.\n\nAll five must be done within **30 s of the robot's first motion**.",
      "versions": {
       "real": {
@@ -3680,15 +3298,6 @@
         "s": "S"
        }
       }
-     },
-     "media": {
-      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s10-swinging-load-transit-dock.jpg?v=a7cec6cf",
-      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s10-swinging-load-transit-dock.mp4?v=012b526f",
-      "motion": true,
-      "aspect": 1.778,
-      "seconds": 16,
-      "note": "The same task in simulation, on one I2RT YAM arm · oracle demo",
-      "sim": true
      }
     },
     {
@@ -3981,7 +3590,7 @@
    "example": false,
    "origin_label": "built by the exam’s team: eight tasks of the RoboPaint suite, on a real robot",
    "blurb": "Eight brush-calligraphy tasks on a real I2RT YAM arm: a one-stroke Zen circle, 永 in regular script, and characters in running and cursive script.",
-   "description": "Eight brush-calligraphy tasks of the RoboPaint suite, set up on a real robot: a Zen brush circle (ensō) in one single stroke, the character 永 in regular script, four characters in running script (風, 和, 年 and 山) and two in cursive script (文 and 真), each in at most a set number of strokes. One I2RT YAM arm holds a Chinese writing brush above a writing board with a main sheet, a practice sheet and an ink dish, seen by four fixed cameras. The agent copies a target picture onto the main sheet, and the ink is permanent. It may reset the scene up to three times, with fresh sheets each time, and only the last episode is judged: the main sheet is scanned and compared with the target, and two judges check the strokes from the recordings. Each task comes in four versions. real: the agent drives the robot; real-practice: it may first practise on a perturbed simulated copy before the live episode; sim / sim-practice: the same two versions on the task's simulated twin.",
+   "description": "Eight brush-calligraphy tasks of the RoboPaint suite, set up on a real robot: a Zen brush circle (ensō) in one single stroke, the character 永 in regular script, four characters in running script (風, 和, 年 and 山) and two in cursive script (文 and 真), each in at most a set number of strokes. One I2RT YAM arm holds a Chinese writing brush above a writing board with a main sheet, a practice sheet and an ink dish, seen by four fixed cameras. The agent copies a target picture onto the main sheet, and the ink is permanent. It may reset the scene up to three times, with fresh sheets each time, and only the last episode is judged: the main sheet is scanned and compared with the target, and two judges check the strokes from the recordings. Each task comes in two versions. real: the agent drives the robot; sim: the same task on its simulated twin.",
    "simulator": "None: a real robot",
    "links": {
     "project_page": "https://robopaint.embodied-first-exam.ai"
@@ -4014,27 +3623,26 @@
      "robot": "i2rt-yam-brush-real",
      "body": "arm",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_caoshu-wen.jpg?v=b3875b63",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_caoshu-wen.mp4?v=a6337277",
+      "motion": true,
+      "aspect": 1.778,
+      "seconds": 25,
+      "note": "The same task in simulation, on one I2RT YAM arm · oracle demo · 1.5× speed",
+      "sim": true
+     },
      "setup": "A real I2RT YAM arm holds a Chinese writing brush (linear 4310 gripper, closed on a printed brush adapter) above a writing board.\nCopy the target picture `/app/task/target.png` onto the main sheet with the brush and ink: the character 文 in cursive\nscript (草书), after Zhang Xu's Four Ancient Poems (張旭《古詩四帖》, Tang dynasty), **in at most 2 strokes**.\n\n1. The brush starts inked; dip it in the ink dish again whenever it needs more, as often as you like.\n2. Write each stroke as one continuous contact with the paper, pressing deeper where the stroke is wider, then lift.\n3. When the character is done, call `/finish`.\n\nThe practice sheet is yours to try the brush on. Ink is permanent: nothing on the main sheet can be removed. After a\nreset the main and practice sheets are new and the brush is inked again.",
      "versions": {
       "real": {
        "dir": "tasks/robopaint/robopaint-caoshu-wen-real"
       },
-      "real-practice": {
-       "dir": "tasks/robopaint/robopaint-caoshu-wen-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`robopaint-caoshu-wen-yam-i01-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/robopaint/robopaint-caoshu-wen-yam-i01-sim-practice` where the AI\n   container can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer\n   with an NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice\n   -p 8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that\n   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/robopaint/robopaint-caoshu-wen-yam-i01-sim",
        "twin": "robopaint-caoshu-wen-yam-i01-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/robopaint/robopaint-caoshu-wen-yam-i01-sim-practice",
-       "twin": "robopaint-caoshu-wen-yam-i01-realtime-sim"
       }
      },
      "sop": {
@@ -4046,12 +3654,10 @@
      "repo_dir": "tasks/robopaint/robopaint-caoshu-wen-real",
      "rw_results": {
       "codex-gpt6_1_sol_rwsim-high": {
-       "sim": "F",
-       "sim-practice": "F"
+       "sim": "F"
       },
       "claude_code-opus_5_5_rwsim-high": {
-       "sim": "F",
-       "sim-practice": "F"
+       "sim": "F"
       }
      },
      "rw_videos": {
@@ -4060,11 +3666,6 @@
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/24/24337980624fbf5db22e5de1f5b3314c.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/10/10bde43547aaced2838e7d32b9f6394c.jpg",
         "s": "F"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/2c/2c6c43369b85c4d833d5aa48dbaa4138.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/70/70173b66504bb223b7f48c6a8b4810dc.jpg",
-        "s": "F"
        }
       },
       "claude_code-opus_5_5_rwsim-high": {
@@ -4072,22 +3673,8 @@
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/71/712fbdbf562e1fc5fc182ff240758711.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/01/01adc12a52ccf04e618f961c178f6934.jpg",
         "s": "F"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/22/22f00a1c334772ab8e1a4c343daa7391.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/aa/aa276384715d653cc3915baaceb5a38e.jpg",
-        "s": "F"
        }
       }
-     },
-     "media": {
-      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_caoshu-wen.jpg?v=b3875b63",
-      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_caoshu-wen.mp4?v=a6337277",
-      "motion": true,
-      "aspect": 1.778,
-      "seconds": 25,
-      "note": "The same task in simulation, on one I2RT YAM arm · oracle demo · 1.5× speed",
-      "sim": true
      }
     },
     {
@@ -4098,27 +3685,26 @@
      "robot": "i2rt-yam-brush-real",
      "body": "arm",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_caoshu-zhen.jpg?v=8f63f565",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_caoshu-zhen.mp4?v=7d878aad",
+      "motion": true,
+      "aspect": 1.778,
+      "seconds": 29,
+      "note": "The same task in simulation, on one I2RT YAM arm · oracle demo · 2× speed",
+      "sim": true
+     },
      "setup": "A real I2RT YAM arm holds a Chinese writing brush (linear 4310 gripper, closed on a printed brush adapter) above a writing board.\nCopy the target picture `/app/task/target.png` onto the main sheet with the brush and ink: the character 真 in cursive\nscript (草书), after Zhang Xu's Four Ancient Poems (張旭《古詩四帖》, Tang dynasty), **in at most 3 strokes**.\n\n1. The brush starts inked; dip it in the ink dish again whenever it needs more, as often as you like.\n2. Write each stroke as one continuous contact with the paper, pressing deeper where the stroke is wider, then lift.\n3. When the character is done, call `/finish`.\n\nThe practice sheet is yours to try the brush on. Ink is permanent: nothing on the main sheet can be removed. After a\nreset the main and practice sheets are new and the brush is inked again.",
      "versions": {
       "real": {
        "dir": "tasks/robopaint/robopaint-caoshu-zhen-real"
       },
-      "real-practice": {
-       "dir": "tasks/robopaint/robopaint-caoshu-zhen-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`robopaint-caoshu-zhen-yam-i01-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/robopaint/robopaint-caoshu-zhen-yam-i01-sim-practice` where the AI\n   container can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer\n   with an NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice\n   -p 8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that\n   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/robopaint/robopaint-caoshu-zhen-yam-i01-sim",
        "twin": "robopaint-caoshu-zhen-yam-i01-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/robopaint/robopaint-caoshu-zhen-yam-i01-sim-practice",
-       "twin": "robopaint-caoshu-zhen-yam-i01-realtime-sim"
       }
      },
      "sop": {
@@ -4130,12 +3716,10 @@
      "repo_dir": "tasks/robopaint/robopaint-caoshu-zhen-real",
      "rw_results": {
       "codex-gpt6_1_sol_rwsim-high": {
-       "sim": "F",
-       "sim-practice": "F"
+       "sim": "F"
       },
       "claude_code-opus_5_5_rwsim-high": {
-       "sim": "F",
-       "sim-practice": "F"
+       "sim": "F"
       }
      },
      "rw_videos": {
@@ -4144,11 +3728,6 @@
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/0b/0bdea95aec4a6c3cb469b89a1b4c142c.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/cc/cc44a7849c8b1995fb50ca708200998f.jpg",
         "s": "F"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/53/53efd81d50264133b502b71a402bc01b.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/ee/eeda257dbbabc4261b8b78702dbdfec6.jpg",
-        "s": "F"
        }
       },
       "claude_code-opus_5_5_rwsim-high": {
@@ -4156,22 +3735,8 @@
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/77/77ea96a20ef6e26925837284cfd646f4.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/e4/e457b0f8c9fb5b260df6ba177b735085.jpg",
         "s": "F"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/af/af54b40b057d229f7a865f037aa2fcc2.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/e9/e9dfeff10ad9cda7d7e29fd2ee7bcc40.jpg",
-        "s": "F"
        }
       }
-     },
-     "media": {
-      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_caoshu-zhen.jpg?v=8f63f565",
-      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_caoshu-zhen.mp4?v=7d878aad",
-      "motion": true,
-      "aspect": 1.778,
-      "seconds": 29,
-      "note": "The same task in simulation, on one I2RT YAM arm · oracle demo · 2× speed",
-      "sim": true
      }
     },
     {
@@ -4182,27 +3747,26 @@
      "robot": "i2rt-yam-brush-real",
      "body": "arm",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_enso-taido.jpg?v=f17368ca",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_enso-taido.mp4?v=78d3a193",
+      "motion": true,
+      "aspect": 1.778,
+      "seconds": 30,
+      "note": "The same task in simulation, on one I2RT YAM arm · oracle demo · 2× speed",
+      "sim": true
+     },
      "setup": "A real I2RT YAM arm holds a Chinese writing brush (linear 4310 gripper, closed on a printed brush adapter) above a writing board.\nCopy the target picture `/app/task/target.png` onto the main sheet with the brush and ink: a Zen brush circle (ensō),\n**in one single stroke**.\n\n1. The brush starts inked; dip it in the ink dish again if you want more.\n2. Put the brush down on the main sheet and write the whole ring as one continuous contact, pressing deeper where the\n   ring is wider, then lift. Lifting and putting the brush down again makes a second stroke.\n3. Call `/finish`.\n\nThe practice sheet is yours to try the brush on, with as many dips as you like. Ink is permanent: nothing on the main\nsheet can be removed. After a reset the main and practice sheets are new and the brush is inked again.",
      "versions": {
       "real": {
        "dir": "tasks/robopaint/robopaint-enso-taido-real"
       },
-      "real-practice": {
-       "dir": "tasks/robopaint/robopaint-enso-taido-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`robopaint-enso-taido-yam-i01-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/robopaint/robopaint-enso-taido-yam-i01-sim-practice` where the AI\n   container can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer\n   with an NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice\n   -p 8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that\n   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/robopaint/robopaint-enso-taido-yam-i01-sim",
        "twin": "robopaint-enso-taido-yam-i01-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/robopaint/robopaint-enso-taido-yam-i01-sim-practice",
-       "twin": "robopaint-enso-taido-yam-i01-realtime-sim"
       }
      },
      "sop": {
@@ -4214,12 +3778,10 @@
      "repo_dir": "tasks/robopaint/robopaint-enso-taido-real",
      "rw_results": {
       "codex-gpt6_1_sol_rwsim-high": {
-       "sim": "F",
-       "sim-practice": "S"
+       "sim": "F"
       },
       "claude_code-opus_5_5_rwsim-high": {
-       "sim": "F",
-       "sim-practice": "F"
+       "sim": "F"
       }
      },
      "rw_videos": {
@@ -4228,11 +3790,6 @@
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/6f/6f6d8f141934904b3b2d99207a1b5de6.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/e6/e6916bf69537f0bca52c2f874a969f6d.jpg",
         "s": "F"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/06/06275aeb73c0dae50dc0745757d055de.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/95/95537933e307a9e53ac0f4e75232a848.jpg",
-        "s": "S"
        }
       },
       "claude_code-opus_5_5_rwsim-high": {
@@ -4240,22 +3797,8 @@
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/35/358610c8aebb3e6c5474f9106c1ae5a9.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/a1/a10b937c2e8088e8e6c5bf96d0d7d1dc.jpg",
         "s": "F"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/90/90e54ab6618850c30d666926d28e0093.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/fa/faeb7eca1ca6f2afffd9d67fc52398aa.jpg",
-        "s": "F"
        }
       }
-     },
-     "media": {
-      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_enso-taido.jpg?v=f17368ca",
-      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_enso-taido.mp4?v=78d3a193",
-      "motion": true,
-      "aspect": 1.778,
-      "seconds": 30,
-      "note": "The same task in simulation, on one I2RT YAM arm · oracle demo · 2× speed",
-      "sim": true
      }
     },
     {
@@ -4266,31 +3809,30 @@
      "robot": "i2rt-yam-brush-real",
      "body": "arm",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
      "twin": {
       "task": "robopaint/kaishu_yongzibafa",
       "title": "Kaishu · Yongzibafa"
      },
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_kaishu-yong.jpg?v=a13916af",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_kaishu-yong.mp4?v=9fdd2c54",
+      "motion": true,
+      "aspect": 1.778,
+      "seconds": 29,
+      "note": "The same task in simulation, on one I2RT YAM arm · oracle demo · 2× speed",
+      "sim": true
+     },
      "setup": "A real I2RT YAM arm holds a Chinese writing brush (linear 4310 gripper, closed on a printed brush adapter) above a writing board.\nCopy the target picture `/app/task/target.png` onto the main sheet with the brush and ink: the character 永 in regular\nscript, **in at most 5 strokes**.\n\n1. The brush starts inked; dip it in the ink dish again whenever it needs more, as often as you like.\n2. Write each stroke as one continuous contact with the paper, pressing deeper where the stroke is wider, then lift.\n3. When the character is done, call `/finish`.\n\nThe practice sheet is yours to try the brush on. Ink is permanent: nothing on the main sheet can be removed. After a\nreset the main and practice sheets are new and the brush is inked again.",
      "versions": {
       "real": {
        "dir": "tasks/robopaint/robopaint-kaishu-yong-real"
       },
-      "real-practice": {
-       "dir": "tasks/robopaint/robopaint-kaishu-yong-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`robopaint-kaishu-yong-yam-i01-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/robopaint/robopaint-kaishu-yong-yam-i01-sim-practice` where the AI\n   container can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer\n   with an NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice\n   -p 8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that\n   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/robopaint/robopaint-kaishu-yong-yam-i01-sim",
        "twin": "robopaint-kaishu-yong-yam-i01-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/robopaint/robopaint-kaishu-yong-yam-i01-sim-practice",
-       "twin": "robopaint-kaishu-yong-yam-i01-realtime-sim"
       }
      },
      "sop": {
@@ -4302,12 +3844,10 @@
      "repo_dir": "tasks/robopaint/robopaint-kaishu-yong-real",
      "rw_results": {
       "codex-gpt6_1_sol_rwsim-high": {
-       "sim": "S",
-       "sim-practice": "S"
+       "sim": "S"
       },
       "claude_code-opus_5_5_rwsim-high": {
-       "sim": "F",
-       "sim-practice": "F"
+       "sim": "F"
       }
      },
      "rw_videos": {
@@ -4316,11 +3856,6 @@
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/32/329bd4fa87482e2fa9e1adf341337f23.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/bf/bf414c925e533c2497632e660b8a4cb0.jpg",
         "s": "S"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/55/55f5e4bd8c5269086e0ec544217ffde0.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/9b/9bad3a4c8e8a181579f33d7653651a29.jpg",
-        "s": "S"
        }
       },
       "claude_code-opus_5_5_rwsim-high": {
@@ -4328,22 +3863,8 @@
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/96/96cca142d9daf652aeff9f62e6bacd1d.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/92/92701cfe127178fa64be4a674619bbf8.jpg",
         "s": "F"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/5b/5bb47d4acfa42a3bd00301b52b8da76f.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/a4/a4b35cc32d3ddf6de7a6a8ad27050d50.jpg",
-        "s": "F"
        }
       }
-     },
-     "media": {
-      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_kaishu-yong.jpg?v=a13916af",
-      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_kaishu-yong.mp4?v=9fdd2c54",
-      "motion": true,
-      "aspect": 1.778,
-      "seconds": 29,
-      "note": "The same task in simulation, on one I2RT YAM arm · oracle demo · 2× speed",
-      "sim": true
      }
     },
     {
@@ -4354,27 +3875,26 @@
      "robot": "i2rt-yam-brush-real",
      "body": "arm",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_xingshu-feng.jpg?v=d80d6976",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_xingshu-feng.mp4?v=a45c5761",
+      "motion": true,
+      "aspect": 1.778,
+      "seconds": 29,
+      "note": "The same task in simulation, on one I2RT YAM arm · oracle demo · 4× speed",
+      "sim": true
+     },
      "setup": "A real I2RT YAM arm holds a Chinese writing brush (linear 4310 gripper, closed on a printed brush adapter) above a writing board.\nCopy the target picture `/app/task/target.png` onto the main sheet with the brush and ink: the character 風 in running\nscript (行书), after the Shenlong copy of Wang Xizhi's Preface to the Orchid Pavilion Poems (神龍本《蘭亭序》, attributed to\n馮承素, Tang dynasty), **in at most 6 strokes**.\n\n1. The brush starts inked; dip it in the ink dish again whenever it needs more, as often as you like.\n2. Write each stroke as one continuous contact with the paper, pressing deeper where the stroke is wider, then lift.\n3. When the character is done, call `/finish`.\n\nThe practice sheet is yours to try the brush on. Ink is permanent: nothing on the main sheet can be removed. After a\nreset the main and practice sheets are new and the brush is inked again.",
      "versions": {
       "real": {
        "dir": "tasks/robopaint/robopaint-xingshu-feng-real"
       },
-      "real-practice": {
-       "dir": "tasks/robopaint/robopaint-xingshu-feng-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`robopaint-xingshu-feng-yam-i01-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/robopaint/robopaint-xingshu-feng-yam-i01-sim-practice` where the AI\n   container can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer\n   with an NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice\n   -p 8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that\n   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/robopaint/robopaint-xingshu-feng-yam-i01-sim",
        "twin": "robopaint-xingshu-feng-yam-i01-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/robopaint/robopaint-xingshu-feng-yam-i01-sim-practice",
-       "twin": "robopaint-xingshu-feng-yam-i01-realtime-sim"
       }
      },
      "sop": {
@@ -4386,12 +3906,10 @@
      "repo_dir": "tasks/robopaint/robopaint-xingshu-feng-real",
      "rw_results": {
       "codex-gpt6_1_sol_rwsim-high": {
-       "sim": "S",
-       "sim-practice": "F"
+       "sim": "S"
       },
       "claude_code-opus_5_5_rwsim-high": {
-       "sim": "F",
-       "sim-practice": "F"
+       "sim": "F"
       }
      },
      "rw_videos": {
@@ -4400,11 +3918,6 @@
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/54/549d268302e53e67c05c96c0c867c4a6.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/12/12e2583811fe0b95002c47f4c02dee59.jpg",
         "s": "S"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/83/83c5d3e5ad16f19409cab4736a2b5b15.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/3b/3b988bca113e329cad0c19244287a400.jpg",
-        "s": "F"
        }
       },
       "claude_code-opus_5_5_rwsim-high": {
@@ -4412,22 +3925,8 @@
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/85/8548ea50897a52727dc432e614812321.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/84/84a66cd8db4cece6af08411a9c3193d2.jpg",
         "s": "F"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/3b/3b6eaf083eed22ef3fcfe09708d11353.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/b0/b010ada7839e3869d5f746592ec2af3e.jpg",
-        "s": "F"
        }
       }
-     },
-     "media": {
-      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_xingshu-feng.jpg?v=d80d6976",
-      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_xingshu-feng.mp4?v=a45c5761",
-      "motion": true,
-      "aspect": 1.778,
-      "seconds": 29,
-      "note": "The same task in simulation, on one I2RT YAM arm · oracle demo · 4× speed",
-      "sim": true
      }
     },
     {
@@ -4438,27 +3937,26 @@
      "robot": "i2rt-yam-brush-real",
      "body": "arm",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_xingshu-he.jpg?v=d65e02fb",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_xingshu-he.mp4?v=f25cfc06",
+      "motion": true,
+      "aspect": 1.778,
+      "seconds": 25,
+      "note": "The same task in simulation, on one I2RT YAM arm · oracle demo · 4× speed",
+      "sim": true
+     },
      "setup": "A real I2RT YAM arm holds a Chinese writing brush (linear 4310 gripper, closed on a printed brush adapter) above a writing board.\nCopy the target picture `/app/task/target.png` onto the main sheet with the brush and ink: the character 和 in running\nscript (行书), after the Shenlong copy of Wang Xizhi's Preface to the Orchid Pavilion Poems (神龍本《蘭亭序》, attributed to\n馮承素, Tang dynasty), **in at most 6 strokes**.\n\n1. The brush starts inked; dip it in the ink dish again whenever it needs more, as often as you like.\n2. Write each stroke as one continuous contact with the paper, pressing deeper where the stroke is wider, then lift.\n3. When the character is done, call `/finish`.\n\nThe practice sheet is yours to try the brush on. Ink is permanent: nothing on the main sheet can be removed. After a\nreset the main and practice sheets are new and the brush is inked again.",
      "versions": {
       "real": {
        "dir": "tasks/robopaint/robopaint-xingshu-he-real"
       },
-      "real-practice": {
-       "dir": "tasks/robopaint/robopaint-xingshu-he-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`robopaint-xingshu-he-yam-i01-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/robopaint/robopaint-xingshu-he-yam-i01-sim-practice` where the AI\n   container can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer\n   with an NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice\n   -p 8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that\n   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/robopaint/robopaint-xingshu-he-yam-i01-sim",
        "twin": "robopaint-xingshu-he-yam-i01-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/robopaint/robopaint-xingshu-he-yam-i01-sim-practice",
-       "twin": "robopaint-xingshu-he-yam-i01-realtime-sim"
       }
      },
      "sop": {
@@ -4470,12 +3968,10 @@
      "repo_dir": "tasks/robopaint/robopaint-xingshu-he-real",
      "rw_results": {
       "codex-gpt6_1_sol_rwsim-high": {
-       "sim": "F",
-       "sim-practice": "F"
+       "sim": "F"
       },
       "claude_code-opus_5_5_rwsim-high": {
-       "sim": "F",
-       "sim-practice": "F"
+       "sim": "F"
       }
      },
      "rw_videos": {
@@ -4484,11 +3980,6 @@
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/a4/a4bd2cf5482ac59acc06c845e63531b4.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/36/3616b36ac93c79e55dca03c9889d6728.jpg",
         "s": "F"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/a4/a4534de2b06f61a154c5a376fde2b4d1.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/1d/1d2a019a7d25a52d131d76acffad9a19.jpg",
-        "s": "F"
        }
       },
       "claude_code-opus_5_5_rwsim-high": {
@@ -4496,22 +3987,8 @@
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/e3/e3dc035a66c0c84e19b7d807b5872ade.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/72/72256bdda4bc27d2620feaa3cf13fb51.jpg",
         "s": "F"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/29/297686161f70ad2cfc13d93f137aca53.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/0d/0da036775c2754e51715034fab9a0e64.jpg",
-        "s": "F"
        }
       }
-     },
-     "media": {
-      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_xingshu-he.jpg?v=d65e02fb",
-      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_xingshu-he.mp4?v=f25cfc06",
-      "motion": true,
-      "aspect": 1.778,
-      "seconds": 25,
-      "note": "The same task in simulation, on one I2RT YAM arm · oracle demo · 4× speed",
-      "sim": true
      }
     },
     {
@@ -4522,27 +3999,26 @@
      "robot": "i2rt-yam-brush-real",
      "body": "arm",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_xingshu-nian.jpg?v=0ac8efe1",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_xingshu-nian.mp4?v=63ccf42c",
+      "motion": true,
+      "aspect": 1.778,
+      "seconds": 28,
+      "note": "The same task in simulation, on one I2RT YAM arm · oracle demo · 4× speed",
+      "sim": true
+     },
      "setup": "A real I2RT YAM arm holds a Chinese writing brush (linear 4310 gripper, closed on a printed brush adapter) above a writing board.\nCopy the target picture `/app/task/target.png` onto the main sheet with the brush and ink: the character 年 in running\nscript (行书), after the Shenlong copy of Wang Xizhi's Preface to the Orchid Pavilion Poems (神龍本《蘭亭序》, attributed to\n馮承素, Tang dynasty), **in at most 7 strokes**.\n\n1. The brush starts inked; dip it in the ink dish again whenever it needs more, as often as you like.\n2. Write each stroke as one continuous contact with the paper, pressing deeper where the stroke is wider, then lift.\n3. When the character is done, call `/finish`.\n\nThe practice sheet is yours to try the brush on. Ink is permanent: nothing on the main sheet can be removed. After a\nreset the main and practice sheets are new and the brush is inked again.",
      "versions": {
       "real": {
        "dir": "tasks/robopaint/robopaint-xingshu-nian-real"
       },
-      "real-practice": {
-       "dir": "tasks/robopaint/robopaint-xingshu-nian-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`robopaint-xingshu-nian-yam-i01-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/robopaint/robopaint-xingshu-nian-yam-i01-sim-practice` where the AI\n   container can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer\n   with an NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice\n   -p 8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that\n   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/robopaint/robopaint-xingshu-nian-yam-i01-sim",
        "twin": "robopaint-xingshu-nian-yam-i01-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/robopaint/robopaint-xingshu-nian-yam-i01-sim-practice",
-       "twin": "robopaint-xingshu-nian-yam-i01-realtime-sim"
       }
      },
      "sop": {
@@ -4554,12 +4030,10 @@
      "repo_dir": "tasks/robopaint/robopaint-xingshu-nian-real",
      "rw_results": {
       "codex-gpt6_1_sol_rwsim-high": {
-       "sim": "F",
-       "sim-practice": "F"
+       "sim": "F"
       },
       "claude_code-opus_5_5_rwsim-high": {
-       "sim": "F",
-       "sim-practice": "F"
+       "sim": "F"
       }
      },
      "rw_videos": {
@@ -4568,11 +4042,6 @@
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/f9/f9d36623ac3c0674f78060e48489098e.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/a3/a3b8b9c9a798a85055e04515c83ded1c.jpg",
         "s": "F"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/24/24941ac61266a843758fae578000b5d8.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/6e/6e98d177aa584a8f04e40a5980835933.jpg",
-        "s": "F"
        }
       },
       "claude_code-opus_5_5_rwsim-high": {
@@ -4580,22 +4049,8 @@
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/df/df265c12ebad3400904ac110938c48cb.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/7b/7b21c633149800dff9cab23ea110cd26.jpg",
         "s": "F"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/19/1936e555c39a8f038f9c9aad2b3a0513.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/24/2413437c9a3f47156138aca99f3dba8a.jpg",
-        "s": "F"
        }
       }
-     },
-     "media": {
-      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_xingshu-nian.jpg?v=0ac8efe1",
-      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_xingshu-nian.mp4?v=63ccf42c",
-      "motion": true,
-      "aspect": 1.778,
-      "seconds": 28,
-      "note": "The same task in simulation, on one I2RT YAM arm · oracle demo · 4× speed",
-      "sim": true
      }
     },
     {
@@ -4606,27 +4061,26 @@
      "robot": "i2rt-yam-brush-real",
      "body": "arm",
      "modes": [
-      "real",
-      "real-practice"
+      "real"
      ],
      "budget_min": 60,
+     "media": {
+      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_xingshu-shan.jpg?v=7ac118d2",
+      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_xingshu-shan.mp4?v=b5b88879",
+      "motion": true,
+      "aspect": 1.778,
+      "seconds": 23,
+      "note": "The same task in simulation, on one I2RT YAM arm · oracle demo · 3× speed",
+      "sim": true
+     },
      "setup": "A real I2RT YAM arm holds a Chinese writing brush (linear 4310 gripper, closed on a printed brush adapter) above a writing board.\nCopy the target picture `/app/task/target.png` onto the main sheet with the brush and ink: the character 山 in running\nscript (行书), after the Shenlong copy of Wang Xizhi's Preface to the Orchid Pavilion Poems (神龍本《蘭亭序》, attributed to\n馮承素, Tang dynasty), **in at most 4 strokes**.\n\n1. The brush starts inked; dip it in the ink dish again whenever it needs more, as often as you like.\n2. Write each stroke as one continuous contact with the paper, pressing deeper where the stroke is wider, then lift.\n3. When the character is done, call `/finish`.\n\nThe practice sheet is yours to try the brush on. Ink is permanent: nothing on the main sheet can be removed. After a\nreset the main and practice sheets are new and the brush is inked again.",
      "versions": {
       "real": {
        "dir": "tasks/robopaint/robopaint-xingshu-shan-real"
       },
-      "real-practice": {
-       "dir": "tasks/robopaint/robopaint-xingshu-shan-real-practice",
-       "practice": "Before the live episode you may practise on a simulated copy of this task, the twin\n`robopaint-xingshu-shan-yam-i01-sim-practice`. It is perturbed and it is a simulation, so it does not match this scene\nexactly. It is pausable: time passes only inside `submit` and `hold`, which answer when their rows have run, and `reset`\nstarts a new practice episode as often as you like. It never shows whether you succeeded and is never graded. Reach it\nwith the same client at `$PRACTICE_URL`: `Robot(os.environ[\"PRACTICE_URL\"])`; its `/spec` is its own. It closes for good\nwhen the live episode's clock starts (your first request to `$ROBOT_URL`); a reset does not reopen it. Practising counts\nagainst your time limit; your practice time and your live time are recorded apart.",
-       "sop": "This version of the task gives the AI a simulated copy of it to practise on before the live episode. Everything else is\nas in every trial of the task.\n\n1. Start the practice copy of the twin `tasks/robopaint/robopaint-xingshu-shan-yam-i01-sim-practice` where the AI\n   container can reach it: the practice service of its docker-compose service `sim` alone, on port 8001, on a computer\n   with an NVIDIA GPU. For example, in the twin's `environment/` folder: `docker compose run -d --rm --name rw-practice\n   -p 8001:8001 sim python /srv/rcb_practice.py --then sleep infinity`. Give the trial its address and the command that\n   closes it: `RW_PRACTICE_URL=http://<that computer>:8001` and `RW_PRACTICE_CLOSE=\"docker exec rw-practice touch\n   /data/practice/.live_started\"` (with `ssh <that computer>` in front when it is not the AI computer), for\n   `scripts/run_trial.py`, which checks the address first.\n2. The AI may practise on the twin as often as it likes before the live episode, within its time limit. The practice\n   copy closes for good at the AI's first request to the robot service: `run_trial.py` runs `RW_PRACTICE_CLOSE` at that\n   moment (without it, it tells you to close the practice copy then), and from then on the copy answers every request\n   409 `practice_closed`; a reset does not reopen it.\n3. Then the real clock: set the scene and press \"Reset done\" as in every trial; the live clock starts at the AI's first\n   request to the robot service. After the trial, stop the practice copy (`docker stop rw-practice`): a new trial gets a\n   new one.\n4. After the trial, record its two times apart in the trial sheet's notes: `prep_s`, from the AI's first practice\n   request to its first request to the robot service (the `first_request` event), and `live_s`, the trial's\n   `agent_time_s`."
-      },
       "sim": {
        "dir": "tasks/robopaint/robopaint-xingshu-shan-yam-i01-sim",
        "twin": "robopaint-xingshu-shan-yam-i01-realtime"
-      },
-      "sim-practice": {
-       "dir": "tasks/robopaint/robopaint-xingshu-shan-yam-i01-sim-practice",
-       "twin": "robopaint-xingshu-shan-yam-i01-realtime-sim"
       }
      },
      "sop": {
@@ -4638,12 +4092,10 @@
      "repo_dir": "tasks/robopaint/robopaint-xingshu-shan-real",
      "rw_results": {
       "codex-gpt6_1_sol_rwsim-high": {
-       "sim": "F",
-       "sim-practice": "F"
+       "sim": "F"
       },
       "claude_code-opus_5_5_rwsim-high": {
-       "sim": "F",
-       "sim-practice": "F"
+       "sim": "F"
       }
      },
      "rw_videos": {
@@ -4652,11 +4104,6 @@
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/65/652a90cdbc68f28d490c3b9bb04f922f.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/80/806f60888f167709f0ebffb603681b20.jpg",
         "s": "F"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/44/440f14431ea83751bbeb28440c7be0f7.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/91/91459bd6266e263545a7668f5c1bef03.jpg",
-        "s": "F"
        }
       },
       "claude_code-opus_5_5_rwsim-high": {
@@ -4664,22 +4111,8 @@
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/62/6298a988a5fa27339b4900000732a5ae.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/4b/4b8f8181350fd24c15baf206bf9984ae.jpg",
         "s": "F"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/e7/e7bed96479fab08c6e74497a13733fd2.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/88/889364bf52460408bc377ad23ec23eb1.jpg",
-        "s": "F"
        }
       }
-     },
-     "media": {
-      "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_xingshu-shan.jpg?v=7ac118d2",
-      "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_xingshu-shan.mp4?v=b5b88879",
-      "motion": true,
-      "aspect": 1.778,
-      "seconds": 23,
-      "note": "The same task in simulation, on one I2RT YAM arm · oracle demo · 3× speed",
-      "sim": true
      }
     }
    ],
@@ -4716,21 +4149,9 @@
       "table": "real"
      },
      {
-      "id": "real-practice",
-      "label": "real-practice",
-      "tab": "real-practice",
-      "table": "real"
-     },
-     {
       "id": "sim",
       "label": "sim",
       "tab": "real",
-      "table": "sim"
-     },
-     {
-      "id": "sim-practice",
-      "label": "sim-practice",
-      "tab": "real-practice",
       "table": "sim"
      }
     ],
@@ -4747,31 +4168,7 @@
        8
       ]
      },
-     "real-practice": {
-      "codex-gpt6_1_sol_rwsim-high": [
-       0,
-       0,
-       8
-      ],
-      "claude_code-opus_5_5_rwsim-high": [
-       0,
-       0,
-       8
-      ]
-     },
      "sim": {
-      "codex-gpt6_1_sol_rwsim-high": [
-       2,
-       8,
-       8
-      ],
-      "claude_code-opus_5_5_rwsim-high": [
-       0,
-       8,
-       8
-      ]
-     },
-     "sim-practice": {
       "codex-gpt6_1_sol_rwsim-high": [
        2,
        8,

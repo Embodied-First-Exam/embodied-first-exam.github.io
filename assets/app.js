@@ -844,10 +844,12 @@ function rwVersions(t, s) {
       <figcaption>${makerMark(r.model)}<span><b>${esc(r.model)}</b> · ${esc(rwColLabel(col))} · <span class="lbh-v ${c.s === 'S' ? 'S t' : 'F'}">${c.s === 'S' ? 'success' : 'fail'}</span></span></figcaption></figure>`).join('')}</div>` : ''}`; }).join('')}</details>`;
   };
   const all = !!navigator.webdriver;   // the prerendered page shows both versions, one after the other
-  return `<h3>Versions</h3><p class="sentence setup" style="margin:0 0 10px">real: the agent drives the robot; real-practice: it may first practise on a perturbed simulated copy before the live episode.</p>
-    <div class="seg rw-vtabs" role="tablist">${tabs.map((x, i) => `<button type="button" role="tab" class="${i ? '' : 'on'}" aria-selected="${!i}" data-v="${x.id}">${esc(x.id)}</button>`).join('')}</div>
+  // a suite without practice versions (owner, 2026-12-13: practice only for RoboDynamicExam): one version, no tabs
+  const one = tabs.length < 2;
+  return `<h3>${one ? 'Task <small>(the prompt the agent gets)</small>' : 'Versions'}</h3>${one ? '' : `<p class="sentence setup" style="margin:0 0 10px">real: the agent drives the robot; real-practice: it may first practise on a perturbed simulated copy before the live episode.</p>
+    <div class="seg rw-vtabs" role="tablist">${tabs.map((x, i) => `<button type="button" role="tab" class="${i ? '' : 'on'}" aria-selected="${!i}" data-v="${x.id}">${esc(x.id)}</button>`).join('')}</div>`}
     ${tabs.map((x, i) => `<section class="rw-vpane" role="tabpanel" data-v="${x.id}"${i && !all ? ' hidden' : ''}>
-      ${all ? `<h4 class="rw-h4">${esc(x.id)}</h4>` : ''}<h4 class="rw-h4">Task <small>(the prompt the agent gets)</small></h4>${x.prompt}${x.extra || ''}
+      ${all && !one ? `<h4 class="rw-h4">${esc(x.id)}</h4>` : ''}${one ? '' : '<h4 class="rw-h4">Task <small>(the prompt the agent gets)</small></h4>'}${x.prompt}${x.extra || ''}
       <div class="rw-vlinks"><a class="btn small" href="${gh(x.dir, 'SOP.md')}" target="_blank" rel="noopener">SOP <span class="arr">↗</span></a><a class="btn small" href="${gh(x.dir)}" target="_blank" rel="noopener">Task files on GitHub <span class="arr">↗</span></a></div>
       ${results(x.id)}</section>`).join('')}`;
 }
@@ -896,7 +898,7 @@ function openTask(ex, t, runs) {
     ['Modes', (t.modes || []).map((x) => `<span class="pill ${MK[x] || ''}">${esc(x)}</span>`).join(' ')],
     ['Reference solution', esc({ full: 'Full: the oracle solves it', partial: 'Partial: the oracle reaches part of the goal', none: 'None: solvability shown in human review' }[t.oracle] || '')],
     // a real-robot task's SOP (the setup and run procedure for the robot operator), in the public realworld repo
-    ['SOP', t.versions ? ['real', 'real-practice'].filter((v) => t.versions[v]?.dir).map((v) => `<a class="link" href="${RW_REPO}/blob/main/${esc(t.versions[v].dir)}/SOP.md" target="_blank" rel="noopener">${v} ↗</a>`).join(' · ') : t.repo_dir ? `<a class="link" href="${RW_REPO}/blob/main/${esc(t.repo_dir)}/SOP.md" target="_blank" rel="noopener">SOP.md on GitHub ↗</a>` : ''],
+    ['SOP', t.versions ? ['real', 'real-practice'].filter((v) => t.versions[v]?.dir).map((v, _, a) => `<a class="link" href="${RW_REPO}/blob/main/${esc(t.versions[v].dir)}/SOP.md" target="_blank" rel="noopener">${a.length > 1 ? v : 'SOP.md on GitHub'} ↗</a>`).join(' · ') : t.repo_dir ? `<a class="link" href="${RW_REPO}/blob/main/${esc(t.repo_dir)}/SOP.md" target="_blank" rel="noopener">SOP.md on GitHub ↗</a>` : ''],
     ['Agent time', t.budget_min ? `${t.budget_min} min per attempt` : ''],
     ['Family', `<span class="mono">${esc(t.family || '')}</span>`],
     ['Tests', (t.dirs || []).map((d) => `<span class="mono" style="font-size:12px">${esc(d)}</span>`).join('<br>')],
