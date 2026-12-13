@@ -1,5 +1,5 @@
 {
- "_about": "Real-robot suites: tasks set up on real robots, listed on the Suites page under Real-robot Suites, each with its own page suite/<id>/ (scripts/prerender.py). Edited by hand; make data does not touch this file. A suite takes the fields of a suite in exam.json and a task those of a task in tasks.json, plus: twin (the simulated task, '<suite>/<task id>', and its title), media (the task's real-robot clip, if any: poster, video, note, cover; with sim: true, a clip of the same task in simulation on the real robot's arms, shown as a simulation video), sop (its SOP picture: poster, card, aspect, note), teaser (the suite's cover: a real-robot clip where there is one, else its simulation twin's video), origin_label (the suite's Origin line) and results_note (shown in place of the results; a suite without it has no Results section). A task without twin has no Simulation twin line, and one without media.video no video. setup: the prompt the agent gets, the ## Task section of the task's instruction.md in the realworld repo (make realworld, scripts/realworld_prompts.py; the panel's Task section). repo_dir: the task's folder in the realworld repo (github.com/mll-lab-nu/embodied-first-exam-realworld, tree/main/<repo_dir>), the panel's link to its files and SOP; set by the same script. The suite's task and test counts, robot bodies and previews follow from its tasks (assets/app.js, realWorld). To add a task with its video: append one entry to the suite's tasks. To add a suite: append one entry to suites. New media go to the HF dataset under site/<suite id>/ (scripts/upload_media.py) with ?v=<sha256[:8]> in the address. A real-world suite's page has no On a real robot section: its videos are in the task panels. Every real task runs without or with simulator practice (owner, 2026-12-13): modes [\"real\", \"real-practice\"]; the simulated twins are not site tasks and are not counted (a real-robot suite shows its task count only). versions {real: {dir}, real-practice: {dir, practice, sop}, sim: {dir, twin}, sim-practice: {dir, twin}} (the four versions, as the realworld repo's twins/ALIASES.tsv names them): dir the version's folder (linked for real and real-practice), twin the exam directory a sim folder aliases (core_path; results are recorded under it; not shown), practice and sop the '### Practice simulator' section of the prompt and the '## 5. Simulator practice' section of the SOP of the -real-practice folder; the panel has a tab per real version. boards (runs; groups, the real versions; columns {id, env, version, group}, e.g. Sim · sim in the real group; scores {column: {run: [success, valid, total]}}), each task's rw_results ({run: {column: S or F}}) and rw_videos ({run: {column: {video, poster, s}}}: the official trial's video, the latest valid trial per twin directory and run) come from the rwsim-exp results (tools build_boards.py), written whatever has landed: total is the suite's task count. A task's media is its cover: its real-robot clip where one exists, else (sim: true) the clean render of its simulated twin on the I2RT YAM; a task with a real-robot clip also has media2, that render, shown below the clip in its panel (buzz_wire, whose clip is of an earlier one-arm setup, has the render as media and the clip as media2).",
+ "_about": "Real-robot suites: tasks set up on real robots, listed on the Suites page under Real-robot Suites, each with its own page suite/<id>/ (scripts/prerender.py). Edited by hand; make data does not touch this file. A suite takes the fields of a suite in exam.json and a task those of a task in tasks.json, plus: twin (the simulated task, '<suite>/<task id>', and its title), media (the task's real-robot clip, if any: poster, video, note, cover; with sim: true, a clip of the same task in simulation on the real robot's arms, shown as a simulation video), sop (its SOP picture: poster, card, aspect, note), teaser (the suite's cover: a real-robot clip where there is one, else its simulation twin's video), origin_label (the suite's Origin line) and results_note (shown in place of the results; a suite without it has no Results section). A task without twin has no Simulation twin line, and one without media.video no video. setup: the prompt the agent gets, the ## Task section of the task's instruction.md in the realworld repo (make realworld, scripts/realworld_prompts.py; the panel's Task section). repo_dir: the task's folder in the realworld repo (github.com/mll-lab-nu/embodied-first-exam-realworld, tree/main/<repo_dir>), the panel's link to its files and SOP; set by the same script. The suite's task and test counts, robot bodies and previews follow from its tasks (assets/app.js, realWorld). To add a task with its video: append one entry to the suite's tasks. To add a suite: append one entry to suites. New media go to the HF dataset under site/<suite id>/ (scripts/upload_media.py) with ?v=<sha256[:8]> in the address. A real-world suite's page has no On a real robot section: its videos are in the task panels. Every real task runs without or with simulator practice (owner, 2026-12-13): modes [\"real\", \"real-practice\"]; the simulated twins are not site tasks and are not counted (a real-robot suite shows its task count only). versions {real: {dir}, real-practice: {dir, practice, sop}, sim: {dir, twin}, sim-practice: {dir, twin}} (the four versions, as the realworld repo's twins/ALIASES.tsv names them): dir the version's folder (linked for real and real-practice), twin the exam directory a sim folder aliases (core_path; results are recorded under it; not shown), practice and sop the '### Practice simulator' section of the prompt and the '## 5. Simulator practice' section of the SOP of the -real-practice folder; the panel has a tab per real version. boards (runs; columns {id, label, tab}: real, real-practice, sim, sim-practice, tab the panel tab that shows the column; scores {column: {run: [success, valid, total]}}), each task's rw_results ({run: {column: S or F}}) and rw_videos ({run: {column: {video, poster, s}}}: the official trial's video, the latest valid trial per twin directory and run) come from the rwsim-exp results (tools build_boards.py), written whatever has landed: total is the suite's task count. A task's media is its cover: its real-robot clip where one exists, else (sim: true) the clean render of its simulated twin on the I2RT YAM; a task with a real-robot clip also has media2, that render, shown below the clip in its panel (buzz_wire, whose clip is of an earlier one-arm setup, has the render as media and the clip as media2).",
  "_covers": "Covers (owner, 2026-12-05). A task's card and the picture at the top of its panel: its real-robot clip (media.video; media.cover, if given, is the clip on the card), else its simulation twin's video (twin.task, from data/tasks.json), else its SOP picture (sop). The task's panel always has its SOP: the overview picture (sop.poster, the layout from above beside the same scene in simulation) and the setup text (setup). A suite's cover (teaser): a real-robot clip where it has one, else a simulation video, ideally its twin tasks'. assets/app.js (realWorld) resolves the task covers.",
  "suites": [
   {
@@ -700,31 +700,53 @@
       "effort": "high"
      }
     ],
-    "groups": [
+    "columns": [
      {
       "id": "real",
-      "label": "real"
+      "label": "real",
+      "tab": "real"
      },
      {
       "id": "real-practice",
-      "label": "real-practice"
-     }
-    ],
-    "columns": [
+      "label": "real-practice",
+      "tab": "real-practice"
+     },
      {
       "id": "sim",
-      "env": "Sim",
-      "version": "sim",
-      "group": "real"
+      "label": "sim",
+      "tab": "real"
      },
      {
       "id": "sim-practice",
-      "env": "Sim",
-      "version": "sim-practice",
-      "group": "real-practice"
+      "label": "sim-practice",
+      "tab": "real-practice"
      }
     ],
     "scores": {
+     "real": {
+      "codex-gpt6_1_sol_rwsim-high": [
+       0,
+       0,
+       7
+      ],
+      "claude_code-opus_5_5_rwsim-high": [
+       0,
+       0,
+       7
+      ]
+     },
+     "real-practice": {
+      "codex-gpt6_1_sol_rwsim-high": [
+       0,
+       0,
+       7
+      ],
+      "claude_code-opus_5_5_rwsim-high": [
+       0,
+       0,
+       7
+      ]
+     },
      "sim": {
       "codex-gpt6_1_sol_rwsim-high": [
        4,
@@ -1485,31 +1507,53 @@
       "effort": "high"
      }
     ],
-    "groups": [
+    "columns": [
      {
       "id": "real",
-      "label": "real"
+      "label": "real",
+      "tab": "real"
      },
      {
       "id": "real-practice",
-      "label": "real-practice"
-     }
-    ],
-    "columns": [
+      "label": "real-practice",
+      "tab": "real-practice"
+     },
      {
       "id": "sim",
-      "env": "Sim",
-      "version": "sim",
-      "group": "real"
+      "label": "sim",
+      "tab": "real"
      },
      {
       "id": "sim-practice",
-      "env": "Sim",
-      "version": "sim-practice",
-      "group": "real-practice"
+      "label": "sim-practice",
+      "tab": "real-practice"
      }
     ],
     "scores": {
+     "real": {
+      "codex-gpt6_1_sol_rwsim-high": [
+       0,
+       0,
+       13
+      ],
+      "claude_code-opus_5_5_rwsim-high": [
+       0,
+       0,
+       13
+      ]
+     },
+     "real-practice": {
+      "codex-gpt6_1_sol_rwsim-high": [
+       0,
+       0,
+       13
+      ],
+      "claude_code-opus_5_5_rwsim-high": [
+       0,
+       0,
+       13
+      ]
+     },
      "sim": {
       "codex-gpt6_1_sol_rwsim-high": [
        0,
@@ -3813,31 +3857,53 @@
       "effort": "high"
      }
     ],
-    "groups": [
+    "columns": [
      {
       "id": "real",
-      "label": "real"
+      "label": "real",
+      "tab": "real"
      },
      {
       "id": "real-practice",
-      "label": "real-practice"
-     }
-    ],
-    "columns": [
+      "label": "real-practice",
+      "tab": "real-practice"
+     },
      {
       "id": "sim",
-      "env": "Sim",
-      "version": "sim",
-      "group": "real"
+      "label": "sim",
+      "tab": "real"
      },
      {
       "id": "sim-practice",
-      "env": "Sim",
-      "version": "sim-practice",
-      "group": "real-practice"
+      "label": "sim-practice",
+      "tab": "real-practice"
      }
     ],
     "scores": {
+     "real": {
+      "codex-gpt6_1_sol_rwsim-high": [
+       0,
+       0,
+       25
+      ],
+      "claude_code-opus_5_5_rwsim-high": [
+       0,
+       0,
+       25
+      ]
+     },
+     "real-practice": {
+      "codex-gpt6_1_sol_rwsim-high": [
+       0,
+       0,
+       25
+      ],
+      "claude_code-opus_5_5_rwsim-high": [
+       0,
+       0,
+       25
+      ]
+     },
      "sim": {
       "codex-gpt6_1_sol_rwsim-high": [
        5,
@@ -4590,31 +4656,53 @@
       "effort": "high"
      }
     ],
-    "groups": [
+    "columns": [
      {
       "id": "real",
-      "label": "real"
+      "label": "real",
+      "tab": "real"
      },
      {
       "id": "real-practice",
-      "label": "real-practice"
-     }
-    ],
-    "columns": [
+      "label": "real-practice",
+      "tab": "real-practice"
+     },
      {
       "id": "sim",
-      "env": "Sim",
-      "version": "sim",
-      "group": "real"
+      "label": "sim",
+      "tab": "real"
      },
      {
       "id": "sim-practice",
-      "env": "Sim",
-      "version": "sim-practice",
-      "group": "real-practice"
+      "label": "sim-practice",
+      "tab": "real-practice"
      }
     ],
     "scores": {
+     "real": {
+      "codex-gpt6_1_sol_rwsim-high": [
+       0,
+       0,
+       8
+      ],
+      "claude_code-opus_5_5_rwsim-high": [
+       0,
+       0,
+       8
+      ]
+     },
+     "real-practice": {
+      "codex-gpt6_1_sol_rwsim-high": [
+       0,
+       0,
+       8
+      ],
+      "claude_code-opus_5_5_rwsim-high": [
+       0,
+       0,
+       8
+      ]
+     },
      "sim": {
       "codex-gpt6_1_sol_rwsim-high": [
        2,

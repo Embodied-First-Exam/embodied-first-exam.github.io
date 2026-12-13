@@ -1976,8 +1976,8 @@ button.rw-tr:hover { background: var(--bg-2); }
 .rw-clip figcaption .lbh-v { padding: 2px 7px; font-size: 10.5px; }
 @media (max-width: 560px) { .rw-clips { grid-template-columns: minmax(0, 1fr); } }
 .rw-tt-fold { margin-top: 20px; }
-.rw-clips-fold { margin-top: 18px; }
-.rw-clips-fold > .rw-clips { margin-top: 12px; }
+.rw-clips-fold { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line); }
+.rw-clips-fold > .rw-h4 { margin-top: 18px; }
 /* real-robot task panel: the version tabs (rwVersions); the board's version groups (rwGroupRow) */
 .rw-vtabs { margin: 4px 0 4px; }
 .rw-vpane { padding-top: 4px; }
@@ -1991,3 +1991,4 @@ button.rw-tr:hover { background: var(--bg-2); }
 .rw-pt .rw-cl .rw-span { justify-content: center; font: 500 10.5px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
 .rw-pt .rw-sub span .mk { width: 18px; height: 18px; background: var(--bg-2); }
 .rw-pt .rw-sub span { text-transform: none; letter-spacing: 0; }
+.rw-note { margin-top: 24px; }

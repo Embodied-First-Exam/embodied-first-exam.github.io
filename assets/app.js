@@ -814,8 +814,8 @@ const watchable = (suite) => {
 /** A real-robot task's versions (owner, 2026-12-13): a tab each for real and real-practice (`versions`: real {dir},
  *  real-practice {dir, practice, sop}, sim / sim-practice {dir, twin}), each with its own prompt (the ## Task section,
  *  and for real-practice its Practice simulator section and the SOP's section 5), its SOP and files links, and, folded,
- *  its corresponding simulation env results: the board's columns of that group (real: Sim · sim; real-practice:
- *  Sim · sim-practice) for this task, and the clips of the official trials (`rw_videos`: {run: {column: {video,
+ *  its Results: the board's columns of that tab (`tab`; real: real and sim; real-practice: real-practice and
+ *  sim-practice) for this task, and the clips of the official trials (`rw_videos`: {run: {column: {video,
  *  poster, s}}}), loaded only when the fold-out opens. */
 // the real-robot fold-outs (owner, 2026-12-13: the details are long, so they start closed): closed in a reader's browser,
 // open in the prerendered page (drawn by a headless browser, navigator.webdriver), so the page reads in full without script
@@ -835,10 +835,10 @@ function rwVersions(t, s) {
       extra: more('The SOP’s section 5, Simulator practice', V['real-practice']?.sop) },
   ].filter((x) => x.dir);
   const results = (g) => {
-    const mine = cols.filter((c) => c.group === g);
+    const mine = cols.filter((c) => (c.tab || c.group) === g);
     if (!runs.length || !mine.length) return '';
     const clips = runs.flatMap((r) => mine.map((col) => [r, t.rw_videos?.[r.id]?.[col.id], col])).filter(([, c]) => c?.video);
-    return `<details class="rw-more rw-clips-fold"${rwOpen()}><summary>${RW_TITLE}</summary>${rwTable(runs, [], mine, (r, c) => rwVerdict(t.rw_results?.[r.id]?.[c.id]))}${clips.length ? `<div class="rw-clips">${clips.map(([r, c, col]) => `<figure class="rw-clip"><div class="media"><video data-src="${esc(c.video)}"${c.poster ? ` data-poster="${esc(c.poster)}"` : ''} controls muted playsinline preload="none"></video></div>
+    return `<details class="rw-more rw-clips-fold"${rwOpen()}><summary>${RW_TITLE}</summary>${rwTable(runs, [], mine, (r, c) => rwVerdict(t.rw_results?.[r.id]?.[c.id]))}${clips.length ? `<h4 class="rw-h4">Corresponding Simulation Env Results</h4><div class="rw-clips">${clips.map(([r, c, col]) => `<figure class="rw-clip"><div class="media"><video data-src="${esc(c.video)}"${c.poster ? ` data-poster="${esc(c.poster)}"` : ''} controls muted playsinline preload="none"></video></div>
       <figcaption>${makerMark(r.model)}<span><b>${esc(r.model)}</b> · ${esc(rwColLabel(col))} · <span class="lbh-v ${c.s === 'S' ? 'S t' : 'F'}">${c.s === 'S' ? 'success' : 'fail'}</span></span></figcaption></figure>`).join('')}</div>` : ''}</details>`;
   };
   const all = !!navigator.webdriver;   // the prerendered page shows both versions, one after the other
@@ -2296,6 +2296,10 @@ function suiteResults(el, ex, tasks, s = {}) {
   draw();
 }
 
+// a suite page's title size: a name with a long single word (RoboDynamicExam) is set smaller, so it cannot run into
+// the cover beside it
+const heroSize = (name) => { const k = Math.min(1, 11 / Math.max(...String(name).split(/\s+/).map((w) => w.length)));
+  return k < 1 ? `clamp(32px,${(5.6 * k).toFixed(2)}vw,${Math.round(76 * k)}px)` : 'clamp(40px,5.6vw,76px)'; };
 async function suitePage(ex) {
   // a real-world suite's page needs the exam's tasks first, for its tasks' simulation twins (realWorld)
   const id = Q.get('id') || document.body.dataset.suite || '';
@@ -2331,7 +2335,7 @@ async function suitePage(ex) {
     <div class="suite-hero">
       <div>
         <p class="kicker">${s.code ? `${codeMark(s)} &nbsp;` : ''}${s.example ? 'example task' : s.heldout ? 'in the private set' : s.real ? 'a real-robot suite' : 'a suite of the exam'} · ${esc(bodyLabel(ex, s))}</p>
-        <h1 style="margin:10px 0 0;font:800 clamp(40px,5.6vw,76px)/.95 var(--display);letter-spacing:-.035em">${esc(s.name)}${nameTag(s)}</h1>
+        <h1 style="margin:10px 0 0;font:800 ${heroSize(s.name)}/.95 var(--display);letter-spacing:-.035em">${esc(s.name)}${nameTag(s)}</h1>
         <p class="lead" style="margin:16px 0 0;font-size:18px;color:var(--ink-2)">${esc(s.blurb || '')}</p>
         <p class="desc">${prose(s.description || '')}</p>${s.about ? `<p class="desc">${aboutText(s.about)}</p>` : ''}
         ${suitePrompts(s.prompts)}
@@ -2345,7 +2349,7 @@ async function suitePage(ex) {
   $('#suite-tasks-count').textContent = s.heldout ? `${int(tasks.length)} task${tasks.length === 1 ? '' : 's'}`
     : tasksTests(tasks.length, s.real ? null : tasks.reduce((n, t) => n + (t.modes?.length || 0), 0));
   // the Results heading: a real-robot suite's results are its simulated twins' (owner, 2026-12-13)
-  { const h = $('#suite-results-title'); if (h) h.textContent = s.real && s.boards ? RW_TITLE : 'Results'; }
+  { const h = $('#suite-results-title'); if (h) h.textContent = 'Results'; }
   if (s.boards) rwBoards($('#suite-results'), s);   // a real-robot suite's two boards, then its note if it has one
   else if (s.results_note) resultsNote($('#suite-results'), s.results_note);
   else if (s.real) {   // a real-world suite without a note has no Results section; the sections after it move up a number
@@ -2363,18 +2367,17 @@ async function suitePage(ex) {
   });
 }
 
-/** A real-robot suite's results in its simulated twins (realworld.json `boards`; owner, 2026-12-13), under the heading
- *  "Corresponding Simulation Env Results": a table with one row per agent (`runs`) and one column per environment and
- *  version (`columns`: {id, env, version, group}, e.g. Sim · sim), the columns grouped by the version the agent meets
- *  on the real robot (`groups`: real, real-practice; later a Real · real column joins the real group); each cell is success / valid / total (`scores`:
- *  {column: {run: [success, valid, total]}}), total the suite's task count. A column is a data change: an entry in
- *  `columns` with its numbers under the same id in `scores` and in each task's `rw_results`. Then the per-task results
- *  (success, fail, or – without a result), folded (rwOpen). */
-const rwColLabel = (c) => `${c.env} · ${c.version}`;
+/** A real-robot suite's Results (realworld.json `boards`; owner, 2026-12-13): a table with one row per agent (`runs`)
+ *  and one column per version (`columns`: {id, label, tab}, in order real, real-practice, sim, sim-practice); each cell
+ *  is success / valid / total (`scores`: {column: {run: [success, valid, total]}}), total the suite's task count, so a
+ *  column without results reads 0 / 0 / total. Real-robot results fill the real columns: their numbers under the same
+ *  ids in `scores` and each task's `rw_results`. Then the per-task results (success, fail, or – without a result),
+ *  a sub-column per agent under each version, folded (rwOpen). */
+const rwColLabel = (c) => c.label || c.id;
 const rwVerdict = (c) => `<span class="lbh-c"><span class="lbh-v ${c === 'S' ? 'S t' : c === 'F' ? 'F' : 'na'}">${c === 'S' ? 'success' : c === 'F' ? 'fail' : '–'}</span></span>`;
 const rwAgent = (r) => `<span class="rw-m">${makerMark(r.model)}<span><b>${esc(r.model)}</b><small>${esc([r.harness, r.effort].filter(Boolean).join(' · '))}</small></span></span>`;
 /** The columns in group order (each group's columns together); groups: [{id, label}], a column's `group` its id. */
-const rwOrder = (groups, cols) => (groups.length ? groups.flatMap((g) => cols.filter((c) => c.group === g.id)) : cols);
+const rwOrder = (groups, cols) => (groups.length ? groups.flatMap((g) => cols.filter((c) => c.group === g.id)) : cols);   // groups: none since 2026-12-13 (flat columns)
 /** A header row of the groups over their columns (each spanning `per` grid columns per column of it). */
 const rwGroupRow = (groups, cols, per = 1) => (groups.length ? `<div class="rw-tr rw-th rw-gr"><span></span>${groups.map((g) => [g, cols.filter((c) => c.group === g.id).length]).filter(([, k]) => k)
   .map(([g, k]) => `<span class="rw-g" style="grid-column:span ${k * per}">${esc(g.label)}</span>`).join('')}</div>` : '');
@@ -2382,7 +2385,7 @@ const rwGroupRow = (groups, cols, per = 1) => (groups.length ? `<div class="rw-t
 const rwTable = (runs, groups, cols, cell, corner = 'Agent') => { cols = rwOrder(groups, cols); return `<div class="rw-tt rw-board" style="--ncol:${cols.length}">
   ${rwGroupRow(groups, cols)}<div class="rw-tr rw-th"><span>${esc(corner)}</span>${cols.map((c) => `<span>${esc(rwColLabel(c))}</span>`).join('')}</div>
   ${runs.map((r) => `<div class="rw-tr">${rwAgent(r)}${cols.map((c) => cell(r, c)).join('')}</div>`).join('')}</div>`; };
-const RW_TITLE = 'Corresponding Simulation Env Results';
+const RW_TITLE = 'Results';
 function rwBoards(el, s) {
   if (!el) return;
   const b = s.boards, runs = b.runs || [], groups = b.groups || [], cols = rwOrder(groups, b.columns || []), n = s.tasks.length;

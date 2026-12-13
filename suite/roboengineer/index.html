@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../assets/exam.css?v=d4574cb8">
+<link rel="stylesheet" href="../../assets/exam.css?v=a31446f7">
 <script>try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('exam-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
-<script type="module" src="../../assets/app.js?v=55c66e5d"></script>
+<script type="module" src="../../assets/app.js?v=b2ef8af4"></script>
 <!-- search-meta:start -->
 <link rel="canonical" href="https://www.embodied-first-exam.ai/suite/roboengineer/">
 <meta property="og:type" content="website">
@@ -47,7 +47,7 @@
   <header class="page-head" id="suite-head" data-pre><!--pre:suite-head--><div class="suite-hero">
       <div>
         <p class="kicker"><span class="code-mark" title="RoboEngineer">ENG</span> &nbsp;a suite of the exam · Diverse agile mobile robots</p>
-        <h1 style="margin:10px 0 0;font:800 clamp(40px,5.6vw,76px)/.95 var(--display);letter-spacing:-.035em">RoboEngineer<span class="name-tag" title="Built by the Embodied First Exam team and released with the exam"><i aria-hidden="true">✦</i>EFE Original</span></h1>
+        <h1 style="margin:10px 0 0;font:800 clamp(32px,5.13vw,70px)/.95 var(--display);letter-spacing:-.035em">RoboEngineer<span class="name-tag" title="Built by the Embodied First Exam team and released with the exam"><i aria-hidden="true">✦</i>EFE Original</span></h1>
         <p class="lead" style="margin:16px 0 0;font-size:18px;color:var(--ink-2)">Tests the sim-to-real engineering loop. The agent builds a controller in a public simulator, deploys it to one with hidden dynamics, and fixes it from what the deployment shows.</p>
         <p class="desc">The loop of real sim-to-real engineering, in simulation. The agent tunes a controller or trains a policy in a public simulator, deploys it to a private evaluator whose dynamics differ in hidden ways, and revises it from the noisy telemetry and camera frames that come back, over at most three deployments. The robots are quadrotors (landing on a pad, flying figure eights in wind), a racing car (tracking, drifting into a parking bay, timed laps), a Unitree Go2 (body attitude, jumps, weaving between poles) and a Unitree G1 that learns to walk over rough and stepped ground on the agent's own GPU. The chosen policy passes only if it succeeds on every episode of a held-out set on the same hidden dynamics, so tuning to the deployments it has seen is not enough.</p>
         
