@@ -865,8 +865,9 @@ function openTask(ex, t, runs) {
   if (m.video) media = `<div class="media"><video src="${esc(site(m.video))}" ${m.poster ? `poster="${esc(site(m.poster))}"` : ''} controls muted loop autoplay playsinline></video><span class="note">${esc(m.note || 'demo')}</span></div>`;
   else if (m.watch) media = `<div class="media">${m.poster ? `<img src="${esc(site(m.poster))}" alt="">` : ''}<span class="note"><a href="${esc(m.watch)}" target="_blank" rel="noopener">watch the official demo ↗</a></span></div>`;
   else if (m.poster) media = `<div class="media"><img src="${esc(site(m.poster))}" alt=""><span class="note">${esc(m.note || (m.still ? 'the scene the task starts from' : 'preview'))}</span></div>`;
-  // a real-robot task with its own real clip: its simulated twin's render as well (media_twin), loaded when played
-  const mt = t.media_twin;
+  // a real-robot task's second clip (media2: its twin's render below its real clip, or an earlier setup's clip below
+  // the render), loaded when played
+  const mt = t.media2;
   if (mt?.video) media += `<div class="media" style="margin-top:10px"><video src="${esc(site(mt.video))}"${mt.poster ? ` poster="${esc(site(mt.poster))}"` : ''} controls muted loop playsinline preload="none"></video><span class="note">${esc(mt.note || '')}</span></div>`;
   const allRuns = [...ex.runs.filter((r) => t.results?.[r.id]),
     ...(ex.unranked_runs || []).filter((r) => t.results?.[r.id]).map((r) => ({ ...r, unranked: true }))];
