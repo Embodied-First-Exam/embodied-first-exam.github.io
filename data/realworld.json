@@ -79,7 +79,17 @@
       "aspect": 2.655,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/robodojo/robodojo-arrange-largest-number-real"
+     "repo_dir": "tasks/robodojo/robodojo-arrange-largest-number-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "S",
+       "realtime-practice": "S"
+      }
+     }
     },
     {
      "id": "cover_blocks",
@@ -124,7 +134,17 @@
       "aspect": 2.66,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/robodojo/robodojo-cover-blocks-real"
+     "repo_dir": "tasks/robodojo/robodojo-cover-blocks-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "S",
+       "realtime-practice": "S"
+      }
+     }
     },
     {
      "id": "play_tic_tac_toe",
@@ -169,7 +189,17 @@
       "aspect": 2.512,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/robodojo/robodojo-play-tic-tac-toe-real"
+     "repo_dir": "tasks/robodojo/robodojo-play-tic-tac-toe-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "S",
+       "realtime-practice": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "S",
+       "realtime-practice": "S"
+      }
+     }
     },
     {
      "id": "push_t",
@@ -214,7 +244,17 @@
       "aspect": 2.653,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/robodojo/robodojo-push-t-real"
+     "repo_dir": "tasks/robodojo/robodojo-push-t-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "S",
+       "realtime-practice": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "S"
+      }
+     }
     },
     {
      "id": "stack_blocks",
@@ -251,7 +291,17 @@
       "aspect": 2.64,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/robodojo/robodojo-stack-blocks-real"
+     "repo_dir": "tasks/robodojo/robodojo-stack-blocks-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "S",
+       "realtime-practice": "S"
+      }
+     }
     },
     {
      "id": "stack_bowls",
@@ -288,7 +338,17 @@
       "aspect": 2.64,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/robodojo/robodojo-stack-bowls-real"
+     "repo_dir": "tasks/robodojo/robodojo-stack-bowls-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "S",
+       "realtime-practice": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "S",
+       "realtime-practice": "S"
+      }
+     }
     },
     {
      "id": "swap_blocks",
@@ -325,9 +385,65 @@
       "aspect": 2.653,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/robodojo/robodojo-swap-blocks-real"
+     "repo_dir": "tasks/robodojo/robodojo-swap-blocks-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "S",
+       "realtime-practice": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "S"
+      }
+     }
     }
-   ]
+   ],
+   "boards": {
+    "runs": [
+     {
+      "id": "codex-gpt6_1_sol_rwsim-high",
+      "model": "GPT-6.1 Sol",
+      "harness": "Codex",
+      "effort": "high"
+     },
+     {
+      "id": "claude_code-opus_5_5_rwsim-high",
+      "model": "Claude Opus 5.5",
+      "harness": "Claude Code",
+      "effort": "high"
+     }
+    ],
+    "modes": [
+     "realtime",
+     "realtime-practice"
+    ],
+    "scores": {
+     "realtime": {
+      "codex-gpt6_1_sol_rwsim-high": [
+       4,
+       7,
+       7
+      ],
+      "claude_code-opus_5_5_rwsim-high": [
+       5,
+       7,
+       7
+      ]
+     },
+     "realtime-practice": {
+      "codex-gpt6_1_sol_rwsim-high": [
+       7,
+       7,
+       7
+      ],
+      "claude_code-opus_5_5_rwsim-high": [
+       7,
+       7,
+       7
+      ]
+     }
+    }
+   }
   },
   {
    "id": "roboarc-real",
@@ -1036,7 +1152,17 @@
       "aspect": 2.507,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-d01-reciprocal-cup-relay-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-d01-reciprocal-cup-relay-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      }
+     }
     },
     {
      "id": "d02_strike_catch_merge",
@@ -1083,7 +1209,17 @@
       "aspect": 2.507,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-d02-strike-catch-merge-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-d02-strike-catch-merge-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "S",
+       "realtime-practice": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      }
+     }
     },
     {
      "id": "d03_cooperative_puck_course",
@@ -1130,7 +1266,17 @@
       "aspect": 2.507,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-d03-cooperative-puck-course-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-d03-cooperative-puck-course-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      }
+     }
     },
     {
      "id": "d04_shared_tray_transport_discharge",
@@ -1168,7 +1314,17 @@
       "aspect": 2.967,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-d04-shared-tray-transport-discharge-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-d04-shared-tray-transport-discharge-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "S",
+       "realtime-practice": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "S"
+      }
+     }
     },
     {
      "id": "d05_moving_ramp_relay",
@@ -1215,7 +1371,17 @@
       "aspect": 2.507,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-d05-moving-ramp-relay-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-d05-moving-ramp-relay-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      }
+     }
     },
     {
      "id": "d06_moving_bank_relay",
@@ -1262,7 +1428,17 @@
       "aspect": 2.507,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-d06-moving-bank-relay-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-d06-moving-bank-relay-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      }
+     }
     },
     {
      "id": "d07_spring_gate_switchyard",
@@ -1309,7 +1485,17 @@
       "aspect": 2.507,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-d07-spring-gate-switchyard-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-d07-spring-gate-switchyard-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      }
+     }
     },
     {
      "id": "d08_pendulum_energy_relay",
@@ -1356,7 +1542,17 @@
       "aspect": 3.232,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-d08-pendulum-energy-relay-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-d08-pendulum-energy-relay-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "S",
+       "realtime-practice": "S"
+      }
+     }
     },
     {
      "id": "d09_lever_launch_catch_reload",
@@ -1403,7 +1599,17 @@
       "aspect": 2.925,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-d09-lever-launch-catch-reload-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-d09-lever-launch-catch-reload-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      }
+     }
     },
     {
      "id": "d10_moving_grasp_handover",
@@ -1450,7 +1656,17 @@
       "aspect": 2.65,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-d10-moving-grasp-handover-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-d10-moving-grasp-handover-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "S"
+      }
+     }
     },
     {
      "id": "d11_moving_fixture_unlock",
@@ -1497,7 +1713,17 @@
       "aspect": 2.825,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-d11-moving-fixture-unlock-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-d11-moving-fixture-unlock-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      }
+     }
     },
     {
      "id": "d12_reciprocal_sliding_transfer",
@@ -1544,7 +1770,17 @@
       "aspect": 2.825,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-d12-reciprocal-sliding-transfer-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-d12-reciprocal-sliding-transfer-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      }
+     }
     },
     {
      "id": "d13_supported_cube_flip_relay",
@@ -1591,7 +1827,17 @@
       "aspect": 2.825,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-d13-supported-cube-flip-relay-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-d13-supported-cube-flip-relay-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "S"
+      }
+     }
     },
     {
      "id": "s01_cup_route_delivery",
@@ -1638,7 +1884,17 @@
       "aspect": 2.21,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-s01-cup-route-delivery-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-s01-cup-route-delivery-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      }
+     }
     },
     {
      "id": "s02_plate_catch_transport_release",
@@ -1685,7 +1941,17 @@
       "aspect": 2.227,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-s02-plate-catch-transport-release-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-s02-plate-catch-transport-release-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "S",
+       "realtime-practice": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "S",
+       "realtime-practice": "S"
+      }
+     }
     },
     {
      "id": "s03_clear_gate_hockey",
@@ -1732,7 +1998,17 @@
       "aspect": 2.55,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-s03-clear-gate-hockey-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-s03-clear-gate-hockey-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      }
+     }
     },
     {
      "id": "s04_impact_release_relay",
@@ -1779,7 +2055,17 @@
       "aspect": 2.478,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-s04-impact-release-relay-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-s04-impact-release-relay-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      }
+     }
     },
     {
      "id": "s05_sliding_receive_align_deliver",
@@ -1826,7 +2112,17 @@
       "aspect": 2.842,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-s05-sliding-receive-align-deliver-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-s05-sliding-receive-align-deliver-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "S"
+      }
+     }
     },
     {
      "id": "s06_cube_flip_route_recover",
@@ -1873,7 +2169,17 @@
       "aspect": 2.483,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-s06-cube-flip-route-recover-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-s06-cube-flip-route-recover-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      }
+     }
     },
     {
      "id": "s07_conveyor_load_brake_unload",
@@ -1920,7 +2226,17 @@
       "aspect": 2.633,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-s07-conveyor-load-brake-unload-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-s07-conveyor-load-brake-unload-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "S",
+       "realtime-practice": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "S",
+       "realtime-practice": "S"
+      }
+     }
     },
     {
      "id": "s08_load_switch_recover",
@@ -1967,7 +2283,17 @@
       "aspect": 2.057,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-s08-load-switch-recover-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-s08-load-switch-recover-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "S",
+       "realtime-practice": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "S"
+      }
+     }
     },
     {
      "id": "s09_toss_recatch_delivery",
@@ -2014,7 +2340,17 @@
       "aspect": 2.425,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-s09-toss-recatch-delivery-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-s09-toss-recatch-delivery-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "S"
+      }
+     }
     },
     {
      "id": "s10_swinging_load_transit_dock",
@@ -2052,7 +2388,17 @@
       "aspect": 2.74,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-s10-swinging-load-transit-dock-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-s10-swinging-load-transit-dock-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "S"
+      }
+     }
     },
     {
      "id": "s11_cylinder_rescue_route_deliver",
@@ -2099,7 +2445,17 @@
       "aspect": 2.408,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-s11-cylinder-rescue-route-deliver-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-s11-cylinder-rescue-route-deliver-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "S"
+      }
+     }
     },
     {
      "id": "s12_moving_bridge_puck_relay",
@@ -2146,9 +2502,65 @@
       "aspect": 3.098,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/pandadyn/pandadyn-s12-moving-bridge-puck-relay-real"
+     "repo_dir": "tasks/pandadyn/pandadyn-s12-moving-bridge-puck-relay-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "S"
+      }
+     }
     }
-   ]
+   ],
+   "boards": {
+    "runs": [
+     {
+      "id": "codex-gpt6_1_sol_rwsim-high",
+      "model": "GPT-6.1 Sol",
+      "harness": "Codex",
+      "effort": "high"
+     },
+     {
+      "id": "claude_code-opus_5_5_rwsim-high",
+      "model": "Claude Opus 5.5",
+      "harness": "Claude Code",
+      "effort": "high"
+     }
+    ],
+    "modes": [
+     "realtime",
+     "realtime-practice"
+    ],
+    "scores": {
+     "realtime": {
+      "codex-gpt6_1_sol_rwsim-high": [
+       5,
+       25,
+       25
+      ],
+      "claude_code-opus_5_5_rwsim-high": [
+       3,
+       25,
+       25
+      ]
+     },
+     "realtime-practice": {
+      "codex-gpt6_1_sol_rwsim-high": [
+       13,
+       25,
+       25
+      ],
+      "claude_code-opus_5_5_rwsim-high": [
+       12,
+       25,
+       25
+      ]
+     }
+    }
+   }
   },
   {
    "id": "robopaint-real",
@@ -2214,7 +2626,17 @@
       "aspect": 2.56,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/robopaint/robopaint-caoshu-wen-real"
+     "repo_dir": "tasks/robopaint/robopaint-caoshu-wen-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      }
+     }
     },
     {
      "id": "caoshu_zhen",
@@ -2247,7 +2669,17 @@
       "aspect": 2.56,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/robopaint/robopaint-caoshu-zhen-real"
+     "repo_dir": "tasks/robopaint/robopaint-caoshu-zhen-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      }
+     }
     },
     {
      "id": "enso_taido",
@@ -2280,7 +2712,17 @@
       "aspect": 2.56,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/robopaint/robopaint-enso-taido-real"
+     "repo_dir": "tasks/robopaint/robopaint-enso-taido-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      }
+     }
     },
     {
      "id": "kaishu_yong",
@@ -2318,7 +2760,17 @@
       "aspect": 2.56,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/robopaint/robopaint-kaishu-yong-real"
+     "repo_dir": "tasks/robopaint/robopaint-kaishu-yong-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "S",
+       "realtime-practice": "S"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      }
+     }
     },
     {
      "id": "xingshu_feng",
@@ -2351,7 +2803,17 @@
       "aspect": 2.56,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/robopaint/robopaint-xingshu-feng-real"
+     "repo_dir": "tasks/robopaint/robopaint-xingshu-feng-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "S",
+       "realtime-practice": "F"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      }
+     }
     },
     {
      "id": "xingshu_he",
@@ -2384,7 +2846,17 @@
       "aspect": 2.56,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/robopaint/robopaint-xingshu-he-real"
+     "repo_dir": "tasks/robopaint/robopaint-xingshu-he-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      }
+     }
     },
     {
      "id": "xingshu_nian",
@@ -2417,7 +2889,17 @@
       "aspect": 2.56,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/robopaint/robopaint-xingshu-nian-real"
+     "repo_dir": "tasks/robopaint/robopaint-xingshu-nian-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      }
+     }
     },
     {
      "id": "xingshu_shan",
@@ -2450,9 +2932,65 @@
       "aspect": 2.56,
       "note": "From the task's SOP: the layout seen from above · the same scene in simulation"
      },
-     "repo_dir": "tasks/robopaint/robopaint-xingshu-shan-real"
+     "repo_dir": "tasks/robopaint/robopaint-xingshu-shan-real",
+     "rw_results": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": "F",
+       "realtime-practice": "F"
+      }
+     }
     }
-   ]
+   ],
+   "boards": {
+    "runs": [
+     {
+      "id": "codex-gpt6_1_sol_rwsim-high",
+      "model": "GPT-6.1 Sol",
+      "harness": "Codex",
+      "effort": "high"
+     },
+     {
+      "id": "claude_code-opus_5_5_rwsim-high",
+      "model": "Claude Opus 5.5",
+      "harness": "Claude Code",
+      "effort": "high"
+     }
+    ],
+    "modes": [
+     "realtime",
+     "realtime-practice"
+    ],
+    "scores": {
+     "realtime": {
+      "codex-gpt6_1_sol_rwsim-high": [
+       2,
+       8,
+       8
+      ],
+      "claude_code-opus_5_5_rwsim-high": [
+       0,
+       8,
+       8
+      ]
+     },
+     "realtime-practice": {
+      "codex-gpt6_1_sol_rwsim-high": [
+       2,
+       8,
+       8
+      ],
+      "claude_code-opus_5_5_rwsim-high": [
+       0,
+       8,
+       8
+      ]
+     }
+    }
+   }
   }
  ]
 }
