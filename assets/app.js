@@ -814,17 +814,17 @@ const watchable = (suite) => {
  *  practice (`modes` real, real-practice): one line says so, with the practice rule, and the prompt's practice-simulator
  *  section and the SOP's section for it fold out below. Where the suite shows its boards, the clips of its simulated
  *  twin's official trials (`rw_videos`: {run: {realtime, realtime-practice: {video, poster, s}}}), one per agent and
- *  board, labelled with the agent, the board and the verdict; they load only when played. The practice texts name the
- *  twin by the board's name (the realworld repo's alias table maps it to the exam's -realtime-sim directory). */
+ *  board, labelled with the agent, the board and the verdict; they load only when played. The practice texts are the
+ *  task's -real-practice folder's (`versions['real-practice'].dir`): its prompt's practice section and its SOP's section 5. */
 const RW_BOARD_LABEL = { realtime: 'Realtime', 'realtime-practice': 'Realtime-practice' };
-const rwPractice = (text) => String(text || '').replace(/-realtime-sim\b/g, '-realtime-practice');
 const rwCell = (c) => `<span class="lbh-c"><span class="lbh-v ${c === 'S' ? 'S t' : c ? esc(c) : 'na'}">${c ? stateWord(c) : '–'}</span></span>`;
 function rwVersions(t, s) {
-  const P = t.versions?.['realtime-practice'] || {}, runs = s.boards?.runs || [];
-  const more = (title, text) => (text ? `<details class="rw-more"><summary>${esc(title)}</summary><div class="rw-box">${taskText(rwPractice(text))}</div></details>` : '');
+  const P = t.versions?.['realtime-practice'] || {}, runs = s.boards?.runs || [], pd = t.versions?.['real-practice']?.dir;
+  const rp = pd ? `<a class="link" href="${RW_REPO}/tree/main/${esc(pd)}" target="_blank" rel="noopener">real-practice</a>` : 'real-practice';
+  const more = (title, text) => (text ? `<details class="rw-more"><summary>${esc(title)}</summary><div class="rw-box">${taskText(text)}</div></details>` : '');
   const clips = runs.flatMap((r) => Object.keys(RW_BOARD_LABEL).map((m) => [r, m, t.rw_videos?.[r.id]?.[m]])).filter(([, , c]) => c?.video);
-  return `<h3>Versions</h3><p class="sentence setup" style="margin:0 0 8px">The task runs on the real robot without or with simulator practice (real, real-practice). With practice, the agent may first try the task on a simulated copy for as long as it likes within its time limit; the copy is perturbed, pausable and never graded, and it closes at the agent’s first live command.</p>
-    ${more('What the prompt adds for practice (Practice simulator)', P.practice)}${more('The SOP’s section 5, With simulator access', P.sop)}
+  return `<h3>Versions</h3><p class="sentence setup" style="margin:0 0 8px">The task runs on the real robot without or with simulator practice (real, ${rp}). With practice, the agent may first try the task on a simulated copy for as long as it likes within its time limit; the copy is perturbed, pausable and never graded, and it closes at the agent’s first live command.</p>
+    ${more('Real-practice: the prompt’s Practice simulator section', P.practice)}${more('Real-practice: the SOP’s section 5, Simulator practice', P.sop)}
     ${clips.length ? `<h3>Agents on the simulated twin</h3><div class="rw-clips">${clips.map(([r, m, c]) => `<figure class="rw-clip"><div class="media"><video src="${esc(c.video)}"${c.poster ? ` poster="${esc(c.poster)}"` : ''} controls muted playsinline preload="none"></video></div>
       <figcaption>${makerMark(r.model)}<span><b>${esc(r.model)}</b> · ${RW_BOARD_LABEL[m]} · <span class="lbh-v ${c.s === 'S' ? 'S t' : 'F'}">${c.s === 'S' ? 'success' : 'fail'}</span></span></figcaption></figure>`).join('')}</div>` : ''}`;
 }
@@ -880,7 +880,7 @@ function openTask(ex, t, runs) {
     ${t.versions ? rwVersions(t, s) : ''}
     <h3>About the task</h3><table class="facts-table"><tbody>${facts.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>
     <div id="drawer-related"></div>
-    <div class="link-list" id="drawer-links"><a class="btn small" href="${exam('suite/')}${s.id}/">More from ${esc(s.name)} <span class="arr">→</span></a>${t.repo_dir ? `<a class="btn small" href="${RW_REPO}/blob/main/${esc(t.repo_dir)}/SOP.md" target="_blank" rel="noopener">SOP <span class="arr">↗</span></a><a class="btn small" href="${RW_REPO}/tree/main/${esc(t.repo_dir)}" target="_blank" rel="noopener">Task files on GitHub <span class="arr">↗</span></a>` : ''}</div>`;
+    <div class="link-list" id="drawer-links"><a class="btn small" href="${exam('suite/')}${s.id}/">More from ${esc(s.name)} <span class="arr">→</span></a>${t.repo_dir ? `<a class="btn small" href="${RW_REPO}/blob/main/${esc(t.repo_dir)}/SOP.md" target="_blank" rel="noopener">SOP <span class="arr">↗</span></a><a class="btn small" href="${RW_REPO}/tree/main/${esc(t.repo_dir)}" target="_blank" rel="noopener">Task files on GitHub <span class="arr">↗</span></a>` : ''}${t.versions?.['real-practice']?.dir ? `<a class="btn small" href="${RW_REPO}/tree/main/${esc(t.versions['real-practice'].dir)}" target="_blank" rel="noopener">Real-practice files <span class="arr">↗</span></a>` : ''}</div>`;
   // the runs to watch: this suite's runs index, fetched when the drawer opens; a placeholder holds the place meanwhile
   const key = `${t.suite}/${t.id}`;
   watchable(t.suite).then((m) => {
