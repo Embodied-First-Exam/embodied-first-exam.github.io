@@ -817,16 +817,24 @@ const watchable = (suite) => {
  *  board, labelled with the agent, the board and the verdict; they load only when played. The practice texts are the
  *  task's -real-practice folder's (`versions['real-practice'].dir`): its prompt's practice section and its SOP's section 5. */
 const RW_BOARD_LABEL = { realtime: 'Realtime', 'realtime-practice': 'Realtime-practice' };
+// the real-robot fold-outs (owner, 2026-12-13: the details are long, so they start closed): closed in a reader's browser,
+// open in the prerendered page (drawn by a headless browser, navigator.webdriver), so the page reads in full without script
+const rwOpen = () => (navigator.webdriver ? ' open' : '');
+// a clip's video and poster are fetched only once its fold-out opens (data-src, data-poster)
+document.addEventListener('toggle', (e) => {
+  if (!e.target.matches?.('details.rw-clips-fold') || !e.target.open) return;
+  $$('video[data-src]', e.target).forEach((v) => { if (v.dataset.poster) v.poster = v.dataset.poster; v.src = v.dataset.src; v.removeAttribute('data-src'); });
+}, true);
 const rwCell = (c) => `<span class="lbh-c"><span class="lbh-v ${c === 'S' ? 'S t' : c ? esc(c) : 'na'}">${c ? stateWord(c) : '–'}</span></span>`;
 function rwVersions(t, s) {
   const P = t.versions?.['realtime-practice'] || {}, runs = s.boards?.runs || [], pd = t.versions?.['real-practice']?.dir;
   const rp = pd ? `<a class="link" href="${RW_REPO}/tree/main/${esc(pd)}" target="_blank" rel="noopener">real-practice</a>` : 'real-practice';
-  const more = (title, text) => (text ? `<details class="rw-more"><summary>${esc(title)}</summary><div class="rw-box">${taskText(text)}</div></details>` : '');
+  const more = (title, text) => (text ? `<details class="rw-more"${rwOpen()}><summary>${esc(title)}</summary><div class="rw-box">${taskText(text)}</div></details>` : '');
   const clips = runs.flatMap((r) => Object.keys(RW_BOARD_LABEL).map((m) => [r, m, t.rw_videos?.[r.id]?.[m]])).filter(([, , c]) => c?.video);
   return `<h3>Versions</h3><p class="sentence setup" style="margin:0 0 8px">The task runs on the real robot without or with simulator practice (real, ${rp}). With practice, the agent may first try the task on a simulated copy for as long as it likes within its time limit; the copy is perturbed, pausable and never graded, and it closes at the agent’s first live command.</p>
     ${more('Real-practice: the prompt’s Practice simulator section', P.practice)}${more('Real-practice: the SOP’s section 5, Simulator practice', P.sop)}
-    ${clips.length ? `<h3>Agents on the simulated twin</h3><div class="rw-clips">${clips.map(([r, m, c]) => `<figure class="rw-clip"><div class="media"><video src="${esc(c.video)}"${c.poster ? ` poster="${esc(c.poster)}"` : ''} controls muted playsinline preload="none"></video></div>
-      <figcaption>${makerMark(r.model)}<span><b>${esc(r.model)}</b> · ${RW_BOARD_LABEL[m]} · <span class="lbh-v ${c.s === 'S' ? 'S t' : 'F'}">${c.s === 'S' ? 'success' : 'fail'}</span></span></figcaption></figure>`).join('')}</div>` : ''}`;
+    ${clips.length ? `<details class="rw-more rw-clips-fold"${rwOpen()}><summary>Agents on the simulated twin (${clips.length} clip${clips.length === 1 ? '' : 's'})</summary><div class="rw-clips">${clips.map(([r, m, c]) => `<figure class="rw-clip"><div class="media"><video data-src="${esc(c.video)}"${c.poster ? ` data-poster="${esc(c.poster)}"` : ''} controls muted playsinline preload="none"></video></div>
+      <figcaption>${makerMark(r.model)}<span><b>${esc(r.model)}</b> · ${RW_BOARD_LABEL[m]} · <span class="lbh-v ${c.s === 'S' ? 'S t' : 'F'}">${c.s === 'S' ? 'success' : 'fail'}</span></span></figcaption></figure>`).join('')}</div></details>` : ''}`;
 }
 
 function openTask(ex, t, runs) {
@@ -2358,8 +2366,8 @@ function rwBoards(el, s) {
   el.innerHTML = `<p class="sr-read">We ran ${runs.length === 2 ? 'two agents' : `${runs.length} agents`} on the simulated twin of every task, in its realtime and realtime-practice versions: the same scene on simulated I2RT YAM arms, with a clock that keeps running while the agent thinks.</p>
     ${modes.map(board).join('')}
     <p class="sr-read">Each share is solved / tasks with a valid result. Coverage: ${valid === n ? `every agent has a valid result on all ${int(n)} tasks in both versions` : `${int(valid)} of ${int(n)} tasks`}.</p>
-    <div class="lbh-sec" style="margin-top:22px"><b>Task by task</b><span>Each task’s result in both versions</span></div>
-    <div class="rw-tt" style="--nrun:${runs.length};--nmode:${modes.length}">${head}${rows}</div>
+    <details class="rw-more rw-tt-fold"${rwOpen()}><summary>Per-task results (${int(n)} task${n === 1 ? '' : 's'})</summary>
+    <div class="rw-tt" style="--nrun:${runs.length};--nmode:${modes.length}">${head}${rows}</div></details>
     ${s.results_note ? `<div class="rw-note">${resultsNoteHTML(s.results_note)}</div>` : ''}`;
 }
 

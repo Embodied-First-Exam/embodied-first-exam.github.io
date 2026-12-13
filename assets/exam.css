@@ -1965,3 +1965,6 @@ button.rw-tr:hover { background: var(--bg-2); }
 .rw-clip figcaption .mk { width: 20px; height: 20px; flex: none; background: var(--bg-2); }
 .rw-clip figcaption .lbh-v { padding: 2px 7px; font-size: 10.5px; }
 @media (max-width: 560px) { .rw-clips { grid-template-columns: minmax(0, 1fr); } }
+.rw-tt-fold { margin-top: 20px; }
+.rw-clips-fold { margin-top: 18px; }
+.rw-clips-fold > .rw-clips { margin-top: 12px; }
