@@ -3269,8 +3269,7 @@
        "sim-practice": "F"
       },
       "claude_code-opus_5_5_rwsim-high": {
-       "sim": "F",
-       "sim-practice": "S"
+       "sim": "F"
       }
      },
      "rw_videos": {
@@ -3291,11 +3290,6 @@
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/c4/c4d7df296a54ef7f53c53d9cefae1f0a.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/bd/bd824ba476878ad4aea7119ed6f259b2.jpg",
         "s": "F"
-       },
-       "sim-practice": {
-        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/46/4693a3937893e9fe37be704da4212b1c.mp4",
-        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/4b/4b06b37216dd1bb98cf2698d177909bd.jpg",
-        "s": "S"
        }
       }
      }
@@ -3574,8 +3568,8 @@
        25
       ],
       "claude_code-opus_5_5_rwsim-high": [
-       12,
-       25,
+       11,
+       24,
        25
       ]
      }
