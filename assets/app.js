@@ -115,8 +115,9 @@ async function realWorld(ex, sims = []) {
     const tw = t.twin && sim.get(t.twin.task)?.media, sop = t.sop || {};
     if (t.media?.video) return { ...t.media, card: t.media.cover?.poster || t.media.poster };
     // twin_poster: a frame of the twin's video to show before it plays, when the twin's own picture is not the scene
-    if (tw?.video) return { poster: t.twin_poster || tw.poster, video: tw.video, aspect: tw.aspect, motion: true, sim: true, card: t.twin_poster || tw.poster,
-      note: t.versions ? `the same task in simulation, on another robot (${t.twin.title || t.twin.task})` : `the simulation twin, ${t.twin.title || t.twin.task}, in simulation` };
+    // (a real-robot task with versions has its own render of its twin on its own robot as media: never another robot's)
+    if (tw?.video && !t.versions) return { poster: t.twin_poster || tw.poster, video: tw.video, aspect: tw.aspect, motion: true, sim: true, card: t.twin_poster || tw.poster,
+      note: `the simulation twin, ${t.twin.title || t.twin.task}, in simulation` };
     return sop.poster ? { poster: sop.poster, card: sop.card, aspect: sop.aspect, note: sop.note, sop: true } : t.media;
   };
   const list = [...(d.suites || []), ...(h.suites || []).map((s) => ({ ...s, heldout: true }))].filter((s) => s?.id && !ex._suites[s.id]).map((s) => {
@@ -864,6 +865,9 @@ function openTask(ex, t, runs) {
   if (m.video) media = `<div class="media"><video src="${esc(site(m.video))}" ${m.poster ? `poster="${esc(site(m.poster))}"` : ''} controls muted loop autoplay playsinline></video><span class="note">${esc(m.note || 'demo')}</span></div>`;
   else if (m.watch) media = `<div class="media">${m.poster ? `<img src="${esc(site(m.poster))}" alt="">` : ''}<span class="note"><a href="${esc(m.watch)}" target="_blank" rel="noopener">watch the official demo ↗</a></span></div>`;
   else if (m.poster) media = `<div class="media"><img src="${esc(site(m.poster))}" alt=""><span class="note">${esc(m.note || (m.still ? 'the scene the task starts from' : 'preview'))}</span></div>`;
+  // a real-robot task with its own real clip: its simulated twin's render as well (media_twin), loaded when played
+  const mt = t.media_twin;
+  if (mt?.video) media += `<div class="media" style="margin-top:10px"><video src="${esc(site(mt.video))}"${mt.poster ? ` poster="${esc(site(mt.poster))}"` : ''} controls muted loop playsinline preload="none"></video><span class="note">${esc(mt.note || '')}</span></div>`;
   const allRuns = [...ex.runs.filter((r) => t.results?.[r.id]),
     ...(ex.unranked_runs || []).filter((r) => t.results?.[r.id]).map((r) => ({ ...r, unranked: true }))];
   // one row per model, as the ranked rows: its maker's mark, then each mode's verdict, standard in ink, privileged grey hatched
