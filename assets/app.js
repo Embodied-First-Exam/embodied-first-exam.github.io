@@ -840,7 +840,9 @@ function rwVersions(t, s) {
     if (!runs.length || !parts.length) return '';
     return `<details class="rw-more rw-clips-fold"${rwOpen()}><summary>${RW_TITLE}</summary>${parts.map(([tb, mine]) => {
       const clips = runs.flatMap((r) => mine.map((col) => [r, t.rw_videos?.[r.id]?.[col.id], col])).filter(([, c]) => c?.video);
-      return `${tb.title ? `<h4 class="rw-h4">${esc(tb.title)}</h4>` : ''}${rwTable(runs, [], mine, (r, c) => rwVerdict(t.rw_results?.[r.id]?.[c.id]))}${clips.length ? `<h4 class="rw-h4">Corresponding Simulation Env Results</h4><div class="rw-clips">${clips.map(([r, c, col]) => `<figure class="rw-clip"><div class="media"><video data-src="${esc(c.video)}"${c.poster ? ` data-poster="${esc(c.poster)}"` : ''} controls muted playsinline preload="none"></video></div>
+      // an agent only where it has a valid trial on this task's version (owner, 2026-12-13)
+      const seen = runs.filter((r) => mine.some((c) => t.rw_results?.[r.id]?.[c.id]));
+      return `${tb.title ? `<h4 class="rw-h4">${esc(tb.title)}</h4>` : ''}${rwTable(seen, [], mine, (r, c) => rwVerdict(t.rw_results?.[r.id]?.[c.id]))}${clips.length ? `<h4 class="rw-h4">Corresponding Simulation Env Results</h4><div class="rw-clips">${clips.map(([r, c, col]) => `<figure class="rw-clip"><div class="media"><video data-src="${esc(c.video)}"${c.poster ? ` data-poster="${esc(c.poster)}"` : ''} controls muted playsinline preload="none"></video></div>
       <figcaption>${makerMark(r.model)}<span><b>${esc(r.model)}</b> · ${esc(rwColLabel(col))} · <span class="lbh-v ${c.s === 'S' ? 'S t' : 'F'}">${c.s === 'S' ? 'success' : 'fail'}</span></span></figcaption></figure>`).join('')}</div>` : ''}`; }).join('')}</details>`;
   };
   const all = !!navigator.webdriver;   // the prerendered page shows both versions, one after the other
@@ -2393,7 +2395,11 @@ function rwBoards(el, s) {
   const num = (r, c) => { const v = b.scores?.[c.id]?.[r.id] || [0, 0, n]; return `<span class="rw-n"><b>${int(v[0])}</b> / ${int(v[1])} / ${int(v[2])}</span>`; };
   const short = (r) => esc(r.model.replace(/^Claude /, ''));
   // one table per entry of `tables` (Sim Results, then Real Results), each with its own per-task fold-out
+  // an agent's row only where it has a valid result in one of the table's columns (owner, 2026-12-13); a table without
+  // one keeps its heading and column header, and has no per-task fold-out
   const table = (tc) => {
+    const runs = b.runs.filter((r) => tc.some((c) => (b.scores?.[c.id]?.[r.id]?.[1] || 0) > 0));
+    if (!runs.length) return rwTable([], [], tc, num, 'Agent · success / valid / total');
     const head = `<div class="rw-tr rw-th rw-cl"><span></span>${tc.map((c) => `<span class="rw-span" style="grid-column:span ${runs.length}">${esc(rwColLabel(c))}</span>`).join('')}</div>
       <div class="rw-tr rw-th rw-sub"><span>Task</span>${tc.map(() => runs.map((r) => `<span>${makerMark(r.model)}${short(r)}</span>`).join('')).join('')}</div>`;
     const rows = s.tasks.map((t) => `<button type="button" class="rw-tr" data-task="${esc(t.suite)}/${esc(t.id)}"><span class="rw-t">${t.code ? `<em>${esc(t.code)}</em> ` : ''}${esc(t.title)}</span>${tc.map((c) => runs.map((r) => rwVerdict(t.rw_results?.[r.id]?.[c.id])).join('')).join('')}</button>`).join('');
