@@ -1992,3 +1992,6 @@ button.rw-tr:hover { background: var(--bg-2); }
 .rw-pt .rw-sub span .mk { width: 18px; height: 18px; background: var(--bg-2); }
 .rw-pt .rw-sub span { text-transform: none; letter-spacing: 0; }
 .rw-note { margin-top: 24px; }
+/* the real-robot suite's two stacked results tables (rwBoards) */
+.rw-part + .rw-part { margin-top: 36px; }
+.rw-part-h { margin: 0 0 6px; font-size: 17px; font-weight: 600; color: var(--ink); }

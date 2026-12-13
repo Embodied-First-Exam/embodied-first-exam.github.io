@@ -826,7 +826,7 @@ document.addEventListener('toggle', (e) => {
   $$('video[data-src]', e.target).forEach((v) => { if (v.dataset.poster) v.poster = v.dataset.poster; v.src = v.dataset.src; v.removeAttribute('data-src'); });
 }, true);
 function rwVersions(t, s) {
-  const V = t.versions || {}, B = s.boards || {}, runs = B.runs || [], groups = B.groups || [], cols = B.columns || [];
+  const V = t.versions || {}, B = s.boards || {}, runs = B.runs || [];
   const gh = (dir, file) => (dir ? `${RW_REPO}/${file ? 'blob' : 'tree'}/main/${esc(dir)}${file ? `/${file}` : ''}` : '');
   const more = (title, text) => (text ? `<details class="rw-more"${rwOpen()}><summary>${esc(title)}</summary><div class="rw-box">${taskText(text)}</div></details>` : '');
   const tabs = [
@@ -834,12 +834,14 @@ function rwVersions(t, s) {
     { id: 'real-practice', dir: V['real-practice']?.dir, prompt: `${taskText(t.setup || '')}${V['real-practice']?.practice ? `<h4 class="rw-h4">Practice simulator</h4>${taskText(V['real-practice'].practice)}` : ''}`,
       extra: more('The SOP’s section 5, Simulator practice', V['real-practice']?.sop) },
   ].filter((x) => x.dir);
+  // a tab's Results: its column of each table (Sim, then Real), the sim agents' clips in the Sim part
   const results = (g) => {
-    const mine = cols.filter((c) => (c.tab || c.group) === g);
-    if (!runs.length || !mine.length) return '';
-    const clips = runs.flatMap((r) => mine.map((col) => [r, t.rw_videos?.[r.id]?.[col.id], col])).filter(([, c]) => c?.video);
-    return `<details class="rw-more rw-clips-fold"${rwOpen()}><summary>${RW_TITLE}</summary>${rwTable(runs, [], mine, (r, c) => rwVerdict(t.rw_results?.[r.id]?.[c.id]))}${clips.length ? `<h4 class="rw-h4">Corresponding Simulation Env Results</h4><div class="rw-clips">${clips.map(([r, c, col]) => `<figure class="rw-clip"><div class="media"><video data-src="${esc(c.video)}"${c.poster ? ` data-poster="${esc(c.poster)}"` : ''} controls muted playsinline preload="none"></video></div>
-      <figcaption>${makerMark(r.model)}<span><b>${esc(r.model)}</b> · ${esc(rwColLabel(col))} · <span class="lbh-v ${c.s === 'S' ? 'S t' : 'F'}">${c.s === 'S' ? 'success' : 'fail'}</span></span></figcaption></figure>`).join('')}</div>` : ''}</details>`;
+    const parts = rwTables(B, (c) => (c.tab || c.group) === g);
+    if (!runs.length || !parts.length) return '';
+    return `<details class="rw-more rw-clips-fold"${rwOpen()}><summary>${RW_TITLE}</summary>${parts.map(([tb, mine]) => {
+      const clips = runs.flatMap((r) => mine.map((col) => [r, t.rw_videos?.[r.id]?.[col.id], col])).filter(([, c]) => c?.video);
+      return `${tb.title ? `<h4 class="rw-h4">${esc(tb.title)}</h4>` : ''}${rwTable(runs, [], mine, (r, c) => rwVerdict(t.rw_results?.[r.id]?.[c.id]))}${clips.length ? `<h4 class="rw-h4">Corresponding Simulation Env Results</h4><div class="rw-clips">${clips.map(([r, c, col]) => `<figure class="rw-clip"><div class="media"><video data-src="${esc(c.video)}"${c.poster ? ` data-poster="${esc(c.poster)}"` : ''} controls muted playsinline preload="none"></video></div>
+      <figcaption>${makerMark(r.model)}<span><b>${esc(r.model)}</b> · ${esc(rwColLabel(col))} · <span class="lbh-v ${c.s === 'S' ? 'S t' : 'F'}">${c.s === 'S' ? 'success' : 'fail'}</span></span></figcaption></figure>`).join('')}</div>` : ''}`; }).join('')}</details>`;
   };
   const all = !!navigator.webdriver;   // the prerendered page shows both versions, one after the other
   return `<h3>Versions</h3><p class="sentence setup" style="margin:0 0 10px">real: the agent drives the robot; real-practice: it may first practise on a perturbed simulated copy before the live episode.</p>
@@ -2372,35 +2374,39 @@ async function suitePage(ex) {
  *  is success / valid / total (`scores`: {column: {run: [success, valid, total]}}), total the suite's task count, so a
  *  column without results reads 0 / 0 / total. Real-robot results fill the real columns: their numbers under the same
  *  ids in `scores` and each task's `rw_results`. Then the per-task results (success, fail, or – without a result),
- *  a sub-column per agent under each version, folded (rwOpen). */
+ *  a sub-column per agent under each version, folded (rwOpen). Two stacked tables (`tables`: {id, title}, a column's
+ *  `table` its id; owner, 2026-12-13): Sim Results (sim, sim-practice), then Real Results (real, real-practice). */
 const rwColLabel = (c) => c.label || c.id;
 const rwVerdict = (c) => `<span class="lbh-c"><span class="lbh-v ${c === 'S' ? 'S t' : c === 'F' ? 'F' : 'na'}">${c === 'S' ? 'success' : c === 'F' ? 'fail' : '–'}</span></span>`;
 const rwAgent = (r) => `<span class="rw-m">${makerMark(r.model)}<span><b>${esc(r.model)}</b><small>${esc([r.harness, r.effort].filter(Boolean).join(' · '))}</small></span></span>`;
-/** The columns in group order (each group's columns together); groups: [{id, label}], a column's `group` its id. */
-const rwOrder = (groups, cols) => (groups.length ? groups.flatMap((g) => cols.filter((c) => c.group === g.id)) : cols);   // groups: none since 2026-12-13 (flat columns)
-/** A header row of the groups over their columns (each spanning `per` grid columns per column of it). */
-const rwGroupRow = (groups, cols, per = 1) => (groups.length ? `<div class="rw-tr rw-th rw-gr"><span></span>${groups.map((g) => [g, cols.filter((c) => c.group === g.id).length]).filter(([, k]) => k)
-  .map(([g, k]) => `<span class="rw-g" style="grid-column:span ${k * per}">${esc(g.label)}</span>`).join('')}</div>` : '');
-/** The agents × columns table, the columns grouped by version: cell(run, column) gives each cell's HTML. */
-const rwTable = (runs, groups, cols, cell, corner = 'Agent') => { cols = rwOrder(groups, cols); return `<div class="rw-tt rw-board" style="--ncol:${cols.length}">
-  ${rwGroupRow(groups, cols)}<div class="rw-tr rw-th"><span>${esc(corner)}</span>${cols.map((c) => `<span>${esc(rwColLabel(c))}</span>`).join('')}</div>
-  ${runs.map((r) => `<div class="rw-tr">${rwAgent(r)}${cols.map((c) => cell(r, c)).join('')}</div>`).join('')}</div>`; };
+/** The agents × columns table: cell(run, column) gives each cell's HTML (groups: unused since 2026-12-13). */
+const rwTable = (runs, groups, cols, cell, corner = 'Agent') => `<div class="rw-tt rw-board" style="--ncol:${cols.length}">
+  <div class="rw-tr rw-th"><span>${esc(corner)}</span>${cols.map((c) => `<span>${esc(rwColLabel(c))}</span>`).join('')}</div>
+  ${runs.map((r) => `<div class="rw-tr">${rwAgent(r)}${cols.map((c) => cell(r, c)).join('')}</div>`).join('')}</div>`;
 const RW_TITLE = 'Results';
 function rwBoards(el, s) {
   if (!el) return;
-  const b = s.boards, runs = b.runs || [], groups = b.groups || [], cols = rwOrder(groups, b.columns || []), n = s.tasks.length;
+  const b = s.boards, runs = b.runs || [], cols = b.columns || [], n = s.tasks.length;
   if (!runs.length || !cols.length) { if (s.results_note) resultsNote(el, s.results_note); return; }
   const num = (r, c) => { const v = b.scores?.[c.id]?.[r.id] || [0, 0, n]; return `<span class="rw-n"><b>${int(v[0])}</b> / ${int(v[1])} / ${int(v[2])}</span>`; };
   const short = (r) => esc(r.model.replace(/^Claude /, ''));
-  const head = `${rwGroupRow(groups, cols, runs.length)}
-    <div class="rw-tr rw-th rw-cl"><span></span>${cols.map((c) => `<span class="rw-span" style="grid-column:span ${runs.length}">${esc(rwColLabel(c))}</span>`).join('')}</div>
-    <div class="rw-tr rw-th rw-sub"><span>Task</span>${cols.map(() => runs.map((r) => `<span>${makerMark(r.model)}${short(r)}</span>`).join('')).join('')}</div>`;
-  const rows = s.tasks.map((t) => `<button type="button" class="rw-tr" data-task="${esc(t.suite)}/${esc(t.id)}"><span class="rw-t">${t.code ? `<em>${esc(t.code)}</em> ` : ''}${esc(t.title)}</span>${cols.map((c) => runs.map((r) => rwVerdict(t.rw_results?.[r.id]?.[c.id])).join('')).join('')}</button>`).join('');
-  el.innerHTML = `${rwTable(runs, groups, cols, num, 'Agent · success / valid / total')}
-    <details class="rw-more rw-tt-fold"${rwOpen()}><summary>Per-task results (${int(n)} task${n === 1 ? '' : 's'})</summary>
-    <div class="rw-tt rw-pt" style="--ncol:${runs.length * cols.length}">${head}${rows}</div></details>
+  // one table per entry of `tables` (Sim Results, then Real Results), each with its own per-task fold-out
+  const table = (tc) => {
+    const head = `<div class="rw-tr rw-th rw-cl"><span></span>${tc.map((c) => `<span class="rw-span" style="grid-column:span ${runs.length}">${esc(rwColLabel(c))}</span>`).join('')}</div>
+      <div class="rw-tr rw-th rw-sub"><span>Task</span>${tc.map(() => runs.map((r) => `<span>${makerMark(r.model)}${short(r)}</span>`).join('')).join('')}</div>`;
+    const rows = s.tasks.map((t) => `<button type="button" class="rw-tr" data-task="${esc(t.suite)}/${esc(t.id)}"><span class="rw-t">${t.code ? `<em>${esc(t.code)}</em> ` : ''}${esc(t.title)}</span>${tc.map((c) => runs.map((r) => rwVerdict(t.rw_results?.[r.id]?.[c.id])).join('')).join('')}</button>`).join('');
+    return `${rwTable(runs, [], tc, num, 'Agent · success / valid / total')}
+      <details class="rw-more rw-tt-fold"${rwOpen()}><summary>Per-task results (${int(n)} task${n === 1 ? '' : 's'})</summary>
+      <div class="rw-tt rw-pt" style="--ncol:${runs.length * tc.length}">${head}${rows}</div></details>`;
+  };
+  el.innerHTML = `${rwTables(b).map(([tb, tc]) => `<div class="rw-part"><h3 class="rw-part-h">${esc(tb.title)}</h3>${table(tc)}</div>`).join('')}
     ${s.results_note ? `<div class="rw-note">${resultsNoteHTML(s.results_note)}</div>` : ''}`;
 }
+/** The boards' tables with their columns ([table, columns]); without `tables`, one untitled table of every column. */
+const rwTables = (b, keep = () => true) => {
+  const cols = (b.columns || []).filter(keep);
+  return (b.tables?.length ? b.tables.map((tb) => [tb, cols.filter((c) => c.table === tb.id)]) : [[{ title: '' }, cols]]).filter(([, tc]) => tc.length);
+};
 
 /** A suite's note in place of its results (a real-world suite, realWorld: `results_note` {text, tag, label, link}), with a
  *  link in the style of the pages' analysis pill. */
