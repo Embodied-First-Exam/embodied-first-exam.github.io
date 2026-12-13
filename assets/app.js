@@ -45,7 +45,7 @@ const wantedTask = (index) => {
   return k;
 };
 const MODES = ['privileged', 'standard'];
-const MK = { privileged: 'p', standard: 's', 'realtime': 's', real: 's', 'real-practice': 's', 'realtime-practice': 's' };   // realtime is standard on a running clock; real, real-practice, realtime-practice: a real-robot task's versions (rwVersions)
+const MK = { privileged: 'p', standard: 's', 'realtime': 's', real: 's', 'real-practice': 's', sim: 's', 'sim-practice': 's' };   // realtime is standard on a running clock; real, real-practice, realtime-practice: a real-robot task's versions (rwVersions)
 const MODE_LABEL = { privileged: 'Privileged', standard: 'Standard' };
 const BODY_ORDER = ['arm', 'bimanual', 'mobile', 'humanoid', 'quadruped', 'hand', 'musculoskeletal', 'aerial'];
 const GRADED = new Set(['S', 'F', 'E']);
@@ -810,12 +810,12 @@ const watchable = (suite) => {
   return watchP.get(suite);
 };
 
-/** A real-robot task's versions and its agents' clips (owner, 2026-12-13). The real task runs without or with simulator
- *  practice (`modes` real, real-practice): one line says so, with the practice rule, and the prompt's practice-simulator
- *  section and the SOP's section for it fold out below. Where the suite shows its boards, the clips of its simulated
- *  twin's official trials (`rw_videos`: {run: {realtime, realtime-practice: {video, poster, s}}}), one per agent and
- *  board, labelled with the agent, the board and the verdict; they load only when played. The practice texts are the
- *  task's -real-practice folder's (`versions['real-practice'].dir`): its prompt's practice section and its SOP's section 5. */
+/** A real-robot task's versions (owner, 2026-12-13): a tab each for real and real-practice (`versions`: real {dir},
+ *  real-practice {dir, practice, sop}, sim / sim-practice {dir, twin}), each with its own prompt (the ## Task section,
+ *  and for real-practice its Practice simulator section and the SOP's section 5), its SOP and files links, and, folded,
+ *  its corresponding simulation env results: the board's columns of that group (real: Sim · sim; real-practice:
+ *  Sim · sim-practice) for this task, and the clips of the official trials (`rw_videos`: {run: {column: {video,
+ *  poster, s}}}), loaded only when the fold-out opens. */
 // the real-robot fold-outs (owner, 2026-12-13: the details are long, so they start closed): closed in a reader's browser,
 // open in the prerendered page (drawn by a headless browser, navigator.webdriver), so the page reads in full without script
 const rwOpen = () => (navigator.webdriver ? ' open' : '');
@@ -825,15 +825,37 @@ document.addEventListener('toggle', (e) => {
   $$('video[data-src]', e.target).forEach((v) => { if (v.dataset.poster) v.poster = v.dataset.poster; v.src = v.dataset.src; v.removeAttribute('data-src'); });
 }, true);
 function rwVersions(t, s) {
-  const P = t.versions?.['realtime-practice'] || {}, runs = s.boards?.runs || [], pd = t.versions?.['real-practice']?.dir;
-  const rp = pd ? `<a class="link" href="${RW_REPO}/tree/main/${esc(pd)}" target="_blank" rel="noopener">real-practice</a>` : 'real-practice';
+  const V = t.versions || {}, B = s.boards || {}, runs = B.runs || [], groups = B.groups || [], cols = B.columns || [];
+  const gh = (dir, file) => (dir ? `${RW_REPO}/${file ? 'blob' : 'tree'}/main/${esc(dir)}${file ? `/${file}` : ''}` : '');
   const more = (title, text) => (text ? `<details class="rw-more"${rwOpen()}><summary>${esc(title)}</summary><div class="rw-box">${taskText(text)}</div></details>` : '');
-  const clips = runs.flatMap((r) => (s.boards?.columns || []).map((col) => [r, col.id, t.rw_videos?.[r.id]?.[col.id], col])).filter(([, , c]) => c?.video);
-  return `<h3>Versions</h3><p class="sentence setup" style="margin:0 0 8px">The task runs on the real robot without or with simulator practice (real, ${rp}). With practice, the agent may first try the task on a simulated copy for as long as it likes within its time limit; the copy is perturbed, pausable and never graded, and it closes at the agent’s first live command.</p>
-    ${more('Real-practice: the prompt’s Practice simulator section', P.practice)}${more('Real-practice: the SOP’s section 5, Simulator practice', P.sop)}
-    ${runs.length ? `<details class="rw-more rw-clips-fold"${rwOpen()}><summary>${RW_TITLE}</summary>${rwTable(runs, s.boards.columns || [], (r, c) => rwVerdict(t.rw_results?.[r.id]?.[c.id]))}${clips.length ? `<div class="rw-clips">${clips.map(([r, , c, col]) => `<figure class="rw-clip"><div class="media"><video data-src="${esc(c.video)}"${c.poster ? ` data-poster="${esc(c.poster)}"` : ''} controls muted playsinline preload="none"></video></div>
-      <figcaption>${makerMark(r.model)}<span><b>${esc(r.model)}</b> · ${esc(rwColLabel(col))} · <span class="lbh-v ${c.s === 'S' ? 'S t' : 'F'}">${c.s === 'S' ? 'success' : 'fail'}</span></span></figcaption></figure>`).join('')}</div>` : ''}</details>` : ''}`;
+  const tabs = [
+    { id: 'real', dir: V.real?.dir || t.repo_dir, prompt: taskText(t.setup || '') },
+    { id: 'real-practice', dir: V['real-practice']?.dir, prompt: `${taskText(t.setup || '')}${V['real-practice']?.practice ? `<h4 class="rw-h4">Practice simulator</h4>${taskText(V['real-practice'].practice)}` : ''}`,
+      extra: more('The SOP’s section 5, Simulator practice', V['real-practice']?.sop) },
+  ].filter((x) => x.dir);
+  const results = (g) => {
+    const mine = cols.filter((c) => c.group === g);
+    if (!runs.length || !mine.length) return '';
+    const clips = runs.flatMap((r) => mine.map((col) => [r, t.rw_videos?.[r.id]?.[col.id], col])).filter(([, c]) => c?.video);
+    return `<details class="rw-more rw-clips-fold"${rwOpen()}><summary>${RW_TITLE}</summary>${rwTable(runs, [], mine, (r, c) => rwVerdict(t.rw_results?.[r.id]?.[c.id]))}${clips.length ? `<div class="rw-clips">${clips.map(([r, c, col]) => `<figure class="rw-clip"><div class="media"><video data-src="${esc(c.video)}"${c.poster ? ` data-poster="${esc(c.poster)}"` : ''} controls muted playsinline preload="none"></video></div>
+      <figcaption>${makerMark(r.model)}<span><b>${esc(r.model)}</b> · ${esc(rwColLabel(col))} · <span class="lbh-v ${c.s === 'S' ? 'S t' : 'F'}">${c.s === 'S' ? 'success' : 'fail'}</span></span></figcaption></figure>`).join('')}</div>` : ''}</details>`;
+  };
+  const all = !!navigator.webdriver;   // the prerendered page shows both versions, one after the other
+  return `<h3>Versions</h3><p class="sentence setup" style="margin:0 0 10px">real: the agent drives the robot; real-practice: it may first practise on a perturbed simulated copy before the live episode.</p>
+    <div class="seg rw-vtabs" role="tablist">${tabs.map((x, i) => `<button type="button" role="tab" class="${i ? '' : 'on'}" aria-selected="${!i}" data-v="${x.id}">${esc(x.id)}</button>`).join('')}</div>
+    ${tabs.map((x, i) => `<section class="rw-vpane" role="tabpanel" data-v="${x.id}"${i && !all ? ' hidden' : ''}>
+      ${all ? `<h4 class="rw-h4">${esc(x.id)}</h4>` : ''}<h4 class="rw-h4">Task <small>(the prompt the agent gets)</small></h4>${x.prompt}${x.extra || ''}
+      <div class="rw-vlinks"><a class="btn small" href="${gh(x.dir, 'SOP.md')}" target="_blank" rel="noopener">SOP <span class="arr">↗</span></a><a class="btn small" href="${gh(x.dir)}" target="_blank" rel="noopener">Task files on GitHub <span class="arr">↗</span></a></div>
+      ${results(x.id)}</section>`).join('')}`;
 }
+// the version tabs of a real-robot task's panel (rwVersions)
+document.addEventListener('click', (e) => {
+  const b = e.target.closest?.('.rw-vtabs [data-v]');
+  if (!b) return;
+  const box = b.closest('.drawer-inner') || document;
+  $$('.rw-vtabs [data-v]', box).forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+  $$('.rw-vpane', box).forEach((p) => { p.hidden = p.dataset.v !== b.dataset.v; });
+});
 
 function openTask(ex, t, runs) {
   const s = ex._suites[t.suite] || {};
@@ -867,7 +889,7 @@ function openTask(ex, t, runs) {
     ['Modes', (t.modes || []).map((x) => `<span class="pill ${MK[x] || ''}">${esc(x)}</span>`).join(' ')],
     ['Reference solution', esc({ full: 'Full: the oracle solves it', partial: 'Partial: the oracle reaches part of the goal', none: 'None: solvability shown in human review' }[t.oracle] || '')],
     // a real-robot task's SOP (the setup and run procedure for the robot operator), in the public realworld repo
-    ['SOP', t.repo_dir ? `<a class="link" href="${RW_REPO}/blob/main/${esc(t.repo_dir)}/SOP.md" target="_blank" rel="noopener">SOP.md on GitHub ↗</a>` : ''],
+    ['SOP', t.versions ? ['real', 'real-practice'].filter((v) => t.versions[v]?.dir).map((v) => `<a class="link" href="${RW_REPO}/blob/main/${esc(t.versions[v].dir)}/SOP.md" target="_blank" rel="noopener">${v} ↗</a>`).join(' · ') : t.repo_dir ? `<a class="link" href="${RW_REPO}/blob/main/${esc(t.repo_dir)}/SOP.md" target="_blank" rel="noopener">SOP.md on GitHub ↗</a>` : ''],
     ['Agent time', t.budget_min ? `${t.budget_min} min per attempt` : ''],
     ['Family', `<span class="mono">${esc(t.family || '')}</span>`],
     ['Tests', (t.dirs || []).map((d) => `<span class="mono" style="font-size:12px">${esc(d)}</span>`).join('<br>')],
@@ -882,11 +904,12 @@ function openTask(ex, t, runs) {
     <div id="drawer-atlas"></div>
     ${res ? `<h3>Results</h3><div class="lbh-task" style="--ncol:${cols.length}"><div class="lbh-res lbh-rh"><span></span><span>Model</span>${cols.map((m) => `<span><i class="sw ${RK[m]}"></i>${{ standard: 'Standard', 'realtime': 'Realtime', privileged: 'Privileged' }[m]}</span>`).join('')}</div>${res}</div>` : ''}
     ${allRuns.some((r) => t.results[r.id]?.s?.r) ? '<p class="board-foot">A standard trial marked with resets ran with resets allowed. It is reported apart and counts in no ranking (protocol §4.5).</p>' : ''}
-    ${t.setup || t.sop ? `<h3>${t.setup ? 'Task <small>(the prompt the agent gets)</small>' : 'Setup <small>(from the task\'s SOP)</small>'}</h3>${t.sop?.poster && !m.sop ? `<div class="media" style="margin:0 0 12px"><img src="${esc(site(t.sop.poster))}" alt=""><span class="note">${esc(t.sop.note || '')}</span></div>` : ''}${t.setup ? taskText(t.setup) : ''}` : ''}
+    ${t.versions && t.sop?.poster && !m.sop ? `<div class="media" style="margin:18px 0 0"><img src="${esc(site(t.sop.poster))}" alt=""><span class="note">${esc(t.sop.note || '')}</span></div>` : ''}
+    ${!t.versions && (t.setup || t.sop) ? `<h3>${t.setup ? 'Task <small>(the prompt the agent gets)</small>' : 'Setup <small>(from the task\'s SOP)</small>'}</h3>${t.sop?.poster && !m.sop ? `<div class="media" style="margin:0 0 12px"><img src="${esc(site(t.sop.poster))}" alt=""><span class="note">${esc(t.sop.note || '')}</span></div>` : ''}${t.setup ? taskText(t.setup) : ''}` : ''}
     ${t.versions ? rwVersions(t, s) : ''}
     <h3>About the task</h3><table class="facts-table"><tbody>${facts.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>
     <div id="drawer-related"></div>
-    <div class="link-list" id="drawer-links"><a class="btn small" href="${exam('suite/')}${s.id}/">More from ${esc(s.name)} <span class="arr">→</span></a>${t.repo_dir ? `<a class="btn small" href="${RW_REPO}/blob/main/${esc(t.repo_dir)}/SOP.md" target="_blank" rel="noopener">SOP <span class="arr">↗</span></a><a class="btn small" href="${RW_REPO}/tree/main/${esc(t.repo_dir)}" target="_blank" rel="noopener">Task files on GitHub <span class="arr">↗</span></a>` : ''}${t.versions?.['real-practice']?.dir ? `<a class="btn small" href="${RW_REPO}/tree/main/${esc(t.versions['real-practice'].dir)}" target="_blank" rel="noopener">Real-practice files <span class="arr">↗</span></a>` : ''}</div>`;
+    <div class="link-list" id="drawer-links"><a class="btn small" href="${exam('suite/')}${s.id}/">More from ${esc(s.name)} <span class="arr">→</span></a>${t.repo_dir && !t.versions ? `<a class="btn small" href="${RW_REPO}/blob/main/${esc(t.repo_dir)}/SOP.md" target="_blank" rel="noopener">SOP <span class="arr">↗</span></a><a class="btn small" href="${RW_REPO}/tree/main/${esc(t.repo_dir)}" target="_blank" rel="noopener">Task files on GitHub <span class="arr">↗</span></a>` : ''}</div>`;
   // the runs to watch: this suite's runs index, fetched when the drawer opens; a placeholder holds the place meanwhile
   const key = `${t.suite}/${t.id}`;
   watchable(t.suite).then((m) => {
@@ -2337,29 +2360,37 @@ async function suitePage(ex) {
 
 /** A real-robot suite's results in its simulated twins (realworld.json `boards`; owner, 2026-12-13), under the heading
  *  "Corresponding Simulation Env Results": a table with one row per agent (`runs`) and one column per environment and
- *  version (`columns`: {id, env, version}, e.g. Sim · realtime); each cell is success / valid / total (`scores`:
+ *  version (`columns`: {id, env, version, group}, e.g. Sim · sim), the columns grouped by the version the agent meets
+ *  on the real robot (`groups`: real, real-practice; later a Real · real column joins the real group); each cell is success / valid / total (`scores`:
  *  {column: {run: [success, valid, total]}}), total the suite's task count. A column is a data change: an entry in
  *  `columns` with its numbers under the same id in `scores` and in each task's `rw_results`. Then the per-task results
  *  (success, fail, or – without a result), folded (rwOpen). */
 const rwColLabel = (c) => `${c.env} · ${c.version}`;
 const rwVerdict = (c) => `<span class="lbh-c"><span class="lbh-v ${c === 'S' ? 'S t' : c === 'F' ? 'F' : 'na'}">${c === 'S' ? 'success' : c === 'F' ? 'fail' : '–'}</span></span>`;
 const rwAgent = (r) => `<span class="rw-m">${makerMark(r.model)}<span><b>${esc(r.model)}</b><small>${esc([r.harness, r.effort].filter(Boolean).join(' · '))}</small></span></span>`;
-/** The agents × columns table: cell(run, column) gives each cell's HTML. */
-const rwTable = (runs, cols, cell, corner = 'Agent') => `<div class="rw-tt rw-board" style="--ncol:${cols.length}">
-  <div class="rw-tr rw-th"><span>${esc(corner)}</span>${cols.map((c) => `<span>${esc(rwColLabel(c))}</span>`).join('')}</div>
-  ${runs.map((r) => `<div class="rw-tr">${rwAgent(r)}${cols.map((c) => cell(r, c)).join('')}</div>`).join('')}</div>`;
+/** The columns in group order (each group's columns together); groups: [{id, label}], a column's `group` its id. */
+const rwOrder = (groups, cols) => (groups.length ? groups.flatMap((g) => cols.filter((c) => c.group === g.id)) : cols);
+/** A header row of the groups over their columns (each spanning `per` grid columns per column of it). */
+const rwGroupRow = (groups, cols, per = 1) => (groups.length ? `<div class="rw-tr rw-th rw-gr"><span></span>${groups.map((g) => [g, cols.filter((c) => c.group === g.id).length]).filter(([, k]) => k)
+  .map(([g, k]) => `<span class="rw-g" style="grid-column:span ${k * per}">${esc(g.label)}</span>`).join('')}</div>` : '');
+/** The agents × columns table, the columns grouped by version: cell(run, column) gives each cell's HTML. */
+const rwTable = (runs, groups, cols, cell, corner = 'Agent') => { cols = rwOrder(groups, cols); return `<div class="rw-tt rw-board" style="--ncol:${cols.length}">
+  ${rwGroupRow(groups, cols)}<div class="rw-tr rw-th"><span>${esc(corner)}</span>${cols.map((c) => `<span>${esc(rwColLabel(c))}</span>`).join('')}</div>
+  ${runs.map((r) => `<div class="rw-tr">${rwAgent(r)}${cols.map((c) => cell(r, c)).join('')}</div>`).join('')}</div>`; };
 const RW_TITLE = 'Corresponding Simulation Env Results';
 function rwBoards(el, s) {
   if (!el) return;
-  const b = s.boards, runs = b.runs || [], cols = b.columns || [], n = s.tasks.length;
+  const b = s.boards, runs = b.runs || [], groups = b.groups || [], cols = rwOrder(groups, b.columns || []), n = s.tasks.length;
   if (!runs.length || !cols.length) { if (s.results_note) resultsNote(el, s.results_note); return; }
   const num = (r, c) => { const v = b.scores?.[c.id]?.[r.id] || [0, 0, n]; return `<span class="rw-n"><b>${int(v[0])}</b> / ${int(v[1])} / ${int(v[2])}</span>`; };
-  const head = `<div class="rw-tr rw-th"><span>Task</span>${runs.map((r) => `<span class="rw-span">${makerMark(r.model)}<b>${esc(r.model)}</b></span>`).join('')}</div>
-    <div class="rw-tr rw-th rw-sub"><span></span>${runs.map(() => cols.map((c) => `<span>${esc(rwColLabel(c))}</span>`).join('')).join('')}</div>`;
-  const rows = s.tasks.map((t) => `<button type="button" class="rw-tr" data-task="${esc(t.suite)}/${esc(t.id)}"><span class="rw-t">${t.code ? `<em>${esc(t.code)}</em> ` : ''}${esc(t.title)}</span>${runs.map((r) => cols.map((c) => rwVerdict(t.rw_results?.[r.id]?.[c.id])).join('')).join('')}</button>`).join('');
-  el.innerHTML = `${rwTable(runs, cols, num, 'Agent · success / valid / total')}
+  const short = (r) => esc(r.model.replace(/^Claude /, ''));
+  const head = `${rwGroupRow(groups, cols, runs.length)}
+    <div class="rw-tr rw-th rw-cl"><span></span>${cols.map((c) => `<span class="rw-span" style="grid-column:span ${runs.length}">${esc(rwColLabel(c))}</span>`).join('')}</div>
+    <div class="rw-tr rw-th rw-sub"><span>Task</span>${cols.map(() => runs.map((r) => `<span>${makerMark(r.model)}${short(r)}</span>`).join('')).join('')}</div>`;
+  const rows = s.tasks.map((t) => `<button type="button" class="rw-tr" data-task="${esc(t.suite)}/${esc(t.id)}"><span class="rw-t">${t.code ? `<em>${esc(t.code)}</em> ` : ''}${esc(t.title)}</span>${cols.map((c) => runs.map((r) => rwVerdict(t.rw_results?.[r.id]?.[c.id])).join('')).join('')}</button>`).join('');
+  el.innerHTML = `${rwTable(runs, groups, cols, num, 'Agent · success / valid / total')}
     <details class="rw-more rw-tt-fold"${rwOpen()}><summary>Per-task results (${int(n)} task${n === 1 ? '' : 's'})</summary>
-    <div class="rw-tt rw-pt" style="--ncol:${runs.length * cols.length};--nsub:${cols.length}">${head}${rows}</div></details>
+    <div class="rw-tt rw-pt" style="--ncol:${runs.length * cols.length}">${head}${rows}</div></details>
     ${s.results_note ? `<div class="rw-note">${resultsNoteHTML(s.results_note)}</div>` : ''}`;
 }
 
