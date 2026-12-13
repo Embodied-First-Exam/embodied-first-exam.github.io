@@ -1928,3 +1928,32 @@ html { overflow-x: clip; }
 .suite-set > h2.set-head small { font: 500 12px/1 var(--mono); color: var(--ink-3); letter-spacing: .05em; text-transform: uppercase; }
 .suite-set > .suite-group > h3.sg-head { font-size: clamp(19px, 1.8vw, 23px); }
 .suite-set > .suite-group > p.sg-note { margin-top: 0; }
+/* a real-robot suite's boards (app.js rwBoards): the two boards in the leaderboard's rows, then a task-by-task table,
+   a column per agent and version; a task's panel: its two versions (rwVersions) */
+.rw-board { margin-top: 8px; }
+.rw-tt { display: grid; margin-top: 8px; }
+.rw-tr { display: grid; grid-template-columns: minmax(0, 1fr) repeat(calc(var(--nrun, 2) * var(--nmode, 2)), 104px); column-gap: 10px; align-items: center;
+  width: 100%; padding: 8px 6px; border: 0; border-top: 1px solid var(--line); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+button.rw-tr:hover { background: var(--bg-2); }
+.rw-tr.rw-th { cursor: default; border-top: 0; padding-bottom: 4px; font: 500 10.5px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.rw-tr.rw-th span { display: inline-flex; align-items: center; gap: 7px; }
+.rw-tr.rw-th .sw { width: 16px; }
+.rw-tr.rw-sub { border-bottom: 1px solid var(--line-2); padding-top: 0; padding-bottom: 8px; }
+.rw-th .rw-m { grid-column: span var(--nmode, 2); text-transform: none; letter-spacing: 0; font: 600 12.5px/1.2 var(--body); color: var(--ink); }
+.rw-th .rw-m .mk { width: 22px; height: 22px; background: var(--bg-2); }
+.rw-t { font-size: 14px; line-height: 1.35; color: var(--ink); }
+.rw-t em { font: 600 11px/1 var(--mono); font-style: normal; color: var(--ink-3); }
+.rw-note { margin-top: 18px; }
+.rw-more { margin: 10px 0 0; }
+.rw-more summary { cursor: pointer; width: max-content; max-width: 100%; color: var(--ink-2); font-size: 13px; font-weight: 600; }
+.rw-more summary:hover, .rw-more[open] summary { color: var(--ink); }
+.rw-box { margin-top: 8px; padding: 12px 14px 4px; border-radius: 10px; background: var(--bg-2); }
+@media (max-width: 760px) {
+  /* phones: the task on its own line, its verdicts on the line below, one column per agent and version */
+  .rw-tr { grid-template-columns: repeat(calc(var(--nrun, 2) * var(--nmode, 2)), minmax(0, 1fr)); column-gap: 6px; row-gap: 6px; }
+  .rw-tr > :first-child { grid-column: 1 / -1; }
+  .rw-tr.rw-th:not(.rw-sub) > :first-child { display: none; }
+  .rw-tr.rw-sub > :first-child { display: none; }
+  .rw-tr .lbh-v { padding: 4px 6px; font-size: 10.5px; }
+  .rw-tr.rw-sub span { font-size: 9.5px; gap: 4px; } .rw-tr.rw-sub .sw { display: none; }
+}
