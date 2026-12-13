@@ -124,7 +124,7 @@ async function realWorld(ex, sims = []) {
     const shown = tasks.filter((t) => t.media?.video && !t.media.sim);
     const bodies = {};
     for (const t of tasks) bodies[t.body] = (bodies[t.body] || 0) + 1;
-    return { ...s, real: true, tasks, bodies, instances: tasks.length, task_dirs: tasks.reduce((n, t) => n + (t.modes?.length || 1), 0),
+    return { ...s, real: true, tasks, bodies, instances: tasks.length, task_dirs: null,   // the real tasks are counted, not their versions or simulated twins (owner, 2026-12-13)
       preview: s.preview || [...shown, ...tasks.filter((t) => t.media?.poster && !shown.includes(t))]
         .map((t) => ({ task: t.id, title: t.title, poster: t.media.card || t.media.poster, video: t.media.video })),
       // no On a real robot section on a real-world suite's page (owner, 2026-12-05): its videos are in the task panels
@@ -810,31 +810,23 @@ const watchable = (suite) => {
   return watchP.get(suite);
 };
 
-/** A real-robot task's four versions (realworld.json `modes` and `versions`; owner, 2026-12-13): real, the live robot
- *  alone; real-practice, a practice simulator first; realtime and realtime-practice, the same two on the task's simulated
- *  twin. The panel describes them, shows the prompt's practice-simulator section and the SOP's section for it, and where
- *  the suite shows its boards (`boards`), each model's result in the two twin versions (`rw_results`: {run: {realtime,
- *  realtime-practice: S or F}}). `versions[].twin` keeps the exam's directory names, which the page does not show; in the
- *  practice texts the twin's directory is named as the practice version (owner, 2026-12-13: the version is called
- *  realtime-practice on the site; the realworld repo's alias table maps it to the exam's -realtime-sim directory). */
-const RW_VERSIONS = [
-  ['real', 'Real', 'The agent drives the real robot under its time limit, with no simulator.'],
-  ['real-practice', 'Real-practice', 'The real robot, but before its first live command the agent may practise on a simulated copy of the task, as long as it likes within its time limit. The copy is perturbed, pausable and never graded, and it closes when the live clock starts.'],
-  ['realtime', 'Realtime', 'The task’s simulated twin: the same scene on simulated I2RT YAM arms, with a clock that keeps running while the agent thinks.'],
-  ['realtime-practice', 'Realtime-practice', 'The simulated twin, with the same practice simulator before its first live command.'],
-];
-const RW_TWIN = ['realtime', 'realtime-practice'];
+/** A real-robot task's versions and its agents' clips (owner, 2026-12-13). The real task runs without or with simulator
+ *  practice (`modes` real, real-practice): one line says so, with the practice rule, and the prompt's practice-simulator
+ *  section and the SOP's section for it fold out below. Where the suite shows its boards, the clips of its simulated
+ *  twin's official trials (`rw_videos`: {run: {realtime, realtime-practice: {video, poster, s}}}), one per agent and
+ *  board, labelled with the agent, the board and the verdict; they load only when played. The practice texts name the
+ *  twin by the board's name (the realworld repo's alias table maps it to the exam's -realtime-sim directory). */
+const RW_BOARD_LABEL = { realtime: 'Realtime', 'realtime-practice': 'Realtime-practice' };
 const rwPractice = (text) => String(text || '').replace(/-realtime-sim\b/g, '-realtime-practice');
 const rwCell = (c) => `<span class="lbh-c"><span class="lbh-v ${c === 'S' ? 'S t' : c ? esc(c) : 'na'}">${c ? stateWord(c) : '–'}</span></span>`;
 function rwVersions(t, s) {
-  const v = t.versions || {}, runs = s.boards?.runs || [], P = v['realtime-practice'] || {};
+  const P = t.versions?.['realtime-practice'] || {}, runs = s.boards?.runs || [];
   const more = (title, text) => (text ? `<details class="rw-more"><summary>${esc(title)}</summary><div class="rw-box">${taskText(rwPractice(text))}</div></details>` : '');
-  const label = (id) => RW_VERSIONS.find(([x]) => x === id)?.[1] || id;
-  const res = runs.length && t.rw_results ? `<div class="lbh-task" style="--ncol:2;margin-top:14px"><div class="lbh-res lbh-rh"><span></span><span>Model</span>${RW_TWIN.map((id) => `<span><i class="sw t"></i>${label(id)}</span>`).join('')}</div>`
-    + runs.map((r) => `<div class="lbh-res">${makerMark(r.model)}<span class="lbh-name"><b>${esc(r.model)}</b><small>${esc([r.harness, r.effort].filter(Boolean).join(' · '))}</small></span>${RW_TWIN.map((id) => rwCell(t.rw_results[r.id]?.[id])).join('')}</div>`).join('') + '</div>' : '';
-  return `<h3>Four versions</h3><table class="facts-table"><tbody>${RW_VERSIONS.map(([, l, text]) => `<tr><th>${l}</th><td>${esc(text)}</td></tr>`).join('')}</tbody></table>
-    ${more('Real-practice and realtime-practice: what the prompt adds (Practice simulator)', P.practice)}${more('Real-practice: the SOP’s section 5, With simulator access', P.sop)}
-    ${res ? `<p class="board-foot" style="margin-top:14px">Results in the simulated twin, realtime and realtime-practice.</p>${res}` : ''}`;
+  const clips = runs.flatMap((r) => Object.keys(RW_BOARD_LABEL).map((m) => [r, m, t.rw_videos?.[r.id]?.[m]])).filter(([, , c]) => c?.video);
+  return `<h3>Versions</h3><p class="sentence setup" style="margin:0 0 8px">The task runs on the real robot without or with simulator practice (real, real-practice). With practice, the agent may first try the task on a simulated copy for as long as it likes within its time limit; the copy is perturbed, pausable and never graded, and it closes at the agent’s first live command.</p>
+    ${more('What the prompt adds for practice (Practice simulator)', P.practice)}${more('The SOP’s section 5, With simulator access', P.sop)}
+    ${clips.length ? `<h3>Agents on the simulated twin</h3><div class="rw-clips">${clips.map(([r, m, c]) => `<figure class="rw-clip"><div class="media"><video src="${esc(c.video)}"${c.poster ? ` poster="${esc(c.poster)}"` : ''} controls muted playsinline preload="none"></video></div>
+      <figcaption>${makerMark(r.model)}<span><b>${esc(r.model)}</b> · ${RW_BOARD_LABEL[m]} · <span class="lbh-v ${c.s === 'S' ? 'S t' : 'F'}">${c.s === 'S' ? 'success' : 'fail'}</span></span></figcaption></figure>`).join('')}</div>` : ''}`;
 }
 
 function openTask(ex, t, runs) {
@@ -863,7 +855,7 @@ function openTask(ex, t, runs) {
     ['Suite', `${codeMark(s)} <a class="link" href="${exam('suite/')}${s.id}/">${esc(s.name)}</a>`],
     ['Robot', esc((s.robots || []).find((r) => r.id === t.robot)?.name || t.robot || '')],
     // a real-world task's simulated twin (realWorld): its suite and task, opened on that suite's page
-    // a real-robot task with versions describes its simulated twin under Four versions instead (realWorld, rwVersions)
+    // a real-robot task with versions has no Simulation twin row: its twin's clips are under Versions (realWorld, rwVersions)
     ['Simulation twin', t.twin?.task && !t.versions ? (() => { const [ts] = t.twin.task.split('/'), x = ex._suites[ts];
       return `${x ? codeMark(x) + ' ' : ''}<a class="link" href="${exam('suite/')}${esc(ts)}/?task=${encodeURIComponent(t.twin.task)}">${esc(t.twin.title || t.twin.task)}</a>${x ? ` · ${esc(x.name)}` : ''}`; })() : ''],
     ['Modes', (t.modes || []).map((x) => `<span class="pill ${MK[x] || ''}">${esc(x)}</span>`).join(' ')],
@@ -1750,7 +1742,7 @@ function iconNumbers(el, items) {
   el.innerHTML = items.map(([icon, v, l, sub]) => `<div><svg viewBox="0 0 24 24" aria-hidden="true">${FF_ICONS[icon]}</svg><dt>${int(v)}</dt><dd>${esc(l)}${sub ? `<small>${esc(sub)}</small>` : ''}</dd></div>`).join('');
 }
 // a task is one scene with all its modes; a test is one of its modes, a task dir of the repository (owners, 2026-10-19)
-const tasksTests = (tasks, tests) => `${int(tasks)} task${tasks === 1 ? '' : 's'} · ${int(tests)} test${tests === 1 ? '' : 's'}`;
+const tasksTests = (tasks, tests) => `${int(tasks)} task${tasks === 1 ? '' : 's'}${tests == null ? '' : ` · ${int(tests)} test${tests === 1 ? '' : 's'}`}`;   // tests null: a real-robot suite, its tasks only
 
 /** The exam in four numbers. */
 function bigNumbers(el, ex) {
@@ -2055,7 +2047,7 @@ function suiteDialog(ex, s, opener) {
     : cover ? poster(cover, crop) : `<div class="placeholder-art">${s.code ? `<span>${esc(s.code)}</span>` : ''}${s.real ? '' : '<small>no pictures yet</small>'}</div>`;
   const robots = (s.robots || []).map((r) => r.name).filter(Boolean);
   // the numbers big; the robots and the simulator (its name, without the notes in brackets) as text beside them
-  const nums = [[int(s.instances), `task${s.instances === 1 ? '' : 's'}`], [int(s.task_dirs), `test${s.task_dirs === 1 ? '' : 's'}`],
+  const nums = [[int(s.instances), `task${s.instances === 1 ? '' : 's'}`], [s.task_dirs == null ? '' : int(s.task_dirs), `test${s.task_dirs === 1 ? '' : 's'}`],
     [esc(robots.join(', ')), `robot${robots.length === 1 ? '' : 's'}`, 'tx'], [esc((s.simulator || '').replace(/\s*\(.*$/, '')), 'simulator', 'tx']].filter(([v]) => v);
   card.innerHTML = `<button type="button" class="ol-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="sm-media">${media}</div>
@@ -2317,7 +2309,7 @@ async function suitePage(ex) {
   realRobot($('#real-robot'), s.real_robot);
   const tasks = s.real ? s.tasks : (await loadTasks()).filter((t) => t.suite === s.id);
   $('#suite-tasks-count').textContent = s.heldout ? `${int(tasks.length)} task${tasks.length === 1 ? '' : 's'}`
-    : tasksTests(tasks.length, tasks.reduce((n, t) => n + (t.modes?.length || 0), 0));
+    : tasksTests(tasks.length, s.real ? null : tasks.reduce((n, t) => n + (t.modes?.length || 0), 0));
   if (s.boards) rwBoards($('#suite-results'), s);   // a real-robot suite's two boards, then its note if it has one
   else if (s.results_note) resultsNote($('#suite-results'), s.results_note);
   else if (s.real) {   // a real-world suite without a note has no Results section; the sections after it move up a number

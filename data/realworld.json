@@ -1,5 +1,5 @@
 {
- "_about": "Real-robot suites: tasks set up on real robots, listed on the Suites page under Real-robot Suites, each with its own page suite/<id>/ (scripts/prerender.py). Edited by hand; make data does not touch this file. A suite takes the fields of a suite in exam.json and a task those of a task in tasks.json, plus: twin (the simulated task, '<suite>/<task id>', and its title), media (the task's real-robot clip, if any: poster, video, note, cover; with sim: true, a clip of the same task in simulation on the real robot's arms, shown as a simulation video), sop (its SOP picture: poster, card, aspect, note), teaser (the suite's cover: a real-robot clip where there is one, else its simulation twin's video), origin_label (the suite's Origin line) and results_note (shown in place of the results; a suite without it has no Results section). A task without twin has no Simulation twin line, and one without media.video no video. setup: the prompt the agent gets, the ## Task section of the task's instruction.md in the realworld repo (make realworld, scripts/realworld_prompts.py; the panel's Task section). repo_dir: the task's folder in the realworld repo (github.com/mll-lab-nu/embodied-first-exam-realworld, tree/main/<repo_dir>), the panel's link to its files and SOP; set by the same script. The suite's task and test counts, robot bodies and previews follow from its tasks (assets/app.js, realWorld). To add a task with its video: append one entry to the suite's tasks. To add a suite: append one entry to suites. New media go to the HF dataset under site/<suite id>/ (scripts/upload_media.py) with ?v=<sha256[:8]> in the address. A real-world suite's page has no On a real robot section: its videos are in the task panels. Every task has four versions (owner, 2026-12-13), modes [\"real\", \"real-practice\", \"realtime\", \"realtime-practice\"] (the real robot, alone or with a practice simulator first, and its simulated twin, alone or with practice), and versions {realtime: {twin}, realtime-practice: {twin, practice, sop}}: twin is the simulated twin's directory in the exam (not shown), practice the '### Practice simulator' section of instruction.with_sim.md, sop the SOP's '## 5. With simulator access' section; the panel's Four versions section. boards (a suite's two boards, realtime and realtime-practice: runs, modes, scores {mode: {run: [solved, valid, tasks]}}) and each task's rw_results ({run: {realtime, realtime-practice: S or F}}) come from the rwsim-exp results of each version's twin; they are written only when every task of the suite has a valid result for every run in both versions, and the suite page then shows the boards and a task-by-task table in its Results section. A task's media.video slot is where its own video goes (a real-robot clip, or with sim: true its simulated twin's); without it the card falls back to twin's video.",
+ "_about": "Real-robot suites: tasks set up on real robots, listed on the Suites page under Real-robot Suites, each with its own page suite/<id>/ (scripts/prerender.py). Edited by hand; make data does not touch this file. A suite takes the fields of a suite in exam.json and a task those of a task in tasks.json, plus: twin (the simulated task, '<suite>/<task id>', and its title), media (the task's real-robot clip, if any: poster, video, note, cover; with sim: true, a clip of the same task in simulation on the real robot's arms, shown as a simulation video), sop (its SOP picture: poster, card, aspect, note), teaser (the suite's cover: a real-robot clip where there is one, else its simulation twin's video), origin_label (the suite's Origin line) and results_note (shown in place of the results; a suite without it has no Results section). A task without twin has no Simulation twin line, and one without media.video no video. setup: the prompt the agent gets, the ## Task section of the task's instruction.md in the realworld repo (make realworld, scripts/realworld_prompts.py; the panel's Task section). repo_dir: the task's folder in the realworld repo (github.com/mll-lab-nu/embodied-first-exam-realworld, tree/main/<repo_dir>), the panel's link to its files and SOP; set by the same script. The suite's task and test counts, robot bodies and previews follow from its tasks (assets/app.js, realWorld). To add a task with its video: append one entry to the suite's tasks. To add a suite: append one entry to suites. New media go to the HF dataset under site/<suite id>/ (scripts/upload_media.py) with ?v=<sha256[:8]> in the address. A real-world suite's page has no On a real robot section: its videos are in the task panels. Every real task runs without or with simulator practice (owner, 2026-12-13): modes [\"real\", \"real-practice\"]; the simulated twins are not site tasks and are not counted (a real-robot suite shows its task count only). versions {realtime: {twin}, realtime-practice: {twin, practice, sop}}: twin is the simulated twin's directory in the exam (not shown), practice the '### Practice simulator' section of instruction.with_sim.md, sop the SOP's '## 5. With simulator access' section; the panel's Versions section. boards (a suite's two boards of the simulated twin, realtime and realtime-practice: runs, modes, scores {mode: {run: [solved, valid, tasks]}}), each task's rw_results ({run: {realtime, realtime-practice: S or F}}) and rw_videos ({run: {mode: {video, poster, s}}}: the official trial's video, the latest valid trial per twin directory and run) come from the rwsim-exp results; they are written only when every task of the suite has a valid result for every run in both, and the suite page then shows the boards and a task-by-task table, and each panel its agents' clips. A task's media.video slot is where its own cover video goes (a real-robot clip, or with sim: true its simulated twin's render); without it the card falls back to twin's video, else the SOP picture.",
  "_covers": "Covers (owner, 2026-12-05). A task's card and the picture at the top of its panel: its real-robot clip (media.video; media.cover, if given, is the clip on the card), else its simulation twin's video (twin.task, from data/tasks.json), else its SOP picture (sop). The task's panel always has its SOP: the overview picture (sop.poster, the layout from above beside the same scene in simulation) and the setup text (setup). A suite's cover (teaser): a real-robot clip where it has one, else a simulation video, ideally its twin tasks'. assets/app.js (realWorld) resolves the task covers.",
  "suites": [
   {
@@ -53,9 +53,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -89,6 +87,32 @@
        "realtime": "S",
        "realtime-practice": "S"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/67/6746eaba810c2cb8b34e3fe9262074b9.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/78/78117b96ab21d9955434a3c3fc984c9a.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/86/86e950f177c8e2b4f761fa213bab48a9.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/d3/d30ce7c8d5680b56e16f0ca93446f111.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/5f/5ff862aad693e81b70201051c5283609.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/d6/d6fb4320de10c6bbb9b206fd60ff5ef4.jpg",
+        "s": "S"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/bb/bbbe26f6e103cf26ec568525f1ebf35c.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/07/07ab67cfffb8a209b6f2b6696114d467.jpg",
+        "s": "S"
+       }
+      }
      }
     },
     {
@@ -100,9 +124,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -144,6 +166,32 @@
        "realtime": "S",
        "realtime-practice": "S"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/bc/bc59935d6149b70fc9aebcacb040bc6d.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/f0/f0afce5f490d1c65b54b1ea709183be3.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/e7/e7284051f9b2d493dad8cb2923ef0f4b.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/d6/d6eb33b72c88de74ba1db4e6c7931ad5.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/8e/8e2c4a3383a8ffdadce9b1ecfa38f56f.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/af/afca4e65bc113068f95b5d7b67b7994d.jpg",
+        "s": "S"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/f0/f0283e60d8cd8a74182fe6efccf0053c.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/a6/a6117bd6af34f836d270c67cd8e81fe2.jpg",
+        "s": "S"
+       }
+      }
      }
     },
     {
@@ -155,9 +203,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -199,6 +245,32 @@
        "realtime": "S",
        "realtime-practice": "S"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/da/da1e556218ae1d7eb1bf6f1a78e6e069.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/3c/3c0e967d4a1bf69566f4426f040f99aa.jpg",
+        "s": "S"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/29/29ca215248d937ac3513139e51b76fe0.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/50/5014c03ea6a38df79df370ba23833523.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/1e/1e3edcb1124cbbc381b737a760e55ab2.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/e0/e05d9870ee436ec0354bb7458b4b82d8.jpg",
+        "s": "S"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/23/23fc3c41097a926b8f6e5883729f7169.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/a2/a26e5c0f8165a45baa821a0a9d33b698.jpg",
+        "s": "S"
+       }
+      }
      }
     },
     {
@@ -210,9 +282,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -254,6 +324,32 @@
        "realtime": "F",
        "realtime-practice": "S"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/d3/d3408dd7bb2a3eabc45f163a5a15e6b0.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/d9/d9bdc4a4c0ea0c6a8f4a1e50472010f5.jpg",
+        "s": "S"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/12/126558b84dd51ac5943c39a1bfc66d7e.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/a2/a2266fd6d9e590468602f6c383d1df49.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/97/977ea8d168db0db62d1263b5862fcd06.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/a0/a04181b8b045518323e19ba0c2d50ee5.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/5f/5fc4db03d063594b6d538ef6b7145c3b.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/1c/1cc4e571ed6efc6fb9f5f3a4742d60a6.jpg",
+        "s": "S"
+       }
+      }
      }
     },
     {
@@ -265,9 +361,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -301,6 +395,32 @@
        "realtime": "S",
        "realtime-practice": "S"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/90/900e74cdc8a274437c0d2b8461aa5f80.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/f8/f8e4420de3ac60a0c66d4bf8371029b8.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/7a/7a77813fd315246ddf9133937688beb2.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/8b/8b90dfbe9aa6192a852b4b82537e874f.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/38/383b11e516a405d706ce38888f23657d.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/fc/fc0fafbafab12fc1905689c77d7d349f.jpg",
+        "s": "S"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/68/68daf73caca2ad57340d290fda8a8a8c.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/e8/e87194892277e9b77f2ca72834f6d91a.jpg",
+        "s": "S"
+       }
+      }
      }
     },
     {
@@ -312,9 +432,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -348,6 +466,32 @@
        "realtime": "S",
        "realtime-practice": "S"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/d7/d7fe208e20c1ae3ab324d1e25812cd8a.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/22/22ef6cfde95552dc06d130fe2aa8cd9a.jpg",
+        "s": "S"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/36/36b0ae093be7b21517c7e426a36a2c43.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/d2/d27a4793a405d522d3704c1632742574.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/03/039c97ddbac6de5ff7c767b6bdecb9c2.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/7e/7efaef8d87453165e2f3310f00addfae.jpg",
+        "s": "S"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/57/57d89932c6b400bfbb0346fcf970ab79.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/59/59ce9d2db7e9e5bf4e3fd406cc4ea4cf.jpg",
+        "s": "S"
+       }
+      }
      }
     },
     {
@@ -359,9 +503,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -394,6 +536,32 @@
       "claude_code-opus_5_5_rwsim-high": {
        "realtime": "F",
        "realtime-practice": "S"
+      }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/4f/4fcd0257d33a6a8882d6cd665d695166.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/e8/e87e963ab0639eb7fcaa983f4ca27999.jpg",
+        "s": "S"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/02/0282ea0717ddda0cf2d0d4807c060f68.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/00/0058dfc566a5caef3edff7a368e15834.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/ad/ad3d1e9fb57c2d13c3829906438165b4.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/48/4853a27de204408b42eae957dbd40608.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/41/41661b8eb2c03f1379223b27a7f5adcc.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/3a/3a75190bf0f062ceceab455f3c4a111a.jpg",
+        "s": "S"
+       }
       }
      }
     }
@@ -487,9 +655,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -533,9 +699,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -582,9 +746,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -628,9 +790,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -665,9 +825,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -711,9 +869,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -757,9 +913,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -803,9 +957,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -849,9 +1001,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -895,9 +1045,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -941,9 +1089,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -987,9 +1133,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -1033,9 +1177,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -1117,9 +1259,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -1162,6 +1302,32 @@
        "realtime": "F",
        "realtime-practice": "F"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/d6/d64927e04c550e854dd0bce33d3d832b.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/97/97477392c8b29451c4f95e94b7a185dc.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/76/76e91810e4dc97a191c3cb2e213bc220.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/48/482075ebf7c210f89891171c3029aa84.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/f1/f121081db3093cc8b8fd2e996f891ec3.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/b7/b77d0e67a6db3ddf18b3e1bd71df4fe9.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/c0/c0a5625990bc3940d185abd5ced91e3c.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/bf/bf3fda7e852c6a5257da8dad535238e6.jpg",
+        "s": "F"
+       }
+      }
      }
     },
     {
@@ -1174,9 +1340,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -1219,6 +1383,32 @@
        "realtime": "F",
        "realtime-practice": "F"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/3c/3c2bb3133ad94e74281e7b63e9096a3e.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/f3/f387efbd10e0d7f2f0f50de22a19c40b.jpg",
+        "s": "S"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/a5/a50715fa71ef23f8cb51e1e32098fc63.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/61/61f04f070fb90b6a81ca4f85609e398b.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/c6/c6860ea9119cd19abe4943ce6fec3db2.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/9c/9c345c9713b81507c180a09df1c190a3.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/0c/0c86e53c18a2ad898a40144f682a6b9f.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/4e/4e6fb9c278c3d8ac8a38dd33da3845db.jpg",
+        "s": "F"
+       }
+      }
      }
     },
     {
@@ -1231,9 +1421,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -1276,6 +1464,32 @@
        "realtime": "F",
        "realtime-practice": "F"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/20/20105fac49a1ae6c65969c47e4bd1194.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/8b/8b1cfe0e8c3ca2f88bfe5bdf8ad9da86.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/fd/fd08061fed728b507717db1ecac01595.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/81/81d82fd8d021605c21370e029c242cfe.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/07/074080dbed66754e18662619788d47da.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/01/015a01b9e41c1992f30e9357a9e1f31b.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/2d/2d134be4b4feede16e9e0e9f6e8f506b.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/2a/2a4c7498262e73dfeea1128dd590f3ed.jpg",
+        "s": "F"
+       }
+      }
      }
     },
     {
@@ -1288,9 +1502,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -1324,6 +1536,32 @@
        "realtime": "F",
        "realtime-practice": "S"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/b1/b1207301ad006a66d12625e443df16b1.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/8a/8a51584cb5ce7e380abb547dd2edb9af.jpg",
+        "s": "S"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/80/8098d169fa5cede75a02c230d6b4319b.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/f4/f468cd22a5940d0223ff3693c5a4b4bf.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/37/376b2ce98400efec23846f7573cd0856.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/99/990e6153239bc8a0e29d39420f383bb1.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/ce/ce426a4fa3598e4a9946d4fa95b68a71.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/05/051cd07a2ba0a8f26d7161fa17691d7e.jpg",
+        "s": "S"
+       }
+      }
      }
     },
     {
@@ -1336,9 +1574,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -1381,6 +1617,32 @@
        "realtime": "F",
        "realtime-practice": "F"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/f7/f746c9f5c76e83a27d70c332cce8c655.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/38/387ba8e6565d1f9ca458227e50c16a2b.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/d8/d83834985f1517070ee750b4229bdd5c.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/00/001a77ae9b6f53a7f14e0c624294ea3c.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/39/3998124906947c2d095d138d4c8f1c47.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/8f/8f345a937c547be14ad410816237b96a.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/61/611ed05c334d907746f60cec96d9c30a.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/64/6410d41bf5dc2aa2adba97d51a39650a.jpg",
+        "s": "F"
+       }
+      }
      }
     },
     {
@@ -1393,9 +1655,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -1438,6 +1698,32 @@
        "realtime": "F",
        "realtime-practice": "F"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/0c/0cdd670ceec8157cfc817c9506c74b5f.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/8f/8f6ceac9eb8513ad20377fa23394e2c3.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/9c/9cf155f8c55e6b0bc1823e9d9daeb186.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/0f/0fdc4ed487670405c094b9e783e04e5d.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/47/4777d6c3adf0a3a770ed6da0a374b225.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/a3/a3f6242e0495b174d39cf1685f447548.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/c2/c2058cb5de469b4c29949b592d3f7a2a.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/ab/aba0a21bc7c14241034e971f051756a2.jpg",
+        "s": "F"
+       }
+      }
      }
     },
     {
@@ -1450,9 +1736,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -1495,6 +1779,32 @@
        "realtime": "F",
        "realtime-practice": "F"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/81/810ce5d7b2d7e2c0cdf6643b5ad1e61f.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/a0/a0c1fce9f22406e661da8f3bb64651b5.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/e2/e2fe0e3dea128789f8af0de56ef35d20.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/14/14f5eb8af219334ef5429943ea3e9541.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/8f/8f92fb5e13e632cdf30fc66fa693d064.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/81/810d6c332e1b6b2abbf87f1a7fc184d0.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/04/041513b54e29c4e5f0e2aa11360647e7.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/95/957ff4d1dd0350a5e21df7816b6dd6d3.jpg",
+        "s": "F"
+       }
+      }
      }
     },
     {
@@ -1507,9 +1817,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -1552,6 +1860,32 @@
        "realtime": "S",
        "realtime-practice": "S"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/7d/7dfa5e7de90469acc9a3d1f11536554a.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/e8/e8829471ab3e8caef73f78ff725fcf5f.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/77/77d48fb04382d77797009c2dc4eb58be.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/81/8162e6272ab8399f4b53984cc5483f65.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/9f/9f215c0d3b70c04a590ac206d48ab50a.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/4e/4edacdf666a5f7d64e34617178084f94.jpg",
+        "s": "S"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/52/522b0f0624a846c116f77d5e22b334bb.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/b3/b3767824962b518b967f4fab304b3aa9.jpg",
+        "s": "S"
+       }
+      }
      }
     },
     {
@@ -1564,9 +1898,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -1609,6 +1941,32 @@
        "realtime": "F",
        "realtime-practice": "F"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/45/4503b69c320a7d22b9f2c886fae42aa2.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/b1/b1b1672ec75fccfcb5ff353c698ab37f.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/39/3975ceb864157bc436ad0b84697df5a2.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/e2/e27524be7be08f4ea9836c0635ac7fea.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/c4/c457079be793800675078b35a29be260.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/31/3149a1ae5f63b168756dd2c421877dcc.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/ae/ae405bd046fe850499ccc4d07d63199e.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/ad/adf50e43f56eeaa9b7089f0854a39bd6.jpg",
+        "s": "F"
+       }
+      }
      }
     },
     {
@@ -1621,9 +1979,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -1666,6 +2022,32 @@
        "realtime": "F",
        "realtime-practice": "S"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/5c/5c219a12f116983938927e00d233da8c.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/e4/e48cadbf22b3125b8c180267fb52445e.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/28/28314ad6fcd0cb8a350a705f7764e2af.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/e2/e27d25746204b5653270f2a33e80ed6e.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/40/403b7cca5c79c34ff5aba7a900e3ca28.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/38/3840ccea75393f1241b95f0e21abea50.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/c6/c6db90b5b8f7f9267fb9872dbb27b772.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/ba/bae3f403f7ae1282fc0c3485b31e83f8.jpg",
+        "s": "S"
+       }
+      }
      }
     },
     {
@@ -1678,9 +2060,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -1723,6 +2103,32 @@
        "realtime": "F",
        "realtime-practice": "F"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/b2/b2440652a697debcabbc53976377b026.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/1f/1fbf6a9b29ebced6a4c155c5f6ca7346.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/62/62901e5e42d6d254fc6989ec0e18afaa.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/f3/f3131af08b5eff18b0a69748a0873f9b.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/f1/f1dda7379b433d42867c87edff03ebbc.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/46/4669cd9bfa62567a941dbe68f8f6f9cb.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/a1/a1316b683908e195c6774edc39c127ce.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/cc/cc6787f54b08dc525bad1f96bee10b16.jpg",
+        "s": "F"
+       }
+      }
      }
     },
     {
@@ -1735,9 +2141,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -1780,6 +2184,32 @@
        "realtime": "F",
        "realtime-practice": "F"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/ba/ba9cdbcb497e02ee909450066120190c.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/eb/eb786ec731e2c7ecd0b72c791f65d4c7.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/7e/7ef4186f81e5b60db2b84fdc677b10e9.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/94/94dc6a9e425ecad804a5523dacb44a92.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/ab/ab5592e5ca2e4eef87fce7e9b159e56f.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/09/09db0cadc4c0b2cde835e6c1b65b739b.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/b3/b351f0813c1bad298fb2972971475955.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/8f/8fa3a740ed97023f9983f4029c6c9a30.jpg",
+        "s": "F"
+       }
+      }
      }
     },
     {
@@ -1792,9 +2222,7 @@
      "body": "bimanual",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -1837,6 +2265,32 @@
        "realtime": "F",
        "realtime-practice": "S"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/e1/e10fa4822b6e77a319a7bb22a904b422.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/7b/7b8c4316b8967ffe0dc0a23dcf5c8623.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/2f/2fd22221f7c272c6747d897c91b964d4.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/56/562172474c645e143e60f9b213818522.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/55/5586c6e33e5b2615d424657d20f403ce.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/8c/8c3a174e2c812a58fdce945fa9541c33.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/42/422aee43082955b6c0601e0e74351146.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/a9/a99ed1a52e0d0daceacbfe3d3357f250.jpg",
+        "s": "S"
+       }
+      }
      }
     },
     {
@@ -1849,9 +2303,7 @@
      "body": "arm",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -1894,6 +2346,32 @@
        "realtime": "F",
        "realtime-practice": "F"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/be/be0dd1c048d6889312673b80fe3a7bfe.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/26/26a172eb82674cccb5f4d5f92933263f.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/37/3751a56c15350e6d199a593cee1de81c.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/09/0995251ee1e44f4a03f19c1da6a00daa.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/cc/ccbdda6022136a27c7bd6df42dabc0da.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/e6/e63ff35fcb1acf375df33155fc368e68.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/40/40604c2e51d95f77ec6d7103443d110e.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/7f/7fc6088380bc9ae28c8245ee03bbbf1e.jpg",
+        "s": "F"
+       }
+      }
      }
     },
     {
@@ -1906,9 +2384,7 @@
      "body": "arm",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -1951,6 +2427,32 @@
        "realtime": "S",
        "realtime-practice": "S"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/6b/6b1821b9a2e7b8a2b026c460e7583b79.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/42/4255e15cbbcb514a534aef99ae6e8087.jpg",
+        "s": "S"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/65/658db53a65367a408bac8193810df4ab.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/36/364c3fe67f0a81284b73cc3ef667e079.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/c4/c4fda4bc484b71c1e70748bdad14e81d.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/1a/1a8441d730149dbeb175d7a213be5d9d.jpg",
+        "s": "S"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/84/84965caa5813085fcfa9a55e3762c564.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/b4/b4dede748270674262303cd7324839e3.jpg",
+        "s": "S"
+       }
+      }
      }
     },
     {
@@ -1963,9 +2465,7 @@
      "body": "arm",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -2008,6 +2508,32 @@
        "realtime": "F",
        "realtime-practice": "F"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/ee/ee2efe71f86a488e4fd72722ad95eb0f.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/5b/5bb5fba204e3157a7e1e7cbe834109d0.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/c3/c304441d49cd6648feb8767537978921.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/94/9426ac0658f1cdc9fc8b559c6b5c3307.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/a8/a873c148a9a6b84e60a2d1d8a2632bc2.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/17/174284abad75e373ed6336ca10dcece9.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/ce/cead63fac595d616f555a94e141afb0f.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/c2/c259d67c705982fd4193ff027043c681.jpg",
+        "s": "F"
+       }
+      }
      }
     },
     {
@@ -2020,9 +2546,7 @@
      "body": "arm",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -2065,6 +2589,32 @@
        "realtime": "F",
        "realtime-practice": "F"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/09/099773a74e063eb54a1bdbda140f44f8.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/a4/a43f66518cfd507c17bac6941d87de5d.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/ee/ee98b123b8cab19d75bde0bc9751501d.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/b5/b5ec7b7c2a00a0dbf3ffbe23b59b5e07.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/22/22217dd25423641f84e6dd439c8bcbac.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/83/8395075782217ee0c1bbd8f9f5d3f635.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/ba/ba601f92e119acba51d1c4b6db29b6bc.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/6b/6b6b998352fb48b7f4a96e8099e754f2.jpg",
+        "s": "F"
+       }
+      }
      }
     },
     {
@@ -2077,9 +2627,7 @@
      "body": "arm",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -2122,6 +2670,32 @@
        "realtime": "F",
        "realtime-practice": "S"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/83/83df7b541eb1533ce2ae74c3901e3387.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/33/331982f1acc600a08c230c61cdc870e7.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/e2/e25a30c7ca4a345b25faa9f537538810.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/e4/e4a29b268ad393a5318e303ec76573e3.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/55/557c81377aa9e17a639bae2d55d3b99b.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/92/92df699d892eb2b793f2ce70f4a7ae9f.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/d6/d6e8f3a5530f0874c7aa62e73784809d.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/fe/fe022a76949d92fc5764b09e0dc64424.jpg",
+        "s": "S"
+       }
+      }
      }
     },
     {
@@ -2134,9 +2708,7 @@
      "body": "arm",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -2179,6 +2751,32 @@
        "realtime": "F",
        "realtime-practice": "F"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/e0/e06f08a2ef69adf002186af708ea5d7d.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/9e/9ec4bba941e0b4175a1a1f5a25452fc7.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/56/5634e6446ee3349c6dd44e3355c549a9.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/f5/f562d6980480052919c463baa190e4ed.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/d7/d72f847a2a2304a1fabc735689c7eb97.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/06/065bd1e95c0b9c7597581197b999e12d.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/46/46fd297857fe525a7a4450c8a2d3183e.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/e8/e8d1fc1dacad2edbc44bb28acb09913e.jpg",
+        "s": "F"
+       }
+      }
      }
     },
     {
@@ -2191,9 +2789,7 @@
      "body": "arm",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -2236,6 +2832,32 @@
        "realtime": "S",
        "realtime-practice": "S"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/54/54f85fa8793fa2937ef0e307a38aa8b6.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/f0/f09c1892081ee11719bb83d34c14821b.jpg",
+        "s": "S"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/38/3894d23aca2648e04d0c687ee0c53316.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/17/17da05280891876ca0ccd620856b51be.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/32/32b78475f0b11cde396e33ce5876fd7b.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/57/57a2774df8a0edd17929cf68cd407bd0.jpg",
+        "s": "S"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/21/21676d86e1680cba097434a02388a643.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/9c/9cee9ba850efb34d4722a29426d0fed5.jpg",
+        "s": "S"
+       }
+      }
      }
     },
     {
@@ -2248,9 +2870,7 @@
      "body": "arm",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -2293,6 +2913,32 @@
        "realtime": "F",
        "realtime-practice": "S"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/b8/b804ab2bf4e9f0565c841920040b8475.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/48/486966fb92598e613bc9fe7df7fef8b5.jpg",
+        "s": "S"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/1e/1e3a270b6850e2f434a15c91da49c630.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/18/18d3347646893d6debb111d5f6b5d889.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/ac/ac7ccd297bb803ae6e0f8b0a252e3304.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/b1/b1f29c5fc068aba03d3895f62e07170e.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/f9/f997154909b80e6147617d0d988487a6.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/81/814cb350747571062f33b1e9164670dc.jpg",
+        "s": "S"
+       }
+      }
      }
     },
     {
@@ -2305,9 +2951,7 @@
      "body": "arm",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -2350,6 +2994,32 @@
        "realtime": "F",
        "realtime-practice": "S"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/92/92179ede979ffb964f090464f7de1071.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/02/021199d05672130557dc203b752dec81.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/14/1456c3411f0e3a13deff4c818679a3d5.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/7b/7b720507c85057e510f3e4c763c9b041.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/54/54b44f8817a3245ac800870f8efa1bb7.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/11/11a1e72c761894217b6c925495d5e72a.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/6a/6ae459c54dfcaecf0a2ed352dc945635.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/9f/9f7d903686da13e041e6c4d79687a8d5.jpg",
+        "s": "S"
+       }
+      }
      }
     },
     {
@@ -2362,9 +3032,7 @@
      "body": "arm",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -2398,6 +3066,32 @@
        "realtime": "F",
        "realtime-practice": "S"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/3d/3d8bf8cf8f589cfa746dae7bc030e294.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/99/99702b4cfce921f5b71f0c87c5efce16.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/3e/3e95796a9e0f18a943f61e9f70f76c51.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/bd/bd55e079eaf693505b2190ff822d1e2e.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/c4/c4d7df296a54ef7f53c53d9cefae1f0a.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/bd/bd824ba476878ad4aea7119ed6f259b2.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/46/4693a3937893e9fe37be704da4212b1c.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/4b/4b06b37216dd1bb98cf2698d177909bd.jpg",
+        "s": "S"
+       }
+      }
      }
     },
     {
@@ -2410,9 +3104,7 @@
      "body": "arm",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -2455,6 +3147,32 @@
        "realtime": "F",
        "realtime-practice": "S"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/65/6514de231f19235a4398259ad634b09a.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/1e/1e2a29e9db9bad403b6e9d0a7273e746.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/76/76a8a4b2bf96af00ac2e92fcc49f36d1.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/65/65f961341b504323f1ed2343ae2d3ee4.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/08/083864e76bdfdd45b017b7d0ea7b8d2c.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/5e/5e31b68efbfbbe22f7534828cf8cffb3.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/0a/0a1178dcd2fb5894c5ec1fd80d101a7e.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/ee/ee88f2eab29829b886a3b0c140c613df.jpg",
+        "s": "S"
+       }
+      }
      }
     },
     {
@@ -2467,9 +3185,7 @@
      "body": "arm",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -2511,6 +3227,32 @@
       "claude_code-opus_5_5_rwsim-high": {
        "realtime": "F",
        "realtime-practice": "S"
+      }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/4a/4a8ffe74784bb399acf2ed66e2c31d28.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/00/001f0ed8c8131d55be9a2e4695ed8051.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/0d/0d4fd702e49ad6f46141181d462fae2d.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/66/66de44cd60c6f10621983338b58fddc7.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/ab/abe85cf63076dfbf6e4533c1cf32dc24.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/2b/2b3f8bb1993a25e3acddead2680ac13b.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/59/594103bb978ba7998a8270e5ef0029ba.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/71/711ad57ac8a9b96585b8f4aa97ab490c.jpg",
+        "s": "S"
+       }
       }
      }
     }
@@ -2604,9 +3346,7 @@
      "body": "arm",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "setup": "A real I2RT YAM arm holds a Chinese writing brush (linear 4310 gripper, closed on a printed brush adapter) above a writing board.\nCopy the target picture `/app/task/target.png` onto the main sheet with the brush and ink: the character 文 in cursive\nscript (草书), after Zhang Xu's Four Ancient Poems (張旭《古詩四帖》, Tang dynasty), **in at most 2 strokes**.\n\n1. The brush starts inked; dip it in the ink dish again whenever it needs more, as often as you like.\n2. Write each stroke as one continuous contact with the paper, pressing deeper where the stroke is wider, then lift.\n3. When the character is done, call `/finish`.\n\nThe practice sheet is yours to try the brush on. Ink is permanent: nothing on the main sheet can be removed. After a\nreset the main and practice sheets are new and the brush is inked again.",
@@ -2636,6 +3376,32 @@
        "realtime": "F",
        "realtime-practice": "F"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/24/24337980624fbf5db22e5de1f5b3314c.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/10/10bde43547aaced2838e7d32b9f6394c.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/2c/2c6c43369b85c4d833d5aa48dbaa4138.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/70/70173b66504bb223b7f48c6a8b4810dc.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/71/712fbdbf562e1fc5fc182ff240758711.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/01/01adc12a52ccf04e618f961c178f6934.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/22/22f00a1c334772ab8e1a4c343daa7391.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/aa/aa276384715d653cc3915baaceb5a38e.jpg",
+        "s": "F"
+       }
+      }
      }
     },
     {
@@ -2647,9 +3413,7 @@
      "body": "arm",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "setup": "A real I2RT YAM arm holds a Chinese writing brush (linear 4310 gripper, closed on a printed brush adapter) above a writing board.\nCopy the target picture `/app/task/target.png` onto the main sheet with the brush and ink: the character 真 in cursive\nscript (草书), after Zhang Xu's Four Ancient Poems (張旭《古詩四帖》, Tang dynasty), **in at most 3 strokes**.\n\n1. The brush starts inked; dip it in the ink dish again whenever it needs more, as often as you like.\n2. Write each stroke as one continuous contact with the paper, pressing deeper where the stroke is wider, then lift.\n3. When the character is done, call `/finish`.\n\nThe practice sheet is yours to try the brush on. Ink is permanent: nothing on the main sheet can be removed. After a\nreset the main and practice sheets are new and the brush is inked again.",
@@ -2679,6 +3443,32 @@
        "realtime": "F",
        "realtime-practice": "F"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/0b/0bdea95aec4a6c3cb469b89a1b4c142c.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/cc/cc44a7849c8b1995fb50ca708200998f.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/53/53efd81d50264133b502b71a402bc01b.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/ee/eeda257dbbabc4261b8b78702dbdfec6.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/77/77ea96a20ef6e26925837284cfd646f4.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/e4/e457b0f8c9fb5b260df6ba177b735085.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/af/af54b40b057d229f7a865f037aa2fcc2.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/e9/e9dfeff10ad9cda7d7e29fd2ee7bcc40.jpg",
+        "s": "F"
+       }
+      }
      }
     },
     {
@@ -2690,9 +3480,7 @@
      "body": "arm",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "setup": "A real I2RT YAM arm holds a Chinese writing brush (linear 4310 gripper, closed on a printed brush adapter) above a writing board.\nCopy the target picture `/app/task/target.png` onto the main sheet with the brush and ink: a Zen brush circle (ensō),\n**in one single stroke**.\n\n1. The brush starts inked; dip it in the ink dish again if you want more.\n2. Put the brush down on the main sheet and write the whole ring as one continuous contact, pressing deeper where the\n   ring is wider, then lift. Lifting and putting the brush down again makes a second stroke.\n3. Call `/finish`.\n\nThe practice sheet is yours to try the brush on, with as many dips as you like. Ink is permanent: nothing on the main\nsheet can be removed. After a reset the main and practice sheets are new and the brush is inked again.",
@@ -2722,6 +3510,32 @@
        "realtime": "F",
        "realtime-practice": "F"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/6f/6f6d8f141934904b3b2d99207a1b5de6.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/e6/e6916bf69537f0bca52c2f874a969f6d.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/06/06275aeb73c0dae50dc0745757d055de.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/95/95537933e307a9e53ac0f4e75232a848.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/35/358610c8aebb3e6c5474f9106c1ae5a9.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/a1/a10b937c2e8088e8e6c5bf96d0d7d1dc.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/90/90e54ab6618850c30d666926d28e0093.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/fa/faeb7eca1ca6f2afffd9d67fc52398aa.jpg",
+        "s": "F"
+       }
+      }
      }
     },
     {
@@ -2733,9 +3547,7 @@
      "body": "arm",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "twin": {
@@ -2770,6 +3582,32 @@
        "realtime": "F",
        "realtime-practice": "F"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/32/329bd4fa87482e2fa9e1adf341337f23.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/bf/bf414c925e533c2497632e660b8a4cb0.jpg",
+        "s": "S"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/55/55f5e4bd8c5269086e0ec544217ffde0.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/9b/9bad3a4c8e8a181579f33d7653651a29.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/96/96cca142d9daf652aeff9f62e6bacd1d.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/92/92701cfe127178fa64be4a674619bbf8.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/5b/5bb47d4acfa42a3bd00301b52b8da76f.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/a4/a4b35cc32d3ddf6de7a6a8ad27050d50.jpg",
+        "s": "F"
+       }
+      }
      }
     },
     {
@@ -2781,9 +3619,7 @@
      "body": "arm",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "setup": "A real I2RT YAM arm holds a Chinese writing brush (linear 4310 gripper, closed on a printed brush adapter) above a writing board.\nCopy the target picture `/app/task/target.png` onto the main sheet with the brush and ink: the character 風 in running\nscript (行书), after the Shenlong copy of Wang Xizhi's Preface to the Orchid Pavilion Poems (神龍本《蘭亭序》, attributed to\n馮承素, Tang dynasty), **in at most 6 strokes**.\n\n1. The brush starts inked; dip it in the ink dish again whenever it needs more, as often as you like.\n2. Write each stroke as one continuous contact with the paper, pressing deeper where the stroke is wider, then lift.\n3. When the character is done, call `/finish`.\n\nThe practice sheet is yours to try the brush on. Ink is permanent: nothing on the main sheet can be removed. After a\nreset the main and practice sheets are new and the brush is inked again.",
@@ -2813,6 +3649,32 @@
        "realtime": "F",
        "realtime-practice": "F"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/54/549d268302e53e67c05c96c0c867c4a6.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/12/12e2583811fe0b95002c47f4c02dee59.jpg",
+        "s": "S"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/83/83c5d3e5ad16f19409cab4736a2b5b15.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/3b/3b988bca113e329cad0c19244287a400.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/85/8548ea50897a52727dc432e614812321.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/84/84a66cd8db4cece6af08411a9c3193d2.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/3b/3b6eaf083eed22ef3fcfe09708d11353.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/b0/b010ada7839e3869d5f746592ec2af3e.jpg",
+        "s": "F"
+       }
+      }
      }
     },
     {
@@ -2824,9 +3686,7 @@
      "body": "arm",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "setup": "A real I2RT YAM arm holds a Chinese writing brush (linear 4310 gripper, closed on a printed brush adapter) above a writing board.\nCopy the target picture `/app/task/target.png` onto the main sheet with the brush and ink: the character 和 in running\nscript (行书), after the Shenlong copy of Wang Xizhi's Preface to the Orchid Pavilion Poems (神龍本《蘭亭序》, attributed to\n馮承素, Tang dynasty), **in at most 6 strokes**.\n\n1. The brush starts inked; dip it in the ink dish again whenever it needs more, as often as you like.\n2. Write each stroke as one continuous contact with the paper, pressing deeper where the stroke is wider, then lift.\n3. When the character is done, call `/finish`.\n\nThe practice sheet is yours to try the brush on. Ink is permanent: nothing on the main sheet can be removed. After a\nreset the main and practice sheets are new and the brush is inked again.",
@@ -2856,6 +3716,32 @@
        "realtime": "F",
        "realtime-practice": "F"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/a4/a4bd2cf5482ac59acc06c845e63531b4.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/36/3616b36ac93c79e55dca03c9889d6728.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/a4/a4534de2b06f61a154c5a376fde2b4d1.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/1d/1d2a019a7d25a52d131d76acffad9a19.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/e3/e3dc035a66c0c84e19b7d807b5872ade.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/72/72256bdda4bc27d2620feaa3cf13fb51.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/29/297686161f70ad2cfc13d93f137aca53.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/0d/0da036775c2754e51715034fab9a0e64.jpg",
+        "s": "F"
+       }
+      }
      }
     },
     {
@@ -2867,9 +3753,7 @@
      "body": "arm",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "setup": "A real I2RT YAM arm holds a Chinese writing brush (linear 4310 gripper, closed on a printed brush adapter) above a writing board.\nCopy the target picture `/app/task/target.png` onto the main sheet with the brush and ink: the character 年 in running\nscript (行书), after the Shenlong copy of Wang Xizhi's Preface to the Orchid Pavilion Poems (神龍本《蘭亭序》, attributed to\n馮承素, Tang dynasty), **in at most 7 strokes**.\n\n1. The brush starts inked; dip it in the ink dish again whenever it needs more, as often as you like.\n2. Write each stroke as one continuous contact with the paper, pressing deeper where the stroke is wider, then lift.\n3. When the character is done, call `/finish`.\n\nThe practice sheet is yours to try the brush on. Ink is permanent: nothing on the main sheet can be removed. After a\nreset the main and practice sheets are new and the brush is inked again.",
@@ -2899,6 +3783,32 @@
        "realtime": "F",
        "realtime-practice": "F"
       }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/f9/f9d36623ac3c0674f78060e48489098e.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/a3/a3b8b9c9a798a85055e04515c83ded1c.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/24/24941ac61266a843758fae578000b5d8.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/6e/6e98d177aa584a8f04e40a5980835933.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/df/df265c12ebad3400904ac110938c48cb.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/7b/7b21c633149800dff9cab23ea110cd26.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/19/1936e555c39a8f038f9c9aad2b3a0513.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/24/2413437c9a3f47156138aca99f3dba8a.jpg",
+        "s": "F"
+       }
+      }
      }
     },
     {
@@ -2910,9 +3820,7 @@
      "body": "arm",
      "modes": [
       "real",
-      "real-practice",
-      "realtime",
-      "realtime-practice"
+      "real-practice"
      ],
      "budget_min": 60,
      "setup": "A real I2RT YAM arm holds a Chinese writing brush (linear 4310 gripper, closed on a printed brush adapter) above a writing board.\nCopy the target picture `/app/task/target.png` onto the main sheet with the brush and ink: the character 山 in running\nscript (行书), after the Shenlong copy of Wang Xizhi's Preface to the Orchid Pavilion Poems (神龍本《蘭亭序》, attributed to\n馮承素, Tang dynasty), **in at most 4 strokes**.\n\n1. The brush starts inked; dip it in the ink dish again whenever it needs more, as often as you like.\n2. Write each stroke as one continuous contact with the paper, pressing deeper where the stroke is wider, then lift.\n3. When the character is done, call `/finish`.\n\nThe practice sheet is yours to try the brush on. Ink is permanent: nothing on the main sheet can be removed. After a\nreset the main and practice sheets are new and the brush is inked again.",
@@ -2941,6 +3849,32 @@
       "claude_code-opus_5_5_rwsim-high": {
        "realtime": "F",
        "realtime-practice": "F"
+      }
+     },
+     "rw_videos": {
+      "codex-gpt6_1_sol_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/65/652a90cdbc68f28d490c3b9bb04f922f.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/80/806f60888f167709f0ebffb603681b20.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/44/440f14431ea83751bbeb28440c7be0f7.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/91/91459bd6266e263545a7668f5c1bef03.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-opus_5_5_rwsim-high": {
+       "realtime": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/62/6298a988a5fa27339b4900000732a5ae.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/4b/4b8f8181350fd24c15baf206bf9984ae.jpg",
+        "s": "F"
+       },
+       "realtime-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/e7/e7bed96479fab08c6e74497a13733fd2.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/88/889364bf52460408bc377ad23ec23eb1.jpg",
+        "s": "F"
+       }
       }
      }
     }
