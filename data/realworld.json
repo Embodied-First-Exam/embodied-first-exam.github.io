@@ -286,6 +286,9 @@
       },
       "claude_code-opus_5_5_rwsim-high": {
        "sim": "F"
+      },
+      "claude_code-fable_5_2_rwsim-high": {
+       "sim": "S"
       }
      },
      "rw_videos": {
@@ -301,6 +304,13 @@
         "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/97/977ea8d168db0db62d1263b5862fcd06.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/a0/a04181b8b045518323e19ba0c2d50ee5.jpg",
         "s": "F"
+       }
+      },
+      "claude_code-fable_5_2_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/5b/5b7b73b88222f0ed37ed3457e33fe24d.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/c0/c020b1e216844903f95cd43f5a9d872c.jpg",
+        "s": "S"
        }
       }
      }
@@ -517,6 +527,18 @@
       "model": "Claude Opus 5.5",
       "harness": "Claude Code",
       "effort": "high"
+     },
+     {
+      "id": "claude_code-fable_5_2_rwsim-high",
+      "model": "Claude Fable 5.2",
+      "harness": "Claude Code",
+      "effort": "high"
+     },
+     {
+      "id": "codex-gpt6_2_astra_rwsim-high",
+      "model": "GPT-6.2 Astra",
+      "harness": "Codex",
+      "effort": "high"
      }
     ],
     "tables": [
@@ -554,6 +576,16 @@
        0,
        0,
        7
+      ],
+      "claude_code-fable_5_2_rwsim-high": [
+       0,
+       0,
+       7
+      ],
+      "codex-gpt6_2_astra_rwsim-high": [
+       0,
+       0,
+       7
       ]
      },
      "sim": {
@@ -565,6 +597,16 @@
       "claude_code-opus_5_5_rwsim-high": [
        5,
        7,
+       7
+      ],
+      "claude_code-fable_5_2_rwsim-high": [
+       1,
+       1,
+       7
+      ],
+      "codex-gpt6_2_astra_rwsim-high": [
+       0,
+       0,
        7
       ]
      }
@@ -1476,6 +1518,18 @@
       "model": "Claude Opus 5.5",
       "harness": "Claude Code",
       "effort": "high"
+     },
+     {
+      "id": "claude_code-fable_5_2_rwsim-high",
+      "model": "Claude Fable 5.2",
+      "harness": "Claude Code",
+      "effort": "high"
+     },
+     {
+      "id": "codex-gpt6_2_astra_rwsim-high",
+      "model": "GPT-6.2 Astra",
+      "harness": "Codex",
+      "effort": "high"
      }
     ],
     "tables": [
@@ -1513,6 +1567,16 @@
        0,
        0,
        13
+      ],
+      "claude_code-fable_5_2_rwsim-high": [
+       0,
+       0,
+       13
+      ],
+      "codex-gpt6_2_astra_rwsim-high": [
+       0,
+       0,
+       13
       ]
      },
      "sim": {
@@ -1524,6 +1588,16 @@
       "claude_code-opus_5_5_rwsim-high": [
        9,
        13,
+       13
+      ],
+      "claude_code-fable_5_2_rwsim-high": [
+       0,
+       0,
+       13
+      ],
+      "codex-gpt6_2_astra_rwsim-high": [
+       0,
+       0,
        13
       ]
      }
@@ -2782,6 +2856,10 @@
       "claude_code-opus_5_5_rwsim-high": {
        "sim": "F",
        "sim-practice": "F"
+      },
+      "claude_code-fable_5_2_rwsim-high": {
+       "sim": "F",
+       "sim-practice": "S"
       }
      },
      "rw_videos": {
@@ -2807,6 +2885,18 @@
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/40/40604c2e51d95f77ec6d7103443d110e.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/7f/7fc6088380bc9ae28c8245ee03bbbf1e.jpg",
         "s": "F"
+       }
+      },
+      "claude_code-fable_5_2_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/15/15901460d00ab9d0fdb87e7479c1a55a.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/26/263f1e8afcd36635dca202459397cc5e.jpg",
+        "s": "F"
+       },
+       "sim-practice": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/4d/4df048f35b08521993e5c5d3d064544a.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/9a/9a5655b2f689e70477c1b33c8295600c.jpg",
+        "s": "S"
        }
       }
      }
@@ -2871,6 +2961,9 @@
       "claude_code-opus_5_5_rwsim-high": {
        "sim": "S",
        "sim-practice": "S"
+      },
+      "claude_code-fable_5_2_rwsim-high": {
+       "sim": "S"
       }
      },
      "rw_videos": {
@@ -2895,6 +2988,13 @@
        "sim-practice": {
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/84/84965caa5813085fcfa9a55e3762c564.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/b4/b4dede748270674262303cd7324839e3.jpg",
+        "s": "S"
+       }
+      },
+      "claude_code-fable_5_2_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/b4/b40e3f6c7652024e5b3986e0e76dc522.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/c4/c444c41b7dcf5d8d46078c08d0f0a226.jpg",
         "s": "S"
        }
       }
@@ -3804,6 +3904,18 @@
       "model": "Claude Opus 5.5",
       "harness": "Claude Code",
       "effort": "high"
+     },
+     {
+      "id": "claude_code-fable_5_2_rwsim-high",
+      "model": "Claude Fable 5.2",
+      "harness": "Claude Code",
+      "effort": "high"
+     },
+     {
+      "id": "codex-gpt6_2_astra_rwsim-high",
+      "model": "GPT-6.2 Astra",
+      "harness": "Codex",
+      "effort": "high"
      }
     ],
     "tables": [
@@ -3853,6 +3965,16 @@
        0,
        0,
        25
+      ],
+      "claude_code-fable_5_2_rwsim-high": [
+       0,
+       0,
+       25
+      ],
+      "codex-gpt6_2_astra_rwsim-high": [
+       0,
+       0,
+       25
       ]
      },
      "real-practice": {
@@ -3862,6 +3984,16 @@
        25
       ],
       "claude_code-opus_5_5_rwsim-high": [
+       0,
+       0,
+       25
+      ],
+      "claude_code-fable_5_2_rwsim-high": [
+       0,
+       0,
+       25
+      ],
+      "codex-gpt6_2_astra_rwsim-high": [
        0,
        0,
        25
@@ -3877,6 +4009,16 @@
        3,
        25,
        25
+      ],
+      "claude_code-fable_5_2_rwsim-high": [
+       1,
+       2,
+       25
+      ],
+      "codex-gpt6_2_astra_rwsim-high": [
+       0,
+       0,
+       25
       ]
      },
      "sim-practice": {
@@ -3888,6 +4030,16 @@
       "claude_code-opus_5_5_rwsim-high": [
        11,
        25,
+       25
+      ],
+      "claude_code-fable_5_2_rwsim-high": [
+       1,
+       1,
+       25
+      ],
+      "codex-gpt6_2_astra_rwsim-high": [
+       0,
+       0,
        25
       ]
      }
@@ -3970,6 +4122,9 @@
       },
       "claude_code-opus_5_5_rwsim-high": {
        "sim": "F"
+      },
+      "claude_code-fable_5_2_rwsim-high": {
+       "sim": "S"
       }
      },
      "rw_videos": {
@@ -3985,6 +4140,13 @@
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/71/712fbdbf562e1fc5fc182ff240758711.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/01/01adc12a52ccf04e618f961c178f6934.jpg",
         "s": "F"
+       }
+      },
+      "claude_code-fable_5_2_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/34/34aca0b8a2674ec0cbca7faffc744902.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/b6/b60545056d50b9e417421da75ad7518e.jpg",
+        "s": "S"
        }
       }
      }
@@ -4032,6 +4194,9 @@
       },
       "claude_code-opus_5_5_rwsim-high": {
        "sim": "F"
+      },
+      "claude_code-fable_5_2_rwsim-high": {
+       "sim": "F"
       }
      },
      "rw_videos": {
@@ -4046,6 +4211,13 @@
        "sim": {
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/77/77ea96a20ef6e26925837284cfd646f4.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/e4/e457b0f8c9fb5b260df6ba177b735085.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-fable_5_2_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/07/0732bd7b3d90643f7b72468b9c713b80.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/39/3913636d0d705c5f6c7f269724a84eca.jpg",
         "s": "F"
        }
       }
@@ -4094,6 +4266,12 @@
       },
       "claude_code-opus_5_5_rwsim-high": {
        "sim": "F"
+      },
+      "claude_code-fable_5_2_rwsim-high": {
+       "sim": "S"
+      },
+      "codex-gpt6_2_astra_rwsim-high": {
+       "sim": "F"
       }
      },
      "rw_videos": {
@@ -4108,6 +4286,20 @@
        "sim": {
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/35/358610c8aebb3e6c5474f9106c1ae5a9.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/a1/a10b937c2e8088e8e6c5bf96d0d7d1dc.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-fable_5_2_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/3b/3bc9cab633037d01bebeb73e9574f566.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/e4/e4c064643fc3f313a72292d35a7f7585.jpg",
+        "s": "S"
+       }
+      },
+      "codex-gpt6_2_astra_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/a9/a969a38baba4a6218c70b11cf67528b1.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/9f/9fec0baf3568fc5048bbf87b5b554786.jpg",
         "s": "F"
        }
       }
@@ -4160,6 +4352,9 @@
       },
       "claude_code-opus_5_5_rwsim-high": {
        "sim": "F"
+      },
+      "claude_code-fable_5_2_rwsim-high": {
+       "sim": "F"
       }
      },
      "rw_videos": {
@@ -4174,6 +4369,13 @@
        "sim": {
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/96/96cca142d9daf652aeff9f62e6bacd1d.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/92/92701cfe127178fa64be4a674619bbf8.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-fable_5_2_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/22/22c1eba1eeaafc7340dbc646e17c1b6d.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/ac/acd2960ee71d4bd433c36ff041dc29d8.jpg",
         "s": "F"
        }
       }
@@ -4222,6 +4424,9 @@
       },
       "claude_code-opus_5_5_rwsim-high": {
        "sim": "F"
+      },
+      "claude_code-fable_5_2_rwsim-high": {
+       "sim": "F"
       }
      },
      "rw_videos": {
@@ -4236,6 +4441,13 @@
        "sim": {
         "video": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/v/85/8548ea50897a52727dc432e614812321.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/52723b785c/resolve/main/p/84/84a66cd8db4cece6af08411a9c3193d2.jpg",
+        "s": "F"
+       }
+      },
+      "claude_code-fable_5_2_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/77/77a7e05a61b9499b5dcbfbc12a7c8bdf.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/e6/e65200965ec9a253e63bf1123c5f49f5.jpg",
         "s": "F"
        }
       }
@@ -4441,6 +4653,18 @@
       "model": "Claude Opus 5.5",
       "harness": "Claude Code",
       "effort": "high"
+     },
+     {
+      "id": "claude_code-fable_5_2_rwsim-high",
+      "model": "Claude Fable 5.2",
+      "harness": "Claude Code",
+      "effort": "high"
+     },
+     {
+      "id": "codex-gpt6_2_astra_rwsim-high",
+      "model": "GPT-6.2 Astra",
+      "harness": "Codex",
+      "effort": "high"
      }
     ],
     "tables": [
@@ -4478,6 +4702,16 @@
        0,
        0,
        8
+      ],
+      "claude_code-fable_5_2_rwsim-high": [
+       0,
+       0,
+       8
+      ],
+      "codex-gpt6_2_astra_rwsim-high": [
+       0,
+       0,
+       8
       ]
      },
      "sim": {
@@ -4489,6 +4723,16 @@
       "claude_code-opus_5_5_rwsim-high": [
        0,
        8,
+       8
+      ],
+      "claude_code-fable_5_2_rwsim-high": [
+       2,
+       5,
+       8
+      ],
+      "codex-gpt6_2_astra_rwsim-high": [
+       0,
+       1,
        8
       ]
      }
