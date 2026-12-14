@@ -56,7 +56,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 /** Escaped text with Markdown's inline code (`x`) as <code>. */
-const RW_REPO = 'https://github.com/mll-lab-nu/embodied-first-exam-realworld';   // the real-robot tasks' repo (realworld.json repo_dir)
+const RW_REPO = 'https://github.com/mll-lab-nu/embodied-first-exam-realrobot';   // the real-robot tasks' repo (realworld.json repo_dir, versions[].dir)
 const prose = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
 const site = (p) => (!p ? '' : /^https?:/.test(p) ? p : p.startsWith('media/') ? MEDIA + p.slice(6) : BASE + p);   // a picture or a video
 const exam = (p) => BASE + (p || '');                               // a page of this site
@@ -91,7 +91,7 @@ const loadTasks = () => (taskData ??= getJSON('data/tasks.json'));
 /** The real-world suites (data/realworld.json, edited by hand; `make data` leaves it alone): tasks set up on real robots, each
  *  suite with the fields of an exam.json suite and its tasks (`tasks`) with those of a tasks.json task, plus `twin` (the
  *  simulated task), `setup` (the prompt the agent gets: the ## Task section of its instruction.md, the panel's Task
- *  section; scripts/realworld_prompts.py), `repo_dir` (its folder in the realworld repo: the panel's GitHub link) and
+ *  section; scripts/realworld_prompts.py), `repo_dir` (its folder in the realrobot repo: the panel's GitHub link) and
  *  `sop` (the task's SOP picture), `media` (its real-robot
  *  clip: `note`, and `cover`, the clip on its card), `teaser` (the suite's cover: a real-robot clip, or its simulation twin's video),
  *  `origin_label` (the Origin line) and `results_note` (in place of the results;
@@ -813,7 +813,8 @@ const watchable = (suite) => {
 
 /** A real-robot task's versions (owner, 2026-12-13): a tab each for real and real-practice (`versions`: real {dir},
  *  real-practice {dir, practice, sop}, sim / sim-practice {dir, twin}), each with its own prompt (the ## Task section,
- *  and for real-practice its Practice simulator section and the SOP's section 5), its SOP and files links, and, folded,
+ *  and for real-practice its Practice simulator section and the SOP's section 5), its SOP and files links and its
+ *  simulated twin's folder (sim for real, sim-practice for real-practice; all in the realrobot repo), and, folded,
  *  its Results: the board's columns of that tab (`tab`; real: real and sim; real-practice: real-practice and
  *  sim-practice) for this task, and the clips of the official trials (`rw_videos`: {run: {column: {video,
  *  poster, s}}}), loaded only when the fold-out opens. */
@@ -830,8 +831,8 @@ function rwVersions(t, s) {
   const gh = (dir, file) => (dir ? `${RW_REPO}/${file ? 'blob' : 'tree'}/main/${esc(dir)}${file ? `/${file}` : ''}` : '');
   const more = (title, text) => (text ? `<details class="rw-more"${rwOpen()}><summary>${esc(title)}</summary><div class="rw-box">${taskText(text)}</div></details>` : '');
   const tabs = [
-    { id: 'real', dir: V.real?.dir || t.repo_dir, prompt: taskText(t.setup || '') },
-    { id: 'real-practice', dir: V['real-practice']?.dir, prompt: `${taskText(t.setup || '')}${V['real-practice']?.practice ? `<h4 class="rw-h4">Practice simulator</h4>${taskText(V['real-practice'].practice)}` : ''}`,
+    { id: 'real', dir: V.real?.dir || t.repo_dir, sim: 'sim', prompt: taskText(t.setup || '') },
+    { id: 'real-practice', dir: V['real-practice']?.dir, sim: 'sim-practice', prompt: `${taskText(t.setup || '')}${V['real-practice']?.practice ? `<h4 class="rw-h4">Practice simulator</h4>${taskText(V['real-practice'].practice)}` : ''}`,
       extra: more('The SOP’s section 5, Simulator practice', V['real-practice']?.sop) },
   ].filter((x) => x.dir);
   // a tab's Results: its column of each table (Sim, then Real), the sim agents' clips in the Sim part
@@ -852,7 +853,7 @@ function rwVersions(t, s) {
     <div class="seg rw-vtabs" role="tablist">${tabs.map((x, i) => `<button type="button" role="tab" class="${i ? '' : 'on'}" aria-selected="${!i}" data-v="${x.id}">${esc(x.id)}</button>`).join('')}</div>`}
     ${tabs.map((x, i) => `<section class="rw-vpane" role="tabpanel" data-v="${x.id}"${i && !all ? ' hidden' : ''}>
       ${all && !one ? `<h4 class="rw-h4">${esc(x.id)}</h4>` : ''}${one ? '' : '<h4 class="rw-h4">Task <small>(the prompt the agent gets)</small></h4>'}${x.prompt}${x.extra || ''}
-      <div class="rw-vlinks"><a class="btn small" href="${gh(x.dir, 'SOP.md')}" target="_blank" rel="noopener">SOP <span class="arr">↗</span></a><a class="btn small" href="${gh(x.dir)}" target="_blank" rel="noopener">Task files on GitHub <span class="arr">↗</span></a></div>
+      <div class="rw-vlinks"><a class="btn small" href="${gh(x.dir, 'SOP.md')}" target="_blank" rel="noopener">SOP <span class="arr">↗</span></a><a class="btn small" href="${gh(x.dir)}" target="_blank" rel="noopener">Task files on GitHub <span class="arr">↗</span></a>${V[x.sim]?.dir ? `<a class="btn small" href="${gh(V[x.sim].dir)}" target="_blank" rel="noopener">Simulated twin (${esc(x.sim)}) on GitHub <span class="arr">↗</span></a>` : ''}</div>
       ${results(x.id)}</section>`).join('')}`;
 }
 // the version tabs of a real-robot task's panel (rwVersions)
@@ -899,7 +900,10 @@ function openTask(ex, t, runs) {
       return `${x ? codeMark(x) + ' ' : ''}<a class="link" href="${exam('suite/')}${esc(ts)}/?task=${encodeURIComponent(t.twin.task)}">${esc(t.twin.title || t.twin.task)}</a>${x ? ` · ${esc(x.name)}` : ''}`; })() : ''],
     ['Modes', (t.modes || []).map((x) => `<span class="pill ${MK[x] || ''}">${esc(x)}</span>`).join(' ')],
     ['Reference solution', esc({ full: 'Full: the oracle solves it', partial: 'Partial: the oracle reaches part of the goal', none: 'None: solvability shown in human review' }[t.oracle] || '')],
-    // a real-robot task's SOP (the setup and run procedure for the robot operator), in the public realworld repo
+    // a real-robot task's versions (realworld.json versions): each one's folder in the public realrobot repo, in its order
+    // real, real-practice, sim, sim-practice (the sim ones are the simulated twins)
+    ['Versions', t.versions ? ['real', 'real-practice', 'sim', 'sim-practice'].filter((v) => t.versions[v]?.dir).map((v) => `<a class="link" href="${RW_REPO}/tree/main/${esc(t.versions[v].dir)}" target="_blank" rel="noopener">${v} ↗</a>`).join(' · ') : ''],
+    // a real-robot task's SOP (the setup and run procedure for the robot operator), in the public realrobot repo
     ['SOP', t.versions ? ['real', 'real-practice'].filter((v) => t.versions[v]?.dir).map((v, _, a) => `<a class="link" href="${RW_REPO}/blob/main/${esc(t.versions[v].dir)}/SOP.md" target="_blank" rel="noopener">${a.length > 1 ? v : 'SOP.md on GitHub'} ↗</a>`).join(' · ') : t.repo_dir ? `<a class="link" href="${RW_REPO}/blob/main/${esc(t.repo_dir)}/SOP.md" target="_blank" rel="noopener">SOP.md on GitHub ↗</a>` : ''],
     ['Agent time', t.budget_min ? `${t.budget_min} min per attempt` : ''],
     ['Family', `<span class="mono">${esc(t.family || '')}</span>`],
@@ -2081,7 +2085,7 @@ function suiteDialog(ex, s, opener) {
   const card = $('.sm-card', suiteDlg);
   const demo = demoOf(s), cover = coverOf(s), crop = cropFor(s.id, (demo || cover)?.task);
   const L = s.links || {};
-  const ext = [['Paper', L.paper], ['Website', L.website || L.project_page || L.project || L.site], ['Code', L.repository]]
+  const ext = [['Paper', L.paper], ['Website', L.website || L.project_page || L.project || L.site], ['Code', L.repository], ['Tasks on GitHub', L.tasks]]
     .filter(([, v]) => v).map(([label, v]) => `<a class="btn small" href="${esc(v)}" target="_blank" rel="noopener">${label} ↗</a>`).join('');
   const media = demo ? `<video src="${esc(site(demo.video))}"${demo.poster ? ` poster="${esc(site(demo.poster))}"` : ''} muted loop playsinline controls${still ? ' preload="metadata"' : ' autoplay'}${crop ? ` class="${crop}"` : ''}></video>`
     : cover ? poster(cover, crop) : `<div class="placeholder-art">${s.code ? `<span>${esc(s.code)}</span>` : ''}${s.real ? '' : '<small>no pictures yet</small>'}</div>`;
@@ -2323,7 +2327,7 @@ async function suitePage(ex) {
   const L = s.links || {};
   const ic = (n) => `<svg class="lk-ic" viewBox="0 0 24 24" aria-hidden="true">${FF_ICONS[n]}</svg>`;
   const ext = [['Paper', L.paper, ic('doc')], ['Website', L.website || L.project_page || L.project || L.site, '<svg class="lk-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z"/></svg>'],
-    ['Code', L.repository, `<span class="lk-gh" aria-hidden="true">${GITHUB}</span>`], ['Blog post', L.blog], ['Dataset', L.dataset], ['Docs', L.documentation],
+    ['Code', L.repository, `<span class="lk-gh" aria-hidden="true">${GITHUB}</span>`], ['Tasks on GitHub', L.tasks, `<span class="lk-gh" aria-hidden="true">${GITHUB}</span>`], ['Blog post', L.blog], ['Dataset', L.dataset], ['Docs', L.documentation],
     ['Challenge', L.challenge], ['Upstream leaderboard', L.leaderboard]]
     // a page of this site (a real-world suite's blog post) opens here, the others in a new tab
     .filter(([, v]) => v).map(([label, v, icon]) => (/^https?:/.test(v) ? `<a class="btn small lk" href="${esc(v)}" target="_blank" rel="noopener">${icon || ''}${label} ↗</a>`

@@ -1,5 +1,5 @@
 {
- "_about": "Real-robot suites: tasks set up on real robots, listed on the Suites page under Real-robot Suites, each with its own page suite/<id>/ (scripts/prerender.py). Edited by hand; make data does not touch this file. A suite takes the fields of a suite in exam.json and a task those of a task in tasks.json, plus: twin (the simulated task, '<suite>/<task id>', and its title), media (the task's real-robot clip, if any: poster, video, note, cover; with sim: true, a clip of the same task in simulation on the real robot's arms, shown as a simulation video), sop (its SOP picture: poster, card, aspect, note), teaser (the suite's cover: a real-robot clip where there is one, else its simulation twin's video), origin_label (the suite's Origin line) and results_note (shown in place of the results; a suite without it has no Results section). A task without twin has no Simulation twin line, and one without media.video no video. setup: the prompt the agent gets, the ## Task section of the task's instruction.md in the realworld repo (make realworld, scripts/realworld_prompts.py; the panel's Task section). repo_dir: the task's folder in the realworld repo (github.com/mll-lab-nu/embodied-first-exam-realworld, tree/main/<repo_dir>), the panel's link to its files and SOP; set by the same script. The suite's task and test counts, robot bodies and previews follow from its tasks (assets/app.js, realWorld). To add a task with its video: append one entry to the suite's tasks. To add a suite: append one entry to suites. New media go to the HF dataset under site/<suite id>/ (scripts/upload_media.py) with ?v=<sha256[:8]> in the address. A real-world suite's page has no On a real robot section: its videos are in the task panels. Practice versions only in RoboDynamicExam (owner, 2026-12-13): its tasks have modes [\"real\", \"real-practice\"] and versions real, real-practice, sim, sim-practice; the other suites' tasks modes [\"real\"] and versions real, sim; the simulated twins are not site tasks and are not counted (a real-robot suite shows its task count only). versions {real: {dir}, real-practice: {dir, practice, sop}, sim: {dir, twin}, sim-practice: {dir, twin}} (the four versions, as the realworld repo's twins/ALIASES.tsv names them): dir the version's folder (linked for real and real-practice), twin the exam directory a sim folder aliases (core_path; results are recorded under it; not shown), practice and sop the '### Practice simulator' section of the prompt and the '## 5. Simulator practice' section of the SOP of the -real-practice folder; the panel has a tab per real version. boards (runs; tables {id, title}: Sim Results, then Real Results; columns {id, label, tab, table}: real, real-practice, sim, sim-practice, tab the panel tab that shows the column, table the table that holds it; scores {column: {run: [success, valid, total]}}), each task's rw_results ({run: {column: S or F}}) and rw_videos ({run: {column: {video, poster, s}}}: the official trial's video, the latest valid trial per twin directory and run) come from the rwsim-exp results (tools build_boards.py), written whatever has landed: total is the suite's task count. A task's media is its cover: its real-robot clip where one exists, else (sim: true) the clean render of its simulated twin on the I2RT YAM; a task with a real-robot clip also has media2, that render, shown below the clip in its panel (buzz_wire, whose clip is of an earlier one-arm setup, has the render as media and the clip as media2).",
+ "_about": "Real-robot suites: tasks set up on real robots, listed on the Suites page under Real-robot Suites, each with its own page suite/<id>/ (scripts/prerender.py). Edited by hand; make data does not touch this file. A suite takes the fields of a suite in exam.json and a task those of a task in tasks.json, plus: media (the task's real-robot clip, if any: poster, video, note, cover; with sim: true, a clip of the same task in simulation on the real robot's arms, shown as a simulation video), sop (its SOP picture: poster, card, aspect, note), teaser (the suite's cover: a real-robot clip where there is one, else its simulation twin's video), origin_label (the suite's Origin line) and results_note (shown in place of the results; a suite without it has no Results section). A task without media.video has no video. setup: the prompt the agent gets, the ## Task section of the task's instruction.md in the realrobot repo (make realworld, scripts/realworld_prompts.py; the panel's Task section). repo_dir: the task's folder in the realrobot repo (github.com/mll-lab-nu/embodied-first-exam-realrobot, tree/main/<repo_dir>), the panel's link to its files and SOP; set by the same script. The suite's task and test counts, robot bodies and previews follow from its tasks (assets/app.js, realWorld). To add a task with its video: append one entry to the suite's tasks. To add a suite: append one entry to suites. New media go to the HF dataset under site/<suite id>/ (scripts/upload_media.py) with ?v=<sha256[:8]> in the address. A real-world suite's page has no On a real robot section: its videos are in the task panels. Practice versions only in RoboDynamicExam (owner, 2026-12-13): its tasks have modes [\"real\", \"real-practice\"] and versions real, real-practice, sim, sim-practice; the other suites' tasks modes [\"real\"] and versions real, sim; the simulated twins are not site tasks and are not counted (a real-robot suite shows its task count only). Every link of a real-robot suite to task files goes to the realrobot repo (github.com/mll-lab-nu/embodied-first-exam-realrobot): links.tasks (the suite's tasks/<suite> folder) and each task's versions; none to the exam's own task folders. versions {real: {dir}, real-practice: {dir, practice, sop}, sim: {dir, twin}, sim-practice: {dir, twin}} (the four versions, as the realrobot repo's twins/ALIASES.tsv names them): dir the version's folder in the realrobot repo (each linked in the panel; sim and sim-practice are the simulated twins' folders there), twin the directory name a sim folder's results are recorded under (core_path in ALIASES.tsv: the twin shares that folder's DIGEST; not shown, never linked), practice and sop the '### Practice simulator' section of the prompt and the '## 5. Simulator practice' section of the SOP of the -real-practice folder; the panel has a tab per real version. boards (runs; tables {id, title}: Sim Results, then Real Results; columns {id, label, tab, table}: real, real-practice, sim, sim-practice, tab the panel tab that shows the column, table the table that holds it; scores {column: {run: [success, valid, total]}}), each task's rw_results ({run: {column: S or F}}) and rw_videos ({run: {column: {video, poster, s}}}: the official trial's video, the latest valid trial per twin directory and run) come from the rwsim-exp results (tools build_boards.py), written whatever has landed: total is the suite's task count. A task's media is its cover: its real-robot clip where one exists, else (sim: true) the clean render of its simulated twin on the I2RT YAM; a task with a real-robot clip also has media2, that render, shown below the clip in its panel (buzz_wire, whose clip is of an earlier one-arm setup, has the render as media and the clip as media2).",
  "_covers": "Covers (owner, 2026-12-05). A task's card and the picture at the top of its panel: its real-robot clip (media.video; media.cover, if given, is the clip on the card), else its simulation twin's video (twin.task, from data/tasks.json), else its SOP picture (sop). The task's panel always has its SOP: the overview picture (sop.poster, the layout from above beside the same scene in simulation) and the setup text (setup). A suite's cover (teaser): a real-robot clip where it has one, else a simulation video, ideally its twin tasks'. assets/app.js (realWorld) resolves the task covers.",
  "suites": [
   {
@@ -16,6 +16,7 @@
     "paper": "https://arxiv.org/abs/2607.04434",
     "project_page": "https://robodojo-benchmark.com/",
     "repository": "https://github.com/RoboDojo-Benchmark/RoboDojo",
+    "tasks": "https://github.com/mll-lab-nu/embodied-first-exam-realrobot/tree/main/tasks/robodojo",
     "blog": "blogs/real-robot-trials/"
    },
    "robots": [
@@ -55,10 +56,6 @@
       "real"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "robodojo/arrange_largest_number",
-      "title": "Arrange Largest Number"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_arrange-largest-number.jpg?v=33c47a35",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_arrange-largest-number.mp4?v=090cfe22",
@@ -121,10 +118,6 @@
       "real"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "robodojo/cover_blocks",
-      "title": "Cover Blocks"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_32x_hd.jpg?v=ff0b2939",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_32x_hd.mp4?v=ed35775a",
@@ -186,10 +179,6 @@
       "real"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "robodojo/play_tic_tac_toe",
-      "title": "Play Tic Tac Toe"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_32x_hd.jpg?v=68cff8ca",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_32x_hd.mp4?v=dbb98cd9",
@@ -251,10 +240,6 @@
       "real"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "robodojo/push_t",
-      "title": "Push T"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_32x_hd.jpg?v=8206c915",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_32x_hd.mp4?v=37fa1be0",
@@ -326,10 +311,6 @@
       "real"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "robodojo/stack_blocks",
-      "title": "Stack Blocks"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_stack-blocks.jpg?v=1ac57a0f",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_stack-blocks.mp4?v=8e996485",
@@ -392,10 +373,6 @@
       "real"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "robodojo/stack_bowls",
-      "title": "Stack Bowls"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_stack-bowls.jpg?v=4b75134d",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_stack-bowls.mp4?v=aa20ac02",
@@ -458,10 +435,6 @@
       "real"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "robodojo/swap_blocks",
-      "title": "Swap Blocks"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_swap-blocks.jpg?v=c8eacfcd",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robodojo-real/twin_swap-blocks.mp4?v=a2905dbf",
@@ -624,7 +597,8 @@
    "description": "Thirteen tasks of the RoboARC suite, set up on a real robot: guide a ring along a bent wire without touching it; take apart interlocked keyhole plates, linked horseshoes and a ring, hooked claws, a spiky ball in a cage, a ring on a slotted post and a cord loop on a post; fit two comb-shaped pieces into a cube and push a key through a lock's turning plates; untangle a rope, flatten a folded blanket, feed fibers and a cable through a ring, and rebuild an IKEA serving stand with its screw. Two I2RT YAM arms with parallel grippers stand side by side at a table, seen by a camera above it and a camera on each wrist. The agent may reset the scene up to twice, and only the last episode is judged: two judges score it from its recordings, a photo of the end state and any check the task asks for after the end, and for the buzz wire an electrical circuit logs every touch of the ring on the wire. Each task comes in two versions. real: the agent drives the robot; sim: the same task on its simulated twin.",
    "simulator": "None: a real robot",
    "links": {
-    "project_page": "https://roboarc.embodied-first-exam.ai"
+    "project_page": "https://roboarc.embodied-first-exam.ai",
+    "tasks": "https://github.com/mll-lab-nu/embodied-first-exam-realrobot/tree/main/tasks/roboarc"
    },
    "robots": [
     {
@@ -657,10 +631,6 @@
       "real"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "roboarc/blanket_flatten_01",
-      "title": "Blanket Flatten 01"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_blanket-flatten.jpg?v=49dde89b",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_blanket-flatten.mp4?v=210fc87f",
@@ -723,10 +693,6 @@
       "real"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "roboarc/buzz_wire_3d_01",
-      "title": "Buzz Wire 3D 01"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_buzz-wire.jpg?v=5fb54c6e",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_buzz-wire.mp4?v=f40b7c90",
@@ -789,10 +755,6 @@
       "real"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "roboarc/cast_coil_01",
-      "title": "Cast Coil 01"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_cast-coil.jpg?v=396fe073",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_cast-coil.mp4?v=08b9ae14",
@@ -855,10 +817,6 @@
       "real"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "roboarc/cast_keyhole_01",
-      "title": "Cast Keyhole 01"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_cast-keyhole.jpg?v=694b950e",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_cast-keyhole.mp4?v=bcf0f273",
@@ -931,10 +889,6 @@
       "real"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "roboarc/fiber_bundling_01",
-      "title": "Fiber Bundling 01"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_fiber-bundling.jpg?v=658dde84",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_fiber-bundling.mp4?v=e717c4d9",
@@ -997,10 +951,6 @@
       "real"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "roboarc/hedgehog_in_cage_01",
-      "title": "Hedgehog In Cage 01"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_hedgehog-in-cage.jpg?v=839814ec",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_hedgehog-in-cage.mp4?v=ccf3bd86",
@@ -1063,10 +1013,6 @@
       "real"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "roboarc/horseshoe_ring_01",
-      "title": "Horseshoe Ring 01"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_horseshoe-ring.jpg?v=3040a1f9",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_horseshoe-ring.mp4?v=5d6a937d",
@@ -1129,10 +1075,6 @@
       "real"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "roboarc/ikea_ikea365",
-      "title": "IKEA 365+"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_ikea365.jpg?v=64fe6aae",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_ikea365.mp4?v=1c02acea",
@@ -1195,10 +1137,6 @@
       "real"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "roboarc/interlocked_claws_01",
-      "title": "Interlocked Claws 01"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_interlocked-claws.jpg?v=7f2e6557",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_interlocked-claws.mp4?v=7b89cdd8",
@@ -1271,10 +1209,6 @@
       "real"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "roboarc/knot_untying_01",
-      "title": "Knot Untying 01"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_knot-untying.jpg?v=a07c596f",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_knot-untying.mp4?v=154b6b3e",
@@ -1337,10 +1271,6 @@
       "real"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "roboarc/lock_picking_01",
-      "title": "Lock Picking 01"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_lock-picking.jpg?v=6b28ba68",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_lock-picking.mp4?v=7c984dd8",
@@ -1403,10 +1333,6 @@
       "real"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "roboarc/orbits_01",
-      "title": "Orbits 01"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_orbits.jpg?v=a1e9ce07",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_orbits.mp4?v=756477ac",
@@ -1479,10 +1405,6 @@
       "real"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "roboarc/slotted_post_ring_01",
-      "title": "Slotted Post Ring 01"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_slotted-post-ring.jpg?v=35015986",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/roboarc-real/twin_slotted-post-ring.mp4?v=a64eac74",
@@ -1692,10 +1614,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/d01_reciprocal_cup_relay",
-      "title": "D01 Reciprocal Cup Relay"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d01-reciprocal-cup-relay.jpg?v=faa534b7",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d01-reciprocal-cup-relay.mp4?v=e3c0eb19",
@@ -1797,10 +1715,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/d02_strike_catch_merge",
-      "title": "D02 Strike Catch Merge"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d02-strike-catch-merge.jpg?v=fee40694",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d02-strike-catch-merge.mp4?v=3934a755",
@@ -1902,10 +1816,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/d03_cooperative_puck_course",
-      "title": "D03 Cooperative Puck Course"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d03-cooperative-puck-course.jpg?v=83399e4a",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d03-cooperative-puck-course.mp4?v=69a7a3a4",
@@ -2007,10 +1917,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/d04_shared_tray_transport_discharge",
-      "title": "D04 Shared Tray Transport Discharge"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d04-shared-tray-transport-discharge.jpg?v=c9d2b429",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d04-shared-tray-transport-discharge.mp4?v=0eaade8f",
@@ -2112,10 +2018,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/d05_moving_ramp_relay",
-      "title": "D05 Moving Ramp Relay"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d05-moving-ramp-relay.jpg?v=1bc736a2",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d05-moving-ramp-relay.mp4?v=2fe11b9d",
@@ -2217,10 +2119,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/d06_moving_bank_relay",
-      "title": "D06 Moving Bank Relay"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d06-moving-bank-relay.jpg?v=cc1dd3f3",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d06-moving-bank-relay.mp4?v=31ee0b0a",
@@ -2322,10 +2220,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/d07_spring_gate_switchyard",
-      "title": "D07 Spring Gate Switchyard"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d07-spring-gate-switchyard.jpg?v=be8cc5ad",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d07-spring-gate-switchyard.mp4?v=deb2619b",
@@ -2427,10 +2321,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/d08_pendulum_energy_relay",
-      "title": "D08 Pendulum Energy Relay"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d08-pendulum-energy-relay.jpg?v=171c695b",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d08-pendulum-energy-relay.mp4?v=5974e0b6",
@@ -2532,10 +2422,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/d09_lever_launch_catch_reload",
-      "title": "D09 Lever Launch Catch Reload"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d09-lever-launch-catch-reload.jpg?v=7ab80560",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d09-lever-launch-catch-reload.mp4?v=f2827998",
@@ -2637,10 +2523,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/d10_moving_grasp_handover",
-      "title": "D10 Moving Grasp Handover"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d10-moving-grasp-handover.jpg?v=339f7d42",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d10-moving-grasp-handover.mp4?v=0eaa42eb",
@@ -2742,10 +2624,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/d11_moving_fixture_unlock",
-      "title": "D11 Moving Fixture Unlock"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d11-moving-fixture-unlock.jpg?v=5d21038b",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d11-moving-fixture-unlock.mp4?v=ecca15ee",
@@ -2831,10 +2709,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/d12_reciprocal_sliding_transfer",
-      "title": "D12 Reciprocal Sliding Transfer"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d12-reciprocal-sliding-transfer.jpg?v=5f3c7a27",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d12-reciprocal-sliding-transfer.mp4?v=fbb15a95",
@@ -2936,10 +2810,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/d13_supported_cube_flip_relay",
-      "title": "D13 Supported Cube Flip Relay"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d13-supported-cube-flip-relay.jpg?v=d383214a",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_d13-supported-cube-flip-relay.mp4?v=50aac336",
@@ -3035,10 +2905,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/s01_cup_route_delivery",
-      "title": "S01 Cup Route Delivery"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s01-cup-route-delivery.jpg?v=baf31fa1",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s01-cup-route-delivery.mp4?v=8b0072cc",
@@ -3156,10 +3022,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/s02_plate_catch_transport_release",
-      "title": "S02 Plate Catch Transport Release"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s02-plate-catch-transport-release.jpg?v=b5a55ea8",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s02-plate-catch-transport-release.mp4?v=667ff512",
@@ -3261,10 +3123,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/s03_clear_gate_hockey",
-      "title": "S03 Clear Gate Hockey"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s03-clear-gate-hockey.jpg?v=72202047",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s03-clear-gate-hockey.mp4?v=8174373d",
@@ -3366,10 +3224,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/s04_impact_release_relay",
-      "title": "S04 Impact Release Relay"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s04-impact-release-relay.jpg?v=742e4a4f",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s04-impact-release-relay.mp4?v=63168790",
@@ -3471,10 +3325,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/s05_sliding_receive_align_deliver",
-      "title": "S05 Sliding Receive Align Deliver"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s05-sliding-receive-align-deliver.jpg?v=dda97e1a",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s05-sliding-receive-align-deliver.mp4?v=fde24214",
@@ -3576,10 +3426,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/s06_cube_flip_route_recover",
-      "title": "S06 Cube Flip Route Recover"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s06-cube-flip-route-recover.jpg?v=a23a4f9e",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s06-cube-flip-route-recover.mp4?v=63436ba3",
@@ -3681,10 +3527,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/s07_conveyor_load_brake_unload",
-      "title": "S07 Conveyor Load Brake Unload"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s07-conveyor-load-brake-unload.jpg?v=b28fbf1a",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s07-conveyor-load-brake-unload.mp4?v=981cd882",
@@ -3786,10 +3628,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/s08_load_switch_recover",
-      "title": "S08 Load Switch Recover"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s08-load-switch-recover.jpg?v=1a83a1bd",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s08-load-switch-recover.mp4?v=fb7fc5cb",
@@ -3891,10 +3729,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/s09_toss_recatch_delivery",
-      "title": "S09 Toss Recatch Delivery"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s09-toss-recatch-delivery.jpg?v=4d09a9c2",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s09-toss-recatch-delivery.mp4?v=b6919ee7",
@@ -3990,10 +3824,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/s10_swinging_load_transit_dock",
-      "title": "S10 Swinging Load Transit Dock"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s10-swinging-load-transit-dock.jpg?v=a7cec6cf",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s10-swinging-load-transit-dock.mp4?v=012b526f",
@@ -4079,10 +3909,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/s11_cylinder_rescue_route_deliver",
-      "title": "S11 Cylinder Rescue Route Deliver"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s11-cylinder-rescue-route-deliver.jpg?v=db3083ce",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s11-cylinder-rescue-route-deliver.mp4?v=6c910073",
@@ -4168,10 +3994,6 @@
       "real-practice"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "pandadyn/s12_moving_bridge_puck_relay",
-      "title": "S12 Moving Bridge Puck Relay"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s12-moving-bridge-puck-relay.jpg?v=b92ae2e4",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/pandadyn-real/twin_s12-moving-bridge-puck-relay.mp4?v=4a2c294d",
@@ -4398,6 +4220,9 @@
       ]
      }
     }
+   },
+   "links": {
+    "tasks": "https://github.com/mll-lab-nu/embodied-first-exam-realrobot/tree/main/tasks/pandadyn"
    }
   },
   {
@@ -4411,7 +4236,8 @@
    "description": "Eight brush-calligraphy tasks of the RoboPaint suite, set up on a real robot: a Zen brush circle (ensō) in one single stroke, the character 永 in regular script, four characters in running script (風, 和, 年 and 山) and two in cursive script (文 and 真), each in at most a set number of strokes. One I2RT YAM arm holds a Chinese writing brush above a writing board with a main sheet, a practice sheet and an ink dish, seen by four fixed cameras. The agent copies a target picture onto the main sheet, and the ink is permanent. It may reset the scene up to three times, with fresh sheets each time, and only the last episode is judged: the main sheet is scanned and compared with the target, and two judges check the strokes from the recordings. Each task comes in two versions. real: the agent drives the robot; sim: the same task on its simulated twin.",
    "simulator": "None: a real robot",
    "links": {
-    "project_page": "https://robopaint.embodied-first-exam.ai"
+    "project_page": "https://robopaint.embodied-first-exam.ai",
+    "tasks": "https://github.com/mll-lab-nu/embodied-first-exam-realrobot/tree/main/tasks/robopaint"
    },
    "robots": [
     {
@@ -4670,10 +4496,6 @@
       "real"
      ],
      "budget_min": 60,
-     "twin": {
-      "task": "robopaint/kaishu_yongzibafa",
-      "title": "Kaishu · Yongzibafa"
-     },
      "media": {
       "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_kaishu-yong.jpg?v=a13916af",
       "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/robopaint-real/twin_kaishu-yong.mp4?v=9fdd2c54",
