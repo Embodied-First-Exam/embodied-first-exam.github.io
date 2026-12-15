@@ -47,7 +47,7 @@
    "tasks": [
     {
      "id": "arrange_largest_number",
-     "title": "Arrange the largest number",
+     "title": "arrange_largest_number",
      "sentence": "Read the digit on each block and put one block on each mat, lying flat and upright as read from the arms' side, so that the row reads the largest possible number from left to right. Then move both arms back to where they started.",
      "family": "arrange_largest_number",
      "robot": "i2rt-yam-bimanual-real",
@@ -129,7 +129,7 @@
     },
     {
      "id": "cover_blocks",
-     "title": "Cover blocks",
+     "title": "cover_blocks",
      "sentence": "Cover the three blocks with the three cups one at a time, from left to right, and remember which colour is under which cup. Then uncover them one at a time in the order red, green, blue, and move both arms back to where they started.",
      "family": "cover_blocks",
      "robot": "i2rt-yam-bimanual-real",
@@ -210,7 +210,7 @@
     },
     {
      "id": "play_tic_tac_toe",
-     "title": "Play tic-tac-toe",
+     "title": "tic-tac-toe",
      "sentence": "Play tic-tac-toe as the first player against a person and fill the board together: place a ring in an empty cell, bring both arms back and hold them still while the person places a cross, and repeat until all nine cells hold a piece. Winning is not required.",
      "family": "play_tic_tac_toe",
      "robot": "i2rt-yam-bimanual-real",
@@ -291,7 +291,7 @@
     },
     {
      "id": "push_t",
-     "title": "Push T",
+     "title": "push_T",
      "sentence": "Push the red T-shaped block across the table, without lifting it, until it lies exactly on the grey T printed on the table, in the same place and the same way round. Then move both arms back to where they started.",
      "family": "push_T",
      "robot": "i2rt-yam-bimanual-real",
@@ -372,7 +372,7 @@
     },
     {
      "id": "stack_blocks",
-     "title": "Stack blocks",
+     "title": "stack_blocks",
      "sentence": "Stack the three cubes into one tower anywhere on the table, each resting on the one below and centred on it, in any order. Then move both arms back to where they started.",
      "family": "stack_blocks",
      "robot": "i2rt-yam-bimanual-real",
@@ -454,7 +454,7 @@
     },
     {
      "id": "stack_bowls",
-     "title": "Stack bowls",
+     "title": "stack_bowls",
      "sentence": "Nest the three bowls into one upright stack anywhere on the table, the bottom bowl standing flat on the table, in any order. Then move both arms back to where they started.",
      "family": "stack_bowls",
      "robot": "i2rt-yam-bimanual-real",
@@ -536,7 +536,7 @@
     },
     {
      "id": "swap_blocks",
-     "title": "Swap blocks",
+     "title": "swap_blocks",
      "sentence": "Swap the two red blocks on their mats in three moves, lifting each block and using the empty mat as a parking spot, and press the button once after each move. Then move both arms back to where they started.",
      "family": "swap_blocks",
      "robot": "i2rt-yam-bimanual-real",
@@ -752,7 +752,7 @@
    "tasks": [
     {
      "id": "blanket_flatten",
-     "title": "Blanket flatten",
+     "title": "blanket_flatten",
      "sentence": "A soft blanket lies on the table with one corner folded back over itself. Unfold it and spread it flat on the table, with no part folded over another and without stretching it, then let go of it and move both arms clear.",
      "family": "blanket_flatten",
      "robot": "i2rt-yam-bimanual-real",
@@ -834,7 +834,7 @@
     },
     {
      "id": "buzz_wire",
-     "title": "Buzz wire",
+     "title": "buzz_wire",
      "sentence": "Pick up the wand and guide its metal ring along the whole bent wire, from the start end to the finish end, without the ring or its stem ever touching the wire. Then lay the wand down on the deck with its ring around the finish block, and let go of it.",
      "family": "buzz_wire_3d",
      "robot": "i2rt-yam-bimanual-real",
@@ -916,7 +916,7 @@
     },
     {
      "id": "cast_coil",
-     "title": "Cast coil",
+     "title": "cast_coil",
      "sentence": "Two comb-shaped pieces, one gold and one silver, lie apart on the table. Slide them together into a cube, every finger all the way into its slot and the faces flush, leave the cube on the table and let go of it.",
      "family": "cast_coil",
      "robot": "i2rt-yam-bimanual-real",
@@ -998,7 +998,7 @@
     },
     {
      "id": "cast_keyhole",
-     "title": "Cast keyhole",
+     "title": "cast_keyhole",
      "sentence": "Two flat keyhole-shaped plates, one gold and one silver, lie interlocked on the table. Take the silver plate out and lay it entirely inside the green square taped on the table, move the gold plate so that all of it lies right of the blue taped line, and let go of both.",
      "family": "cast_keyhole",
      "robot": "i2rt-yam-bimanual-real",
@@ -1080,7 +1080,7 @@
     },
     {
      "id": "fiber_bundling",
-     "title": "Fiber bundling",
+     "title": "fiber_bundling",
      "sentence": "A thick black cable with two fine red fibers sticking out of its front end points at a fixed copper ring. Feed both fibers, tip first, and then the front of the cable through the ring, touching only the thick cable with the grippers, never a fiber, and leave the cable's rear end anchored in its box.",
      "family": "fiber_bundling",
      "robot": "i2rt-yam-bimanual-real",
@@ -1162,7 +1162,7 @@
     },
     {
      "id": "hedgehog_in_cage",
-     "title": "Hedgehog in cage",
+     "title": "hedgehog_in_cage",
      "sentence": "A spiky ball, the hedgehog, lies inside a cage with three wide windows that is fixed to the table. Take the hedgehog out, lay all of it, every spike included, inside the green square taped on the table, and let go of it.",
      "family": "hedgehog_in_cage",
      "robot": "i2rt-yam-bimanual-real",
@@ -1244,7 +1244,7 @@
     },
     {
      "id": "horseshoe_ring",
-     "title": "Horseshoe ring",
+     "title": "horseshoe_ring",
      "sentence": "A puzzle lies on the table: two flat horseshoes joined by two chain links, and a copper ring caught around one of them. Take the ring off, lay all of it inside the green square taped on the table, leave the horseshoes and links left of the blue taped line, still linked, and let go of everything.",
      "family": "horseshoe_ring",
      "robot": "i2rt-yam-bimanual-real",
@@ -1326,7 +1326,7 @@
     },
     {
      "id": "ikea_ikea365",
-     "title": "IKEA 365+ serving stand",
+     "title": "ikea365",
      "sentence": "The parts of an IKEA 365+ serving stand lie on the table: two wooden members that cross, one with its screw in it, plus a bowl and a hand screwdriver. Turn the screw out and set it aside, lay the second member across the first, screw the two together, lift the stand, turn it upside down in the air, set it down, put the bowl on it, and let go of everything.",
      "family": "ikea_ikea365",
      "robot": "i2rt-yam-bimanual-real",
@@ -1408,7 +1408,7 @@
     },
     {
      "id": "interlocked_claws",
-     "title": "Interlocked claws",
+     "title": "interlocked_claws",
      "sentence": "Two claw-shaped pieces, one brown and one blue, lie on the table hooked into each other. Take the brown claw off the blue one and lay all of it inside the green square taped on the table, leave the blue claw left of the red taped line, and let go of both.",
      "family": "interlocked_claws",
      "robot": "i2rt-yam-bimanual-real",
@@ -1490,7 +1490,7 @@
     },
     {
      "id": "knot_untying",
-     "title": "Knot untying",
+     "title": "knot_untying",
      "sentence": "A soft rope lies flat on the table, crossing over itself once. Untangle it so that, seen from above, it nowhere crosses or overlaps itself, then leave it lying flat and still on the table and let go of it.",
      "family": "knot_untying",
      "robot": "i2rt-yam-bimanual-real",
@@ -1572,7 +1572,7 @@
     },
     {
      "id": "lock_picking",
-     "title": "Lock picking",
+     "title": "lock_picking",
      "sentence": "A key with two tabs lies on its rest, in line with a lock of three upright plates: two rotor discs that turn and a fixed END plate. Pick up the key and push it through all three plates, its tabs passing only through the plates' narrow keyways, until its long tab is clear past the END plate, then let go.",
      "family": "lock_picking",
      "robot": "i2rt-yam-bimanual-real",
@@ -1654,7 +1654,7 @@
     },
     {
      "id": "orbits",
-     "title": "Orbits",
+     "title": "orbits",
      "sentence": "A loop of cord, both ends fixed in a small wooden handle, lies around a thin post with a wooden ball on top. Take the loop off the post, over the ball, put the cord and its handle entirely inside the green square taped on the table, leave the post where it is, and let go.",
      "family": "orbits",
      "robot": "i2rt-yam-bimanual-real",
@@ -1736,7 +1736,7 @@
     },
     {
      "id": "slotted_post_ring",
-     "title": "Slotted post ring",
+     "title": "slotted_post_ring",
      "sentence": "A dark brown ring lies around the foot of a wooden post with a slot, and a cord runs through the slot and under the ring. Take the ring off the post and lay it entirely inside the green square taped on the table, leave the cord, its beads and its end discs left of the blue taped line, and let go of the ring.",
      "family": "slotted_post_ring",
      "robot": "i2rt-yam-bimanual-real",
@@ -1953,7 +1953,7 @@
    "tasks": [
     {
      "id": "d01_reciprocal_cup_relay",
-     "title": "Reciprocal two-cup air relay",
+     "title": "reciprocal-cup-relay",
      "code": "D01",
      "sentence": "Two arms facing each other each hold an open cup. Press a start button with the right cup so that a holder drops a ball, catch it in the left cup, toss it through the air to the right cup while that cup is moving, carry it to a point in the air and toss it back from there, then catch it again in the left cup and drop it into a sliding cart while the cart is moving, all within 30 s of the first motion.",
      "family": "d01_reciprocal_cup_relay",
@@ -2070,7 +2070,7 @@
     },
     {
      "id": "d02_strike_catch_merge",
-     "title": "Strike, catch and merge",
+     "title": "strike-catch-merge",
      "code": "D02",
      "sentence": "Two balls wait at the tops of two sloping lanes; pressing a start button with the right arm's cup opens the first gate at once and the second a few seconds later. Touch each ball with the left arm's paddle once it has flown off its lane, catch the first in the cup and carry it away, then catch the second in the same cup while still holding the first, and put both balls into the basin, all within 30 s of the first motion.",
      "family": "d02_strike_catch_merge",
@@ -2187,7 +2187,7 @@
     },
     {
      "id": "d03_cooperative_puck_course",
-     "title": "Cooperative puck course",
+     "title": "cooperative-puck-course",
      "code": "D03",
      "sentence": "Two arms facing each other each hold a flat paddle near the table. Hit the free-sliding puck with the paddles in turn, left, right, left, right: through the end gap of the row of posts away from the side rail, back through the end gap next to the rail, through the middle gap, and finally across the goal line in front of the backstop, all within 30 s of the first motion.",
      "family": "d03_cooperative_puck_course",
@@ -2304,7 +2304,7 @@
     },
     {
      "id": "d04_shared_tray_transport_discharge",
-     "title": "Shared tray transport and discharge",
+     "title": "shared-tray-transport-discharge",
      "code": "D04",
      "sentence": "Two arms facing each other hold one tray between their support forks, with a ball in it. Working together, carry the tray through two waypoints, bring the ball to rest near the tray's centre, move the tray to the exit beside a basin and tip the ball into the basin, all within 30 s of the first motion.",
      "family": "d04_shared_tray_transport_discharge",
@@ -2421,7 +2421,7 @@
     },
     {
      "id": "d05_moving_ramp_relay",
-     "title": "Moving ramp relay",
+     "title": "moving-ramp-relay",
      "code": "D05",
      "sentence": "Two arms facing each other hold an open cup with a ball in it and a straight open channel. Pour the ball from the cup into the channel's inlet half, let it run out of the outlet end while the channel is swinging briskly and catch it again in the cup; do it once more with the channel held at a clearly different angle, then put the ball into the raised basin, all within 30 s of the first motion.",
      "family": "d05_moving_ramp_relay",
@@ -2538,7 +2538,7 @@
     },
     {
      "id": "d06_moving_bank_relay",
-     "title": "Moving bank relay",
+     "title": "moving-bank-relay",
      "code": "D06",
      "sentence": "Two arms facing each other each hold a flat paddle near the table. Strike the free-sliding puck with the right paddle through one gap of a post wall so that it banks off a board sliding back and forth and reaches the left paddle; strike it again through the other gap onto the left paddle, now held at a clearly different place and angle; then shoot it with the left paddle back through that gap across the goal line, all within 30 s of the first motion.",
      "family": "d06_moving_bank_relay",
@@ -2655,7 +2655,7 @@
     },
     {
      "id": "d07_spring_gate_switchyard",
-     "title": "Spring gate switchyard",
+     "title": "spring-gate-switchyard",
      "code": "D07",
      "sentence": "Two arms facing each other share a small fenced yard with a spring gate. The left gripper takes the gate by its handle, swings it open and keeps holding it; the right paddle hits a free-sliding puck deep into the yard, the left hand swings the gate over the other way while the puck runs round, and the paddle intercepts the returning puck and shoots it across the goal line, all within 30 s of the first motion.",
      "family": "d07_spring_gate_switchyard",
@@ -2772,7 +2772,7 @@
     },
     {
      "id": "d08_pendulum_energy_relay",
-     "title": "Pendulum energy relay",
+     "title": "pendulum-energy-relay",
      "code": "D08",
      "sentence": "Two arms facing each other each carry a flat paddle, and a short pendulum hangs still between them. Push it with the left paddle so it swings towards the right arm, catch it with the right paddle while it is still fast and brake it almost to a stop, push it back towards the left arm, touch it again with the left paddle, and let it hang still, all within 30 s of the first motion.",
      "family": "d08_pendulum_energy_relay",
@@ -2889,7 +2889,7 @@
     },
     {
      "id": "d09_lever_launch_catch_reload",
-     "title": "Lever launch, catch and reload",
+     "title": "lever-launch-catch-reload",
      "code": "D09",
      "sentence": "Two arms facing each other share a small launcher: the right arm pours a ball from its cup into the launcher's basket and moves away, the left arm strikes the launcher with its mallet so that the ball flies up, and the cup catches it. Do it a second time, then get the ball into a box that slides back and forth by itself, all within 30 s of the first motion and without the mallet ever touching the ball.",
      "family": "d09_lever_launch_catch_reload",
@@ -3006,7 +3006,7 @@
     },
     {
      "id": "d10_moving_grasp_handover",
-     "title": "Moving grasp handover",
+     "title": "moving-grasp-handover",
      "code": "D10",
      "sentence": "Press the start button, grasp the bar with the left hand while it rides the running belt, and carry it, still moving, through a point in the air. Hand it to the right hand without stopping, then lay it into the sliding box and let go while the box moves.",
      "family": "d10_moving_grasp_handover",
@@ -3123,7 +3123,7 @@
     },
     {
      "id": "d11_moving_fixture_unlock",
-     "title": "Moving fixture unlock",
+     "title": "moving-fixture-unlock",
      "code": "D11",
      "sentence": "Two arms face each other; a small fixture with a ball locked inside stands on a post, and the right arm carries a square peg. Grip the fixture by its handle and lift it, push the peg into its socket while it is still moving, press the latch inside down until the gate opens, pull the peg out, and let the ball roll out down a short chute into a basin, all within 30 s of the first motion.",
      "family": "d11_moving_fixture_unlock",
@@ -3240,7 +3240,7 @@
     },
     {
      "id": "d12_reciprocal_sliding_transfer",
-     "title": "Reciprocal sliding transfer",
+     "title": "reciprocal-sliding-transfer",
      "code": "D12",
      "sentence": "Two arms face each other, each holding a flat scoop open towards the other, with a slippery cube on the left scoop. Without tilting the scoops, slide the cube across onto the right scoop while both move together, stop it there, carry it to a new place, slide it back the same way onto the moving left scoop, and set it down on the platform, all within 30 s of the first motion.",
      "family": "d12_reciprocal_sliding_transfer",
@@ -3357,7 +3357,7 @@
     },
     {
      "id": "d13_supported_cube_flip_relay",
-     "title": "Supported cube flip relay",
+     "title": "supported-cube-flip-relay",
      "code": "D13",
      "sentence": "Two arms face each other: the left one carries a tray with a cube on it, the right one a small pusher. While the tray keeps moving, tip the cube over with a short push so that it rolls onto its side by itself, move it on the tray, tip it once more the same way, and bring the tray to the output point, all within 30 s of the first motion.",
      "family": "d13_supported_cube_flip_relay",
@@ -3474,7 +3474,7 @@
     },
     {
      "id": "s01_cup_route_delivery",
-     "title": "Cup catch, route pour, rebound recatch and cart delivery",
+     "title": "cup-route-delivery",
      "code": "S01",
      "sentence": "One arm holds a square cup. Break a light beam so that a ball drops from high above, catch it in the cup, pour it into the farther of two channels, let it roll off the end and bounce off a tilted plate, catch it again in the air, and put it into a cart that slides back and forth, all within 30 s of the first motion.",
      "family": "s01_cup_route_delivery",
@@ -3591,7 +3591,7 @@
     },
     {
      "id": "s02_plate_catch_transport_release",
-     "title": "Plate catch, transport and release",
+     "title": "plate-catch-transport-release",
      "code": "S02",
      "sentence": "One arm holds a flat plate with no rim. Break a light beam so that a ball drops from a holder above the plate, catch the ball on the plate and settle it at the centre, carry it through two waypoints without letting it roll off, settle it again, and tip it into a basin that slides back and forth, all within 30 s of the first motion.",
      "family": "s02_plate_catch_transport_release",
@@ -3708,7 +3708,7 @@
     },
     {
      "id": "s03_clear_gate_hockey",
-     "title": "Clear the blocker, recover and bank into the goal",
+     "title": "clear-gate-hockey",
      "code": "S03",
      "sentence": "One arm holds an upright paddle beside an air table. Break a light beam so that a puck is knocked towards you, touch it, strike it into a blue blocker bar hard enough to push the bar aside, let the puck slide back by itself, then strike it again so that it banks off the green rail, without touching the grey one, and crosses the goal line, all within 30 s of the first motion.",
      "family": "s03_clear_gate_hockey",
@@ -3825,7 +3825,7 @@
     },
     {
      "id": "s04_impact_release_relay",
-     "title": "Impact release, interception and passage relay",
+     "title": "impact-release-relay",
      "code": "S04",
      "sentence": "One arm holds an upright paddle. Strike a rolling cue ball into the tail of a gate so that the gate swings open and lets a ball roll down a chute, then hit that ball through a passage between two walls and stop it in a target circle, all within 30 s of the first motion.",
      "family": "s04_impact_release_relay",
@@ -3942,7 +3942,7 @@
     },
     {
      "id": "s05_sliding_receive_align_deliver",
-     "title": "Sliding receive, align and deliver",
+     "title": "sliding-receive-align-deliver",
      "code": "S05",
      "sentence": "One arm holds a shallow tray that is open on one side. Break a light beam so that a small cube slides down a slippery lane, catch it on the tray as it slides off the end, nudge the level tray so the cube slides to a mark, carry it past two waypoints, move along with a sliding platform and set the cube down on it, all within 30 s of the first motion.",
      "family": "s05_sliding_receive_align_deliver",
@@ -4059,7 +4059,7 @@
     },
     {
      "id": "s06_cube_flip_route_recover",
-     "title": "Cube flip, chute run, downstream intercept and pocket delivery",
+     "title": "cube-flip-route-recover",
      "code": "S06",
      "sentence": "One arm holds a small pusher blade. Tip the cube over with a short push so that it finishes the tip by itself with its marked face on top, push it onto the chute, let it slide down, meet it from below near the chute's end while it still slides, and bring it to rest in the pocket with the same face up, all within 30 s of the first motion.",
      "family": "s06_cube_flip_route_recover",
@@ -4176,7 +4176,7 @@
     },
     {
      "id": "s07_conveyor_load_brake_unload",
-     "title": "Conveyor load, brake and unload",
+     "title": "conveyor-load-brake-unload",
      "code": "S07",
      "sentence": "A small cube rides a running belt conveyor, and a carriage runs along a rail beside it. Pick the cube off the moving belt, set it on the running carriage and let go, grip the carriage's handle so that it stops, then pick the cube up again and put it in a small box, all within 30 s of the first motion.",
      "family": "s07_conveyor_load_brake_unload",
@@ -4293,7 +4293,7 @@
     },
     {
      "id": "s08_load_switch_recover",
-     "title": "Load, switch and recover",
+     "title": "load-switch-recover",
      "code": "S08",
      "sentence": "Press the start button, pick a small cube off a running conveyor and drop it into a cart that a slow belt carries towards a switch, push the switch over so that it sends the cart into the lane nearer the robot, and lift the cube back out of the cart before the cart runs far down that lane, all within 30 s of the first motion.",
      "family": "s08_load_switch_recover",
@@ -4410,7 +4410,7 @@
     },
     {
      "id": "s09_toss_recatch_delivery",
-     "title": "Toss, recatch and delivery",
+     "title": "toss-recatch-delivery",
      "code": "S09",
      "sentence": "One arm holds a shallow cup on a long side bar, with a ball in it. Bring the cup to the launch point, toss the ball straight up out of the cup, move the cup sideways and catch the ball again, then drop it into a box that slides back and forth on a rail, all within 30 s of the first motion.",
      "family": "s09_toss_recatch_delivery",
@@ -4527,7 +4527,7 @@
     },
     {
      "id": "s10_swinging_load_transit_dock",
-     "title": "Swinging load transit and dock",
+     "title": "swinging-load-transit-dock",
      "code": "S10",
      "sentence": "Grip the bar of a carrier with a pendulum hanging from it, lift it off its ledges and let the pendulum settle. Carry it past an obstacle through one waypoint, stop at a second and let the swing settle again, then lower it slowly until the pendulum's ball rests in a small open box, still holding the bar, all within 30 s of the first motion.",
      "family": "s10_swinging_load_transit_dock",
@@ -4638,7 +4638,7 @@
     },
     {
      "id": "s11_cylinder_rescue_route_deliver",
-     "title": "Cylinder rescue, guide route and oriented delivery",
+     "title": "cylinder-rescue-route-deliver",
      "code": "S11",
      "sentence": "Press the start pad with the tray on the arm to release a cylinder down a short lane, catch it in the tray and settle it lying left to right, send it rolling through a guide channel, catch it again at the far end, and lay it, still left to right, into a pocket sliding back and forth, all within 30 s of the first motion.",
      "family": "s11_cylinder_rescue_route_deliver",
@@ -4755,7 +4755,7 @@
     },
     {
      "id": "s12_moving_bridge_puck_relay",
-     "title": "Moving bridge puck relay",
+     "title": "moving-bridge-puck-relay",
      "code": "S12",
      "sentence": "One arm with a paddle on its gripper faces a puck that is kicked towards it the moment the robot starts. Strike the puck back onto a turning bridge while it still slides fast, let the bridge carry it onto the exit lane, touch it there with the paddle, then strike it again through a gate's doorway while the gate is wide open and on across the goal line, all within 30 s of the first motion.",
      "family": "s12_moving_bridge_puck_relay",
@@ -5065,7 +5065,7 @@
    "tasks": [
     {
      "id": "caoshu_wen",
-     "title": "Brush calligraphy: 文 in cursive script",
+     "title": "caoshu_wen",
      "sentence": "Copy the target picture, the character 文 in cursive script, onto the main sheet with brush and ink in at most two strokes, each one continuous contact with the paper, pressing deeper where the stroke is wider. A practice sheet is there to try the brush on; the ink on the main sheet is permanent.",
      "family": "robopaint_caoshu_wen",
      "robot": "i2rt-yam-brush-real",
@@ -5147,7 +5147,7 @@
     },
     {
      "id": "caoshu_zhen",
-     "title": "Brush calligraphy: 真 in cursive script",
+     "title": "caoshu_zhen",
      "sentence": "Copy the target picture, the character 真 in cursive script, onto the main sheet with brush and ink in at most three strokes, each one continuous contact with the paper, pressing deeper where the stroke is wider. A practice sheet is there to try the brush on; the ink on the main sheet is permanent.",
      "family": "robopaint_caoshu_zhen",
      "robot": "i2rt-yam-brush-real",
@@ -5229,7 +5229,7 @@
     },
     {
      "id": "enso_taido",
-     "title": "One-stroke ensō",
+     "title": "enso_taido",
      "sentence": "Copy the target picture, a Zen brush circle (ensō), onto the main sheet with brush and ink in one single continuous stroke, pressing deeper where the ring is wider. A practice sheet is there to try the brush on; the ink on the main sheet is permanent.",
      "family": "robopaint_enso_taido",
      "robot": "i2rt-yam-brush-real",
@@ -5311,7 +5311,7 @@
     },
     {
      "id": "kaishu_yong",
-     "title": "Brush calligraphy: 永",
+     "title": "kaishu_yong",
      "sentence": "Copy the target picture, the character 永 in regular script, onto the main sheet with brush and ink in at most five strokes, each one continuous contact with the paper, pressing deeper where the stroke is wider. A practice sheet is there to try the brush on; the ink on the main sheet is permanent.",
      "family": "robopaint_kaishu_yong",
      "robot": "i2rt-yam-brush-real",
@@ -5393,7 +5393,7 @@
     },
     {
      "id": "xingshu_feng",
-     "title": "Brush calligraphy: 風 in running script",
+     "title": "xingshu_feng",
      "sentence": "Copy the target picture, the character 風 in running script, onto the main sheet with brush and ink in at most six strokes, each one continuous contact with the paper, pressing deeper where the stroke is wider. A practice sheet is there to try the brush on; the ink on the main sheet is permanent.",
      "family": "robopaint_xingshu_feng",
      "robot": "i2rt-yam-brush-real",
@@ -5475,7 +5475,7 @@
     },
     {
      "id": "xingshu_he",
-     "title": "Brush calligraphy: 和 in running script",
+     "title": "xingshu_he",
      "sentence": "Copy the target picture, the character 和 in running script, onto the main sheet with brush and ink in at most six strokes, each one continuous contact with the paper, pressing deeper where the stroke is wider. A practice sheet is there to try the brush on; the ink on the main sheet is permanent.",
      "family": "robopaint_xingshu_he",
      "robot": "i2rt-yam-brush-real",
@@ -5557,7 +5557,7 @@
     },
     {
      "id": "xingshu_nian",
-     "title": "Brush calligraphy: 年 in running script",
+     "title": "xingshu_nian",
      "sentence": "Copy the target picture, the character 年 in running script, onto the main sheet with brush and ink in at most seven strokes, each one continuous contact with the paper, pressing deeper where the stroke is wider. A practice sheet is there to try the brush on; the ink on the main sheet is permanent.",
      "family": "robopaint_xingshu_nian",
      "robot": "i2rt-yam-brush-real",
@@ -5639,7 +5639,7 @@
     },
     {
      "id": "xingshu_shan",
-     "title": "Brush calligraphy: 山 in running script",
+     "title": "xingshu_shan",
      "sentence": "Copy the target picture, the character 山 in running script, onto the main sheet with brush and ink in at most four strokes, each one continuous contact with the paper, pressing deeper where the stroke is wider. A practice sheet is there to try the brush on; the ink on the main sheet is permanent.",
      "family": "robopaint_xingshu_shan",
      "robot": "i2rt-yam-brush-real",
