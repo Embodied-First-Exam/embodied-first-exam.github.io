@@ -1370,6 +1370,9 @@
       },
       "claude_code-fable_5_2_rwsim-high": {
        "sim": "F"
+      },
+      "codex-gpt6_2_astra_rwsim-high": {
+       "sim": "F"
       }
      },
      "rw_videos": {
@@ -1391,6 +1394,13 @@
        "sim": {
         "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/f0/f0f3a33fc3e5a2572ede300a20d67b73.mp4",
         "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/02/0277c91a792dc65e6c8a169c215221d0.jpg",
+        "s": "F"
+       }
+      },
+      "codex-gpt6_2_astra_rwsim-high": {
+       "sim": {
+        "video": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/v/52/52a39a70b04993a3f7ed7ff715252458.mp4",
+        "poster": "https://huggingface.co/datasets/efe-sync/28cd5b04d4/resolve/main/p/83/83b23823ef89b7c84ea964f77c16f2a8.jpg",
         "s": "F"
        }
       }
@@ -1899,7 +1909,7 @@
       ],
       "codex-gpt6_2_astra_rwsim-high": [
        10,
-       12,
+       13,
        13
       ]
      }
