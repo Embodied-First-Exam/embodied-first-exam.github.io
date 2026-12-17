@@ -42,10 +42,10 @@
  },
  {
   "slug": "real-robot-trials",
-  "title": "From Simulation to a Real Robot: Three RoboDojo Tasks, Two Agents",
+  "title": "From Simulation to a Real Robot: What Changes for AI Agents",
   "date": "2026-12-05",
   "kind": "Analysis",
-  "summary": "GPT-6.2 Astra and Claude Fable 5.2 solve tic-tac-toe, cover blocks and push-T in simulation, then try each task three times on a real two-arm robot. Task by task: flat rings that need a tilted grasp, cups that tip or fall, a push-T block that must not be lifted although the task text does not say so, and a clock that runs while the model thinks.",
+  "summary": "GPT-6.2 Astra and Claude Fable 5.2 solve tic-tac-toe, cover blocks and push-T in simulation, but only 7 of 18 episodes on a real two-arm robot, three per agent and task. Six findings: waiting for the model fills most of each episode, flat rings need a grasp found by trial and error, a slip cannot be undone, a one-sentence task text leaves rules out, and the way the agent acts changes what it does.",
   "tags": [
    "analysis",
    "real robot"

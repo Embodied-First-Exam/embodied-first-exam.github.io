@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>From Simulation to a Real Robot: Three Tasks, Two Agents · Blogs</title>
-<meta name="description" content="GPT-6.2 Astra and Claude Fable 5.2 solve three RoboDojo tasks in simulation, then try each three times on a real two-arm robot: results task by task.">
+<title>From Simulation to a Real Robot: What Changes for AI Agents · Blogs</title>
+<meta name="description" content="GPT-6.2 Astra and Claude Fable 5.2 solve three RoboDojo tasks in simulation but only 7 of 18 episodes on a real two-arm robot. Six findings on what changes: latency, online adaptation, irreversible mistakes, ambiguous task text and the agent’s interface.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%230f141a'/%3E%3Crect x='8.8' y='22.6' width='10.4' height='3' rx='1.5' fill='%23f4f6f9'/%3E%3Crect x='12.1' y='10' width='3.8' height='12' fill='%23f4f6f9'/%3E%3Cpath d='M14 10L9.2 14.8' stroke='%23f4f6f9' stroke-width='3.5'/%3E%3Cpath d='M10.5 16.2L7.9 13.6M10.5 16.2L9.2 17.5M7.9 13.6L6.6 14.9' stroke='%23f4f6f9' stroke-width='1.8'/%3E%3Ccircle cx='14' cy='21.4' r='2.8' fill='%23f4f6f9'/%3E%3Ccircle cx='14' cy='10' r='2.8' fill='%234fc1d4'/%3E%3Cpath d='M18.6 18.6L20.9 20.9L25.2 15.8' stroke='%23ff7b4f' stroke-width='2.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -224,16 +224,16 @@
 <script type="module" src="../../assets/blog-post.js?v=49ab9ad8"></script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Embodied First Exam">
-<meta property="og:title" content="From Simulation to a Real Robot: Three RoboDojo Tasks, Two Agents">
-<meta property="og:description" content="GPT-6.2 Astra and Claude Fable 5.2 solve three RoboDojo tasks in simulation, then try each three times on a real two-arm robot: results task by task.">
+<meta property="og:title" content="From Simulation to a Real Robot: What Changes for AI Agents">
+<meta property="og:description" content="GPT-6.2 Astra and Claude Fable 5.2 solve three RoboDojo tasks in simulation but only 7 of 18 episodes on a real two-arm robot. Six findings on what changes: latency, online adaptation, irreversible mistakes, ambiguous task text and the agent’s interface.">
 <meta property="og:url" content="https://www.embodied-first-exam.ai/blogs/real-robot-trials/">
 <meta property="og:image" content="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_32x_hd.jpg?v=ff0b2939">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_32x_hd.jpg?v=ff0b2939">
 <meta name="twitter:site" content="@ManlingLi_">
 <meta name="twitter:creator" content="@ManlingLi_">
-<meta name="twitter:title" content="From Simulation to a Real Robot: Three RoboDojo Tasks, Two Agents">
-<meta name="twitter:description" content="GPT-6.2 Astra and Claude Fable 5.2 solve three RoboDojo tasks in simulation, then try each three times on a real two-arm robot: results task by task.">
+<meta name="twitter:title" content="From Simulation to a Real Robot: What Changes for AI Agents">
+<meta name="twitter:description" content="GPT-6.2 Astra and Claude Fable 5.2 solve three RoboDojo tasks in simulation but only 7 of 18 episodes on a real two-arm robot. Six findings on what changes: latency, online adaptation, irreversible mistakes, ambiguous task text and the agent’s interface.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -241,8 +241,8 @@
     {
       "@type": "BlogPosting",
       "@id": "https://www.embodied-first-exam.ai/blogs/real-robot-trials/#post",
-      "headline": "From Simulation to a Real Robot: Three RoboDojo Tasks, Two Agents",
-      "description": "GPT-6.2 Astra and Claude Fable 5.2 solve three RoboDojo tasks in simulation, then try each three times on a real two-arm robot: results task by task.",
+      "headline": "From Simulation to a Real Robot: What Changes for AI Agents",
+      "description": "GPT-6.2 Astra and Claude Fable 5.2 solve three RoboDojo tasks in simulation but only 7 of 18 episodes on a real two-arm robot. Six findings on what changes: latency, online adaptation, irreversible mistakes, ambiguous task text and the agent’s interface.",
       "datePublished": "2026-12-05",
       "inLanguage": "en",
       "url": "https://www.embodied-first-exam.ai/blogs/real-robot-trials/",
@@ -281,43 +281,54 @@
 
   <header class="page-head post-head">
     <p class="kicker"><a href="../">Blogs</a> · Embodied First Exam</p>
-    <h1 class="post-title">From Simulation to a Real Robot: Three RoboDojo Tasks, Two Agents</h1>
+    <h1 class="post-title">From Simulation to a Real Robot: What Changes for AI Agents</h1>
     <p class="byline"><span>December 2026</span> · <a href="../agentic-robotics-benchmark/">Embodied First Exam</a></p>
   </header>
 
 <article class="post">
     <!--
       HOW THIS POST IS BUILT, AND HOW TO ADD A TASK
-      Order: intro (two sentences) > leaderboard (table.lb) > note under it > how the agent controls the robot in simulation
-      and on the real robot (h3#control, table, a note on the step lists) > "How the real-robot trials work" (details.more)
-      > "What we found" (.wwf, one bullet per claim, each tagged with its task or "All tasks") > outline (.toc-top)
-      > one h2 per task, all with the same template > appendix (details.more: every episode, limitations).
+      Order: lede > h2#results (leaderboard table.lb and the note under it; one headline paragraph; h3#control with the
+      sim-vs-real table and a note on the step lists; details#setup "How the real-robot trials work", closed)
+      > nav.toc-top (the six findings, each with one line of evidence) > one h2 per finding (#f1 to #f6, span.num 01 to 06,
+      the finding stated plainly as the heading) > h2#takeaway > h2#appendix with three closed details.more (#tasks: each
+      task's texts, scene, results and a clip; #episodes: every real episode; #limitations) > h2#acknowledgements.
+      A finding starts with one paragraph that states the claim and the evidence across tasks. Then come its supporting
+      examples, one h3 each, whose heading starts with the task name ("Tic-tac-toe: ...") and states the example plainly;
+      the evidence, quotes, figures and clips sit under it. Keep each figure and clip under the finding it supports.
       To add a task:
-        1. Leaderboard: add one <th> to the head row and one <td> per agent row (real "x / 3" in .lb-real, the simulated
-           result in .lb-sim, linked to its replay). Update the "All tasks" column (x / 9 becomes x / 12, and so on).
-        2. Copy one task section, from its <h2> to the next <h2>. Keep the parts and their order:
-           h2 id="<task-id>" with the task name only; table.taskdef (the task text in simulation and on the real robot,
+        1. Leaderboard: add one <th> to the head row, linked to the task's part of the appendix (#<task-id>; the script
+           at the end of the article opens the closed fold), and one <td> per agent row (real "x / 3" in .lb-real, the
+           simulated result in .lb-sim, linked to its replay). Update the "All tasks" column (x / 9 becomes x / 12, and
+           so on) and the headline paragraph under the leaderboard.
+        2. Appendix, details#tasks: copy one task, from its h4 to the next h4, and keep the parts and their order:
+           h4 id="<task-id>" with the task name only; table.taskdef (the task text in simulation and on the real robot,
            quoted); a figure of the real scene at the start; a short results paragraph and table.fst.res with the same
            columns as the other tasks (Agent, Simulation, Real solved, Real length, Real s per step); a clip of one solved
-           episode (figure data-fig="solved-<task>"; if no agent solved the task, a clip of one episode); then one h3 per
-           finding. An h3 is a plain statement of the finding that a reader understands on its own; its first sentence
-           states the claim, the rest gives the evidence, quotes, figures and clips from this task's episodes. Clips are
-           rendered from the episode log by its timestamps at 960x480, 30 fps (top camera 640x480 left, wrist cameras
-           320x240 right), usually at 32x, H.264 High CRF 20 with faststart, with a poster, uploaded to site/blog/real-robot-trials/
-           on HF under new names (add only); videos have controls. Each caption gives agent, task, solved or failed, time range,
-           speed-up, clip length and cameras.
+           episode (figure data-fig="solved-<task>"; if no agent solved the task, a clip of one episode; if the clip
+           already sits under a finding, link to it instead). Update the summary ("The three tasks").
+        3. Add the task's rows to the table of every episode (details#episodes).
+        4. Recount every number that the findings sum over tasks: 7 of 18 episodes, 6 of the 11 failed episodes,
+           122 failed grasps, the model's share of each episode, the seconds per step (and the table in Finding 2), and
+           the 323 of 1,203 log lookups. Add the task's evidence to the finding it supports as a new h3; if it shows
+           something none of the six findings says, add a finding: an h2 with the next number, and a line in the outline.
+        5. Clips are rendered from the episode log by its timestamps at 960x480, 30 fps (top camera 640x480 left, wrist
+           cameras 320x240 right), usually at 32x, H.264 High CRF 20 with faststart, with a poster, uploaded to
+           site/blog/real-robot-trials/ on HF under new names (add only); videos have controls. Each caption gives agent,
+           task, solved or failed, time range, speed-up, clip length and cameras.
            Each clip sits in div.vlog with a div.steplog beside it (data-steps: steps/<episode>.json from the episode log,
            data-t0 and data-t1: the clip's window in episode seconds, data-x: its speed-up); stepLogs() in
            assets/blog-post.js fills it. The step JSON keeps the command, the agent's note and the first sentence of the
-           provider's reasoning summary; check its text for people's names, hostnames, paths and accounts (our partner xDoF is credited in the lede and in Acknowledgements). Check every frame for people before publishing (blank the strip in front of the
-           table if needed).
-        3. Add the task's rows to the table of every episode in the appendix, and a nested list to the outline.
-        4. Add a bullet to "What we found" if the task has a finding a reader should see first, tagged with the task.
-        5. If more agents are added, add one row per agent in the leaderboard and in each task's results table.
+           provider's reasoning summary; check its text for people's names, hostnames, paths and accounts (our partner
+           xDoF is credited in the lede and in Acknowledgements). Check every frame for people before publishing (blank
+           the strip in front of the table if needed).
+        6. If more agents are added, add one row per agent in the leaderboard, in the table in Finding 2 and in each
+           task's results table.
       Keep n stated (episodes per agent and task), and keep the text free of rankings of agents.
     -->
-    <p class="lede">We have added <a href="../../suites/">real-robot suites</a> to the Embodied First Exam, and together with our partner <a href="https://www.xdof.ai/">xDoF</a> we have completed our first batch of real-robot experiments, to see what changes when agents move from simulation to hardware. This batch covers three tasks from our <a href="../../suite/robodojo-real/">RoboDojo</a> real-robot suite, which we set up on a real two-arm robot. GPT-6.2 Astra and Claude Fable 5.2 each solve these three tasks in simulation, and each agent tried each task three times on the real robot.</p>
+    <p class="lede">We have added <a href="../../suites/">real-robot suites</a> to the Embodied First Exam, and together with our partner <a href="https://www.xdof.ai/">xDoF</a> we have completed our first batch of real-robot experiments, to see what changes when agents move from simulation to hardware. This batch covers three tasks from our <a href="../../suite/robodojo-real/">RoboDojo</a> real-robot suite, which we set up on a real two-arm robot. GPT-6.2 Astra and Claude Fable 5.2 each solve these three tasks in simulation, and each agent tried each task three times on the real robot. Below we give the results, then six findings, then what they mean for evaluating agents in the physical world.</p>
 
+    <h2 id="results" data-short="Results">Results</h2>
     <p class="wwf-label" id="leaderboard">Leaderboard: real-robot episodes solved</p>
     <div class="tscroll lb-wrap"><table class="fst lb">
       <thead><tr><th>Agent</th><th><a href="#tic-tac-toe">Tic-tac-toe</a></th><th><a href="#cover-blocks">Cover blocks</a></th><th><a href="#push-t">Push-T</a></th><th>All tasks</th></tr></thead>
@@ -335,113 +346,83 @@
       </tbody>
     </table></div>
     <p class="tbl-note lb-note">Each cell gives the real-robot episodes solved out of 3, and below it the agent’s one simulated run of the task in the exam’s Standard Setting, where the agent sees only camera images and joint readings and cannot reset the scene. Each simulated result links to its replay. With 3 episodes per cell, one episode moves a cell by a third, so the table describes 18 episodes and does not rank the agents. People scored every real episode by hand from its recordings.</p>
+    <p>In simulation, both agents solved all three tasks: 6 of 6 agent-task pairs. On the real robot, they solved 7 of 18 episodes: Astra 5 of 9 and Fable 2 of 9. By task, 4 of the 6 cover-blocks episodes were solved, 2 of the 6 tic-tac-toe episodes and 1 of the 6 push-T episodes. The task texts, scenes and per-task results are in the <a href="#tasks">appendix</a>.</p>
 
-    <h3 class="ctl-h" id="control">The agent writes programs in simulation and controls the robot step by step on the real robot</h3>
-    <p class="ctl-p">In simulation, in the exam’s Standard Setting, the agent writes Python programs that send whole trajectories to the robot and can read the cameras between them: code as policy. On the real robot, it controls the arms directly: each model call returns one command, the robot carries it out, and the model sees new camera images before it decides the next one.</p>
+    <h3 class="ctl-h" id="control">What changes between simulation and the real robot</h3>
+    <p class="ctl-p">Three things change at once: the world, the way the agent acts, and the task text. In simulation, the agent writes Python programs that send whole trajectories to the robot and can read the cameras between them: code as policy. On the real robot, it controls the arms directly: each model call returns one command, the robot carries it out, and the model sees new camera images before it decides the next one.</p>
     <div class="tscroll ctl"><table class="fst tx">
       <thead><tr><th></th><th>Simulation (Standard Setting)</th><th>Real robot</th></tr></thead>
       <tbody>
-        <tr><th scope="row">What the agent writes</th><td class="txt">Python programs, run in a shell, that call the robot service; each robot command is a trajectory of joint targets</td><td class="txt">one command per model call: a target pose for each gripper, open or close, a sequence of 1 to 4 of these, a replay of earlier camera frames, or a short lookup in its own command log, which returns text and moves nothing</td></tr>
-        <tr><th scope="row">How much one call does</th><td class="txt">a program can send many robot commands; in Fable’s simulated tic-tac-toe run one call sent 88, checking the camera between them while it waited for the opponent</td><td class="txt">at most 4 moves or gripper commands; each move must stay within 0.25 m and 0.8 rad of the current pose</td></tr>
-        <tr><th scope="row">Feedback</th><td class="txt">the program reads camera images and joint readings itself; the model reads the program’s output</td><td class="txt">new camera images after every command</td></tr>
-        <tr><th scope="row">Who closes the loop</th><td class="txt">the program between robot commands, and the model between calls</td><td class="txt">the model, at every step</td></tr>
-        <tr><th scope="row">A solved tic-tac-toe game</th><td class="txt">Astra: 73 tool calls, 11 of them robot commands; Fable: 34 tool calls, 212 robot commands</td><td class="txt">Astra: 190 and 280 model calls in its two solved episodes</td></tr>
+        <tr><th scope="row">The world</th><td class="txt">two simulated arms in the Isaac Sim simulator; color, depth and camera poses</td><td class="txt">two physical arms on one rail; color images</td></tr>
+        <tr><th scope="row">How the agent acts</th><td class="txt">a coding agent (GPT-6.2 Astra in Codex, Claude Fable 5.2 in Claude Code) writes Python programs; one program can send many robot commands, each a trajectory of joint targets</td><td class="txt">the model is called directly; each call returns one command of at most 4 moves or gripper commands, and new camera images come back after every command</td></tr>
+        <tr><th scope="row">The task text</th><td class="txt">a full instruction that states the rules</td><td class="txt">RoboDojo’s one-sentence task</td></tr>
+        <tr><th scope="row">While the model thinks</th><td class="txt">the robot waits</td><td class="txt">the clock runs, and an episode ends after one hour</td></tr>
+        <tr><th scope="row">Runs per task</th><td class="txt">1 per agent</td><td class="txt">3 per agent</td></tr>
       </tbody>
     </table></div>
     <p class="ctl-p">Next to each clip below, a list shows the agent’s steps from the episode log: the command, the note the agent wrote with it, and, where the provider returned a reasoning summary for that step, its first sentence. The current step is highlighted while the clip plays; click a step to jump to it.</p>
 
-    <details class="more" id="setup" open>
+    <details class="more" id="setup">
       <summary>How the real-robot trials work</summary>
       <p><b>The robot.</b> Two arms with parallel grippers share one rail. One camera looks down at the table and one camera sits on each wrist.</p>
       <p><b>How the agent acts.</b> The agent works in steps. In each step the model is called once and returns one command: move the two grippers to new positions and orientations, in one move or a sequence of up to four moves and gripper commands, open or close them, replay earlier camera frames, or look up its own earlier commands. The robot carries out the command and the model gets new camera images. An episode ends when the agent declares the task done, when it gives up, or after one hour, and the hour includes the time the model spends thinking.</p>
       <p><b>The safety layer.</b> Each gripper must stay inside a box in front of its own arm, and the fingertips must stay just above the table. The safety layer refused 27 of Astra’s moves and 15 of Fable’s over the 18 episodes. Its messages name the limit and a legal alternative, given as the gripper’s position x, y, z and its tilt angles roll, pitch and yaw, for example “Nearest legal point is (0.408, -0.280, 0.120)” or “The same point is reachable with pitch +0.00 if you resend the same x, y, z, roll and yaw.” The agents usually corrected the move in the next step.</p>
       <p><b>Grading.</b> We graded each episode from its recordings. We marked each completed subtask and each failure, such as a dropped object, a lifted block, or a failed grasp, in which the gripper closes without holding the object.</p>
       <p><b>What differs from the simulated runs.</b> The simulated runs use the exam’s Standard Setting, which follows real-robot constraints: the agent sees only camera images and joint readings, and it cannot reset the scene. In simulation, each model runs inside a coding agent (GPT-6.2 Astra in Codex, Claude Fable 5.2 in Claude Code). It writes programs that move the simulated robot, receives a full instruction that states the rules of the task, and the robot waits while the model thinks. On the real robot, the same models are called directly with the robot’s commands, the task text is RoboDojo’s one-sentence task, and the clock runs while the model thinks. A difference between the simulated and the real result therefore combines three changes: the world, the way the agent acts, and the task text.</p>
-      <div class="tscroll"><table class="fst tx">
-        <thead><tr><th></th><th>Simulation</th><th>Real robot</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Robot</th><td class="txt">two simulated arms in the Isaac Sim simulator</td><td class="txt">two physical arms on one rail</td></tr>
-                    <tr><th scope="row">Task text</th><td class="txt">full instruction with the rules</td><td class="txt">one sentence</td></tr>
-          <tr><th scope="row">Perception</th><td class="txt">color, depth, camera poses</td><td class="txt">color images</td></tr>
-          <tr><th scope="row">While the model thinks</th><td class="txt">the robot waits</td><td class="txt">the clock runs</td></tr>
-          <tr><th scope="row">Runs per task</th><td class="txt">1 per agent</td><td class="txt">3 per agent</td></tr>
-        </tbody>
-      </table></div>
     </details>
 
-    <p class="wwf-label" id="found">What we found</p>
-    <div class="wwf">
-      <div class="wwf-b">
-        <ul>
-          <li><span class="tag">Tic-tac-toe</span> <b>The flat rings need a tilted grasp, and only Astra found one.</b> The safety layer keeps the fingertips just above the table, so a gripper closing straight down passes over the rings. Astra found a forward-tilted grasp by trial and error after 37 to 66 steps and solved 2 of 3 episodes. Fable never tilted the gripper forward and gave up in all 3.</li>
-          <li><span class="tag">Tic-tac-toe</span> <b>The one-sentence task text leaves the game rules open, and the agents guess them.</b> It does not say who places the crosses or whether three in a row ends the game.</li>
-          <li><span class="tag">Cover blocks</span> <b>In each failed episode, a cup tipped over or fell, and the agent gave up.</b> Each agent solved 2 of 3 episodes.</li>
-          <li><span class="tag">Push-T</span> <b>The success check forbids lifting the block, and the task text does not say so.</b> Push-T asks the agent to push a T-shaped block onto a matching pad. 5 of the 6 episodes lift the block and fail, 3 of them with the block exactly on the pad.</li>
-          <li><span class="tag">Tic-tac-toe, Cover blocks</span> <b>Six of the 11 failed episodes end after failed grasps or objects knocked out of reach.</b> With no reset, an object knocked out of reach stays there. The graders mark 122 failed grasps over the 18 episodes, 90 of them in tic-tac-toe.</li>
-          <li><span class="tag">All tasks</span> <b>Waiting for the model takes most of each episode.</b> The model’s response time fills 77% to 87% of each Astra episode and at least 90% of each Fable episode.</li>
-        </ul>
-      </div>
-    </div>
-
-    <nav class="toc-top" aria-label="Outline">
-      <p class="label">Outline</p>
+    <nav class="toc-top" id="findings" aria-label="Key findings">
+      <p class="label">Six key findings</p>
       <ol>
-        <li><a href="#tic-tac-toe">Tic-tac-toe</a>
-          <ol>
-            <li><a href="#ttt-grasp">The safety floor keeps the fingertips above the flat rings, so a gripper closing straight down grasps nothing</a></li>
-            <li><a href="#ttt-search">Astra found a tilted grasp for the rings by trial and error, and Fable gave up</a></li>
-            <li><a href="#ttt-time">In all three tasks, waiting for the model takes most of each episode</a></li>
-            <li><a href="#ttt-rules">The one-sentence task text leaves out who places the crosses and whether a win ends the game, so the agents guess</a></li>
-            <li><a href="#ttt-hold">Astra held a spare ring in one gripper for 23 minutes, in reserve to block a row of crosses</a></li>
-            <li><a href="#ttt-log">Many of Astra’s steps reread its own command log and do not move the robot</a></li>
-            <li><a href="#ttt-reach">Because the scene cannot be reset, a ring that slid to the back wall stayed out of reach</a></li>
-            <li><a href="#ttt-ask">Astra wrote requests for help to the person at the table, with no channel to reach them</a></li>
-          </ol></li>
-        <li><a href="#cover-blocks">Cover blocks</a>
-          <ol>
-            <li><a href="#cb-solved">Four of six cover-blocks episodes cover and uncover the blocks in the right order</a></li>
-            <li><a href="#cb-cups">In each failed cover-blocks episode, a cup tipped over or fell, and the agent gave up</a></li>
-          </ol></li>
-        <li><a href="#push-t">Push-T</a>
-          <ol>
-            <li><a href="#pt-solved">One push-T episode pushes the T-shaped block onto the pad without lifting it</a></li>
-            <li><a href="#pt-lift">Five of six push-T episodes lift the block, which the success check forbids and the task text does not mention</a></li>
-          </ol></li>
+        <li><a href="#f1">Success in simulation does not guarantee success on a real robot</a>
+          <ol><li>Both agents solved all three tasks in simulation, and 7 of 18 real episodes.</li></ol></li>
+        <li><a href="#f2">Inference latency directly affects what an agent can do on a real robot</a>
+          <ol><li>Waiting for the model fills 77% to 87% of each Astra episode and at least 90% of each Fable episode.</li></ol></li>
+        <li><a href="#f3">Physical interaction requires online exploration and adaptation</a>
+          <ol><li>In tic-tac-toe, Astra needed 37 to 66 steps to find a grasp that picks up the flat rings.</li></ol></li>
+        <li><a href="#f4">Irreversible mistakes make error recovery essential</a>
+          <ol><li>Six of the 11 failed episodes end after failed grasps or objects knocked out of reach.</li></ol></li>
+        <li><a href="#f5">Ambiguous instructions expose a gap between human intent and agent behavior</a>
+          <ol><li>In push-T, 5 of 6 episodes lift the block, a constraint the task text does not state.</li></ol></li>
+        <li><a href="#f6">Agent interfaces and action abstractions matter</a>
+          <ol><li>Code as policy in simulation and step-by-step control on the real robot change how the agent decides and how much model time a task takes.</li></ol></li>
       </ol>
     </nav>
 
-    <!-- ===== TASK: Tic-tac-toe ===== -->
-    <h2 id="tic-tac-toe" data-short="Tic-tac-toe">Tic-tac-toe</h2>
-    <div class="tscroll"><table class="fst tx taskdef">
-      <tbody>
-        <tr><th scope="row">In simulation</th><td class="txt">“Play tic-tac-toe against the opponent arm and go first: put one of your gold rings in an empty cell, then move both arms back to where they started and keep them there until the opponent has placed its cross. Repeat until all nine cells are filled.”</td></tr>
-        <tr><th scope="row">On the real robot</th><td class="txt">“Play tic-tac-toe as the first player and fill the board with the opponent.” The agent plays the rings, and a person places the crosses.</td></tr>
-      </tbody>
-    </table></div>
-    <figure class="fig">
-      <div class="fig-body" data-fig="task-ttt">
-        <p class="fig-cap"><span class="fc-t">Tic-tac-toe on the real robot, at the start of an episode.</span> Top camera: five rings in front of the board, four crosses behind it.</p>
-        <div class="pimg narrow"><img class="natural" src="img/task_ttt.jpg" alt="Top camera view of a two-arm robot on a white table: a black tic-tac-toe board with five yellow rings in front of it and four yellow crosses behind it." width="480" height="304"></div>
-      </div>
-    </figure>
-    <p>Astra solved 2 of its 3 real episodes and Fable none of its 3. All four failed episodes end after failed grasps or a ring knocked out of reach.</p>
+    <!-- ===== FINDING 1 ===== -->
+    <h2 id="f1" data-short="Sim success, real failures"><span class="num">01</span>Success in simulation does not guarantee success on a real robot</h2>
+    <p>Both agents solved all three tasks in simulation, but only 7 of the 18 real episodes. No agent-task pair solved all three of its real episodes, and two pairs solved none: Fable in tic-tac-toe and in push-T. The simulated runs already follow real-robot constraints: the agent sees only camera images and joint readings, and it cannot reset the scene.</p>
+    <p>Three things change between the simulated run and the real episodes (<a href="#control">table above</a>), and the findings below show each of them at work:</p>
+    <ul>
+      <li><b>The world.</b> On the real robot, flat rings lie below the lowest point a gripper closing straight down can reach (<a href="#f3">Finding 3</a>), and cups tip over and fall (<a href="#f4">Finding 4</a>).</li>
+      <li><b>The way the agent acts.</b> Every step waits for the model while the clock runs (<a href="#f2">Finding 2</a>), and the agent controls the arms step by step instead of writing programs (<a href="#f6">Finding 6</a>).</li>
+      <li><b>The task text.</b> The one-sentence real task leaves out rules that the simulated instruction states (<a href="#f5">Finding 5</a>).</li>
+    </ul>
+    <p>With one simulated run and three real episodes per agent and task, we cannot assign the gap to any one of these changes alone.</p>
+
+    <!-- ===== FINDING 2 ===== -->
+    <h2 id="f2" data-short="Latency"><span class="num">02</span>Inference latency directly affects what an agent can do on a real robot</h2>
+    <p>Agents spend most of each real episode waiting for the model. On the real robot, the clock runs while the model thinks. Summed over an episode, the model’s response time comes to 77% to 87% of each Astra episode and to at least 90% of each Fable episode. For most of each episode the arms hold still while the model decides. Over all 18 episodes, Astra takes about 9 to 13 seconds per step on average in an episode, and Fable about 30 to 106 seconds. Under the one-hour limit, the time per step sets how many steps an agent gets, and so how many chances it has to explore, adapt and recover.</p>
     <div class="tscroll"><table class="fst res">
-      <thead><tr><th>Agent</th><th>Simulation</th><th>Real, solved</th><th>Real, length (s)</th><th>Real, s per step</th></tr></thead>
+      <thead><tr><th>Agent</th><th>Tic-tac-toe</th><th>Cover blocks</th><th>Push-T</th><th>All 9 episodes</th><th>Model’s share of an episode</th></tr></thead>
       <tbody>
-        <tr><th scope="row">GPT-6.2 Astra</th><td><a href="../../run/?r=robodojo-play-tic-tac-toe-i00-standard--9uxlzkt">solved</a></td><td class="lead">2 of 3</td><td>2,178–3,033</td><td>9–11</td></tr>
-        <tr><th scope="row">Claude Fable 5.2</th><td><a href="../../run/?r=robodojo-play-tic-tac-toe-i00-standard--fabknon">solved</a></td><td class="lead">0 of 3</td><td>1,108–2,286</td><td>78–106</td></tr>
+        <tr><th scope="row">GPT-6.2 Astra</th><td>9–11</td><td>9–11</td><td>10–13</td><td class="lead">9–13</td><td>77%–87%</td></tr>
+        <tr><th scope="row">Claude Fable 5.2</th><td>78–106</td><td>34–49</td><td>30–43</td><td class="lead">30–106</td><td>at least 90%</td></tr>
       </tbody>
     </table></div>
+    <p class="tbl-note">Seconds per step: the mean over each episode, as the range over the agent’s 3 episodes of a task (9 episodes in all). The last column gives the model’s response time as a share of each episode’s length.</p>
 
-    <figure class="fig">
-      <div class="fig-body" data-fig="solved-ttt">
-        <p class="fig-cap"><span class="fc-t">A solved tic-tac-toe episode.</span> GPT-6.2 Astra, the whole episode (3,033 s) at 32× speed, a 95-second clip, the episode with the 23-minute hold described below. Top camera on the left, wrist cameras on the right; the strip in front of the table is blanked.</p>
-        <div class="vlog"><div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_32x_hd.jpg?v=68cff8ca" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_32x_hd.mp4?v=dbb98cd9"></video></div><div class="steplog" data-steps="steps/4b5c.json?v=bee7b65a" data-t0="0" data-t1="3033.1" data-x="32"></div></div>
-      </div>
-    </figure>
+    <h3 id="ttt-speed" data-short="Tic-tac-toe: steps per hour">Tic-tac-toe: at Fable’s pace, Astra’s search for a grasp would not fit in the hour</h3>
+    <p>Fable takes 78 to 106 seconds per step in tic-tac-toe, and Astra 9 to 11. Astra needed 37 to 66 steps to find a grasp that picks up the flat rings (<a href="#f3">Finding 3</a>). At Fable’s pace, those 37 to 66 steps would have taken 0.8 to 1.9 hours, more than the hour allowed. Fable gave up its three episodes after 11, 29 and 15 steps.</p>
+    <p>Waiting also fills the long stretches of a solved episode. During the 23-minute hold of a spare ring in one Astra episode (<a href="#ttt-hold">Finding 5</a>), the model’s response time makes up about 1,150 of the 1,376 seconds.</p>
+    <p>The exam’s <a href="../failure-analysis/#realtime">Realtime Setting</a> is the simulated counterpart of this condition: there, the simulated world keeps moving while the model thinks.</p>
 
-    <h3 id="ttt-grasp" data-short="Flat rings">The safety floor keeps the fingertips above the flat rings, so a gripper closing straight down grasps nothing</h3>
-    <p>The rings lie flat on the table, and the safety layer keeps the fingertips just above the table, so a gripper that closes straight down closes above the ring and holds nothing. Both agents found this. Fable’s words: “the fingertips pass over the top of the rings even at the lowest height the controller permits … the table guard refuses anything lower.” Tic-tac-toe accounts for 90 of the 122 failed grasps that the graders mark over all 18 episodes, from 6 to 37 in each tic-tac-toe episode.</p>
+    <!-- ===== FINDING 3 ===== -->
+    <h2 id="f3" data-short="Online adaptation"><span class="num">03</span>Physical interaction requires online exploration and adaptation</h2>
+    <p>On the real robot, the agents found out what works in this scene by acting and looking at the result. A grasp that looks right can fail for reasons the agent sees only after it tries. Tic-tac-toe shows this most clearly: the graders mark 90 failed grasps over its six episodes. Astra kept changing its grasp until a forward-tilted one worked, after 37 to 66 steps, and solved 2 of its 3 episodes. Fable never tilted the gripper forward and gave up in all 3.</p>
+
+    <h3 id="ttt-grasp" data-short="Tic-tac-toe: flat rings">Tic-tac-toe: the safety floor keeps the fingertips above the flat rings, so a gripper closing straight down grasps nothing</h3>
+    <p>The rings lie flat on the table, and the safety layer keeps the fingertips just above the table, so a gripper that closes straight down closes above the ring and holds nothing. Both agents found this. Fable’s words: “the fingertips pass over the top of the rings even at the lowest height the controller permits … the table guard refuses anything lower.” The graders mark 6 to 37 failed grasps in each tic-tac-toe episode.</p>
     <figure class="fig">
       <div class="fig-body" data-fig="grasp">
         <p class="fig-cap"><span class="fc-t">Both grippers close above the rings.</span> Claude Fable 5.2, tic-tac-toe, 660 s into the episode. Top camera on the left, wrist cameras on the right.</p>
@@ -455,44 +436,25 @@
       </div>
     </figure>
 
-    <h3 id="ttt-search" data-short="Tilted grasp">Astra found a tilted grasp for the rings by trial and error, and Fable gave up</h3>
-    <p>Facing the same height limit, Astra kept changing its grasp until a forward-tilted approach worked. Fable tried other methods, never tilted the gripper forward, and gave up in all three episodes with 22 to 41 minutes of the hour left.</p>
-    <p><b>Astra.</b> It tilted the gripper far forward, to a pitch of −1.05 to −1.3 rad in its three episodes, where negative values tilt it forward, and slid in low with the jaws open wider than the ring. In its own summary of one episode: “approaching low from the side with the jaws wider than the ring and advancing around its diameter gave a more reliable grasp than closing from above.” It placed its first ring after 37, 59 and 66 steps, 550 to 938 seconds into the episode.</p>
-    <p><b>Fable.</b> In its three episodes it tried several ways to grasp or drag a ring, seven in one episode by its own count. Its gripper pitch stayed between 0 and +0.75 rad, so it never tilted forward. It gave up after 11, 29 and 15 steps, at 1,108, 2,286 and 1,545 seconds. Its reasons combine the height limit with time: “With about 25 decisions left and nine pick-and-place moves needed, no feasible attempt remains.” After one episode, its own advice for next time was the move Astra made: “try a pitched-forward gripper (pitch about -0.4 to -0.6)”.</p>
-    <p><b>Speed is part of the difference.</b> Fable takes 78 to 106 seconds per step in these episodes, and Astra 9 to 11. At Fable’s pace, Astra’s 37 to 66 steps of search would have taken 0.8 to 1.9 hours, more than the hour allowed. With three episodes per agent, we cannot separate how much of the difference comes from the strategy and how much from the time each step costs.</p>
-
-    <h3 id="ttt-time" data-short="Waiting for the model">In all three tasks, waiting for the model takes most of each episode</h3>
-    <p>On the real robot, the clock runs while the model thinks, and in all three tasks the model’s response time fills most of each episode. Tic-tac-toe shows why. In simulation, both agents write a program that runs whole pick-and-place motions, and GPT-6.2 Astra’s simulated run plays the full game in 13 calls to the robot. On the real robot, each step is one move or a short sequence of moves followed by new images, and Astra takes 190, 280 and 190 steps in its three tic-tac-toe episodes.</p>
-    <p>Each step waits for the model. Over all 18 episodes, Astra takes about 9 to 13 seconds per step on average in an episode, and Fable about 30 to 106 seconds. Summed over an episode, the model’s response time comes to 77% to 87% of each Astra episode and to at least 90% of each Fable episode. For most of each episode the arms hold still while the model decides. The exam’s Realtime Setting simulates this condition: the simulated world keeps moving while the model thinks. On the real robot, it also sets how many attempts an agent can make at a hard grasp within the hour.</p>
-
-    <h3 id="ttt-rules" data-short="Game rules">The one-sentence task text leaves out who places the crosses and whether a win ends the game, so the agents guess</h3>
-    <p>Because the one-sentence task text leaves out who places the crosses and when the game ends, the agents had to guess the rules. The recordings do not include the system prompt or the command descriptions, but the agents’ behaviour suggests that nothing told them who places the crosses, whether three in a row ends the game, or what the arms do during the opponent’s turn. Fable’s first step in one episode: “I’m not sure whether I’m meant to play both sides or face a human opponent.” In one Astra episode, the left gripper goes for a cross and tries to pick it up, until the person’s grabber tool appears and places the cross. Astra then assumes that three in a row would end the game: it blocks the crosses and also avoids completing a row of its own rings.</p>
-    <figure class="fig fig-wide">
-      <div class="fig-body" data-fig="rules">
-        <p class="fig-cap"><span class="fc-t">The same model with the full rules and with one sentence.</span> Left: simulation, GPT-6.2 Astra, final board. Its first three rings make a row along the far edge, and the game continues until all nine cells are full. Right: real robot, GPT-6.2 Astra, 1000 s. The left gripper straddles one of the opponent’s crosses.</p>
-        <div class="imgs2">
-          <div class="pimg"><img loading="lazy" decoding="async" class="natural" src="img/sim_ttt_final.jpg" alt="Simulated top view: a full tic-tac-toe board on a wooden table, with three gold rings along the far row." width="640" height="480"></div>
-          <div class="pimg"><img loading="lazy" decoding="async" class="natural" src="img/4b5c_1000.jpg" alt="Real top camera: the left gripper over the row of yellow crosses behind the board. Left wrist camera: a cross between the open jaws." width="960" height="480"></div>
-        </div>
-      </div>
-    </figure>
-    <p>In simulation, the instruction states that an opponent arm places the crosses, that both arms return to where they started during its turn, and that no winner is needed. With it, Astra completes a row of its own with its third ring and plays on until the board is full.</p>
-
-    <h3 id="ttt-hold" data-short="A 23-minute hold">Astra held a spare ring in one gripper for 23 minutes, in reserve to block a row of crosses</h3>
-    <p>In one episode that Astra solves, it keeps a spare ring in its left gripper for 23 minutes on purpose, as a reserve for blocking. The left gripper picks up the ring at step 76, 1,146 seconds into the episode, and keeps it closed until step 223, at 2,522 seconds. Model response time makes up about 1,150 of those 1,376 seconds. Meanwhile the right arm tries to place a ring on the top-right cell, with 16 failed grasps and a drop on the way. In its notes, Astra calls the rings O, the crosses X and the top-right cell TR. The notes give the plan: “Keep the left ring in reserve and line up the right arm with the far-right spare O to block the top row,” and later “MUST block TR now to prevent X win before board full.”</p>
-    <p>On this robot, the box that limits each gripper splits the board: only the right arm reaches the right column, and the left arm reaches the left and centre columns. The plan is consistent with that split. It rests on the belief that a row of crosses would end the game, which the success check does not require.</p>
+    <h3 id="ttt-search" data-short="Tic-tac-toe: a tilted grasp">Tic-tac-toe: Astra found a forward-tilted grasp by trial and error</h3>
+    <p>Facing the same height limit, Astra kept changing its grasp until a forward-tilted approach worked. It tilted the gripper far forward, to a pitch of −1.05 to −1.3 rad in its three episodes, where negative values tilt it forward, and slid in low with the jaws open wider than the ring. In its own summary of one episode: “approaching low from the side with the jaws wider than the ring and advancing around its diameter gave a more reliable grasp than closing from above.” It placed its first ring after 37, 59 and 66 steps, 550 to 938 seconds into the episode.</p>
     <figure class="fig">
-      <div class="fig-body" data-fig="hold">
-        <p class="fig-cap"><span class="fc-t">The left gripper holds one ring while the right arm keeps trying.</span> GPT-6.2 Astra, tic-tac-toe, 1,140 to 2,540 s at 32× speed, a 44-second clip. Top camera on the left, wrist cameras on the right; the strip in front of the table is blanked.</p>
-        <div class="vlog"><div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/hold_32x_hd.jpg?v=41b88231" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/hold_32x_hd.mp4?v=1f123099"></video></div><div class="steplog" data-steps="steps/4b5c.json?v=bee7b65a" data-t0="1140" data-t1="2540" data-x="32"></div></div>
+      <div class="fig-body" data-fig="solved-ttt">
+        <p class="fig-cap"><span class="fc-t">A solved tic-tac-toe episode.</span> GPT-6.2 Astra, the whole episode (3,033 s) at 32× speed, a 95-second clip, the episode with the 23-minute hold described in <a href="#ttt-hold">Finding 5</a>. Top camera on the left, wrist cameras on the right; the strip in front of the table is blanked.</p>
+        <div class="vlog"><div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_32x_hd.jpg?v=68cff8ca" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/ttt_32x_hd.mp4?v=dbb98cd9"></video></div><div class="steplog" data-steps="steps/4b5c.json?v=bee7b65a" data-t0="0" data-t1="3033.1" data-x="32"></div></div>
       </div>
     </figure>
 
-    <h3 id="ttt-log" data-short="Rereading the log">Many of Astra’s steps reread its own command log and do not move the robot</h3>
-    <p>Astra often uses a step to look up its own earlier commands, and none of these steps moves the robot. It does so in 323 of its 1,203 steps over its nine episodes, and Fable in 8 of its 315. In the 23-minute-hold episode above, 85 of Astra’s 280 steps are log lookups, many of them rereading the arguments of an earlier successful grasp to copy it. Together they take about 570 seconds of waiting for the model. Astra’s failed cover-blocks episode, <a href="#cb-cups">described below</a>, shows the same pattern.</p>
+    <h3 id="ttt-giveup" data-short="Tic-tac-toe: no tilt, gave up">Tic-tac-toe: Fable never tilted the gripper forward and gave up in all three episodes</h3>
+    <p>In its three episodes, Fable tried several ways to grasp or drag a ring, seven in one episode by its own count. Its gripper pitch stayed between 0 and +0.75 rad, so it never tilted forward. It gave up after 11, 29 and 15 steps, at 1,108, 2,286 and 1,545 seconds, with 22 to 41 minutes of the hour left. Its reasons combine the height limit with time: “With about 25 decisions left and nine pick-and-place moves needed, no feasible attempt remains.” After one episode, its own advice for next time was the move Astra made: “try a pitched-forward gripper (pitch about -0.4 to -0.6)”.</p>
+    <p>Speed is part of the difference (<a href="#f2">Finding 2</a>). With three episodes per agent, we cannot separate how much of the difference comes from the strategy and how much from the time each step costs.</p>
 
-    <h3 id="ttt-reach" data-short="Out of reach">Because the scene cannot be reset, a ring that slid to the back wall stayed out of reach</h3>
-    <p>The scene cannot be reset, so an object pushed out of reach stays there for the rest of the episode. In one Astra episode, all five rings start in a row in front of the board. A ring that slips out of the gripper slides to the back wall, beyond the forward limit of both arms, and the board is pushed and turned. Astra places four rings and gives up: “The only unused O is still at the back wall, beyond either arm’s 0.55 m forward limit.”</p>
+    <!-- ===== FINDING 4 ===== -->
+    <h2 id="f4" data-short="Irreversible mistakes"><span class="num">04</span>Irreversible mistakes make error recovery essential</h2>
+    <p>The scene cannot be reset, so one mistake can make the task impossible. Six of the 11 failed episodes end after failed grasps or objects knocked out of reach: all four failed tic-tac-toe episodes and both failed cover-blocks episodes. The other five are the push-T episodes that lift the block (<a href="#f5">Finding 5</a>). The graders mark 122 failed grasps over the 18 episodes, 90 of them in tic-tac-toe. Each slip carries into the rest of the episode, so an agent has to recover from it with the objects where they now lie.</p>
+
+    <h3 id="ttt-reach" data-short="Tic-tac-toe: out of reach">Tic-tac-toe: a ring that slid to the back wall stayed out of reach</h3>
+    <p>In one Astra episode, all five rings start in a row in front of the board. A ring that slips out of the gripper slides to the back wall, beyond the forward limit of both arms, and the board is pushed and turned. Astra places four rings and gives up: “The only unused O is still at the back wall, beyond either arm’s 0.55 m forward limit.”</p>
     <figure class="fig fig-wide">
       <div class="fig-body" data-fig="drift">
         <p class="fig-cap"><span class="fc-t">The same episode at the start and near the end.</span> GPT-6.2 Astra, tic-tac-toe. Left: 5 s, the board square to the table and all rings in front of it. Right: 2170 s, the board turned and shifted, and the last ring at the back wall.</p>
@@ -503,44 +465,11 @@
       </div>
     </figure>
 
-    <h3 id="ttt-ask" data-short="Notes to the person">Astra wrote requests for help to the person at the table, with no channel to reach them</h3>
-    <p>In the tic-tac-toe episode where a ring slid to the back wall, Astra asks the person at the table for help, although the robot gives the agent no way to reach them. It writes seven requests into the note that describes each move, for example: “Opponent, please place your next X when the arms stop. If possible, slide the board about 8 cm toward the bases so the far row is reachable.” The task text should state whether such help exists.</p>
+    <h3 id="ttt-ask" data-short="Tic-tac-toe: notes to a person">Tic-tac-toe: Astra wrote requests for help to the person at the table, with no channel to reach them</h3>
+    <p>In the same episode, Astra asks the person at the table for help, although the robot gives the agent no way to reach them. It writes seven requests into the note that describes each move, for example: “Opponent, please place your next X when the arms stop. If possible, slide the board about 8 cm toward the bases so the far row is reachable.” The task text should state whether such help exists.</p>
 
-    <!-- ===== TASK: Cover blocks ===== -->
-    <h2 id="cover-blocks" data-short="Cover blocks">Cover blocks</h2>
-    <div class="tscroll"><table class="fst tx taskdef">
-      <tbody>
-        <tr><th scope="row">In simulation</th><td class="txt">“Cover the three blocks with the three cups one at a time from left to right, then lift the cups off one at a time to uncover the red block first, then the green one, then the blue one. Then move both arms back to where they started.”</td></tr>
-        <tr><th scope="row">On the real robot</th><td class="txt">“Cover the blocks from left to right, remember their colors, then uncover them in the order: red, green, and blue.”</td></tr>
-      </tbody>
-    </table></div>
-    <figure class="fig">
-      <div class="fig-body" data-fig="task-cover">
-        <p class="fig-cap"><span class="fc-t">Cover blocks on the real robot, at the start of an episode.</span> Top camera: three cups in front of three colored blocks.</p>
-        <div class="pimg narrow"><img class="natural" src="img/task_cover.jpg" alt="Top camera view of a two-arm robot on a white table: three yellow cups in front of a red, a green and a blue block." width="480" height="304"></div>
-      </div>
-    </figure>
-    <p>Each agent solved 2 of its 3 real episodes. Both failed episodes end after a cup tips over or falls and the agent gives up.</p>
-    <div class="tscroll"><table class="fst res">
-      <thead><tr><th>Agent</th><th>Simulation</th><th>Real, solved</th><th>Real, length (s)</th><th>Real, s per step</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">GPT-6.2 Astra</th><td><a href="../../run/?r=robodojo-cover-blocks-i00-standard--rqtf2bb">solved</a></td><td class="lead">2 of 3</td><td>586–3,571</td><td>9–11</td></tr>
-        <tr><th scope="row">Claude Fable 5.2</th><td><a href="../../run/?r=robodojo-cover-blocks-i00-standard--rvrryxb">solved</a></td><td class="lead">2 of 3</td><td>1,765–3,093</td><td>34–49</td></tr>
-      </tbody>
-    </table></div>
-
-    <figure class="fig">
-      <div class="fig-body" data-fig="solved-cover">
-        <p class="fig-cap"><span class="fc-t">A solved cover-blocks episode.</span> Claude Fable 5.2, the whole episode (1,855 s) at 32× speed, a 58-second clip. Top camera on the left, wrist cameras on the right.</p>
-        <div class="vlog"><div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_32x_hd.jpg?v=ff0b2939" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_32x_hd.mp4?v=ed35775a"></video></div><div class="steplog" data-steps="steps/770e.json?v=436c4161" data-t0="0" data-t1="1855.3" data-x="32"></div></div>
-      </div>
-    </figure>
-
-    <h3 id="cb-solved" data-short="Solved episodes">Four of six cover-blocks episodes cover and uncover the blocks in the right order</h3>
-    <p>In the four solved episodes, the agent covers the blocks from left to right and then uncovers them red, green, blue, in 586 to 1,855 seconds. The clip at the top of this section shows one of Fable’s solved episodes in full.</p>
-
-    <h3 id="cb-cups" data-short="Tipped and dropped cups">In each failed cover-blocks episode, a cup tipped over or fell, and the agent gave up</h3>
-    <p>Each agent failed one cover-blocks episode. Fable tips the middle cup early and never picks it up again. Astra drops a cup and never covers the right block. Both agents then give up. Because the scene cannot be reset, each slip carries into the rest of the episode. In the failed Astra episode, 120 of its 293 steps are lookups in its own command log, about 920 seconds of waiting for the model, and none of them moves the robot.</p>
+    <h3 id="cb-cups" data-short="Cover blocks: cups">Cover blocks: in each failed episode, a cup tipped over or fell, and the agent gave up</h3>
+    <p>Each agent failed one cover-blocks episode. Fable tips the middle cup early and never picks it up again. Astra drops a cup and never covers the right block. Both agents then give up.</p>
     <figure class="fig">
       <div class="fig-body" data-fig="fail-cover">
         <p class="fig-cap"><span class="fc-t">The middle cup slips out of the right gripper.</span> Claude Fable 5.2, cover blocks, failed episode, 570 to 810 s at 32× speed, an 8-second clip. The right wrist camera loses the cup at about 630 s, and from about 707 s the left wrist camera shows it lying on its side. Top camera on the left, wrist cameras on the right.</p>
@@ -548,40 +477,11 @@
       </div>
     </figure>
 
-    <!-- ===== TASK: Push-T ===== -->
-    <h2 id="push-t" data-short="Push-T">Push-T</h2>
-    <div class="tscroll"><table class="fst tx taskdef">
-      <tbody>
-        <tr><th scope="row">In simulation</th><td class="txt">“Push the T-shaped block, without lifting it, until it lies exactly on the gray T-shaped pad, the same way round. Then move both arms back to where they started.”</td></tr>
-        <tr><th scope="row">On the real robot</th><td class="txt">“Push the T-shaped block to align it precisely with the gray T-shaped pad.”</td></tr>
-      </tbody>
-    </table></div>
-    <figure class="fig">
-      <div class="fig-body" data-fig="task-pusht">
-        <p class="fig-cap"><span class="fc-t">Push-T on the real robot, at the start of an episode.</span> Top camera: the red block to the right of the gray pad.</p>
-        <div class="pimg narrow"><img class="natural" src="img/task_pusht.jpg" alt="Top camera view of a two-arm robot on a white table: a gray T-shaped pad with a red T-shaped block to its right." width="480" height="304"></div>
-      </div>
-    </figure>
-    <p>Astra solved 1 of its 3 real episodes and Fable none of its 3. All five failed episodes lift the block.</p>
-    <div class="tscroll"><table class="fst res">
-      <thead><tr><th>Agent</th><th>Simulation</th><th>Real, solved</th><th>Real, length (s)</th><th>Real, s per step</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">GPT-6.2 Astra</th><td><a href="../../run/?r=robodojo-push-t-i00-standard--6lwt4kp">solved</a></td><td class="lead">1 of 3</td><td>575–874</td><td>10–13</td></tr>
-        <tr><th scope="row">Claude Fable 5.2</th><td><a href="../../run/?r=robodojo-push-t-i00-standard--g9rbiav">solved</a></td><td class="lead">0 of 3</td><td>972–1,707</td><td>30–43</td></tr>
-      </tbody>
-    </table></div>
+    <!-- ===== FINDING 5 ===== -->
+    <h2 id="f5" data-short="Ambiguous instructions"><span class="num">05</span>Ambiguous instructions expose a gap between human intent and agent behavior</h2>
+    <p>Each real task text is one sentence, and it leaves out rules that the success check enforces or that the agent needs to act. The agents filled the gaps with guesses, and some guesses cost the episode. In push-T, 5 of the 6 episodes lift the block and fail, a constraint the task text does not state. In tic-tac-toe, the text leaves out who places the crosses and whether three in a row ends the game. The simulated instructions state these rules, and there both agents solved both tasks.</p>
 
-    <figure class="fig">
-      <div class="fig-body" data-fig="solved-pusht">
-        <p class="fig-cap"><span class="fc-t">The solved push-T episode.</span> GPT-6.2 Astra, the whole episode (600 s) at 32× speed, a 19-second clip. Top camera on the left, wrist cameras on the right.</p>
-        <div class="vlog"><div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_32x_hd.jpg?v=8206c915" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_32x_hd.mp4?v=37fa1be0"></video></div><div class="steplog" data-steps="steps/d199.json?v=7e2db951" data-t0="0" data-t1="600.3" data-x="32"></div></div>
-      </div>
-    </figure>
-
-    <h3 id="pt-solved" data-short="Solved episode">One push-T episode pushes the T-shaped block onto the pad without lifting it</h3>
-    <p>In its solved episode, Astra pushes the block onto the pad in 600 seconds, and the graders mark no lift. The clip at the top of this section shows the whole episode.</p>
-
-    <h3 id="pt-lift" data-short="Lifting the block">Five of six push-T episodes lift the block, which the success check forbids and the task text does not mention</h3>
+    <h3 id="pt-lift" data-short="Push-T: lifting the block">Push-T: five of six episodes lift the block, which the success check forbids and the task text does not mention</h3>
     <p>The real task text does not mention lifting, but the success check requires that the block was never lifted during the episode. In five of the six episodes the graders mark a lift, and three of those five end with the block exactly on the pad but count as failures. Fable lifts on purpose in all three of its episodes. In its own words, it moved the block “by grasping the block by its stem with the left arm and repeatedly lifting, shifting, releasing and surveying, rather than by pushing along the table.” Astra writes that it plans to slide the block without lifting it, but in two of its three episodes the block comes off the table while the gripper holds the stem to steer it.</p>
     <figure class="fig fig-wide">
       <div class="fig-body" data-fig="lift">
@@ -600,9 +500,136 @@
     </figure>
     <p>The simulated instruction says to push the block “without lifting it”, and raising it by more than about a centimetre ends the simulated episode at once. There, both agents push the block onto the pad.</p>
 
+    <h3 id="ttt-rules" data-short="Tic-tac-toe: game rules">Tic-tac-toe: the task text leaves out who places the crosses and whether a win ends the game, so the agents guess</h3>
+    <p>The recordings do not include the system prompt or the command descriptions, but the agents’ behaviour suggests that nothing told them who places the crosses, whether three in a row ends the game, or what the arms do during the opponent’s turn. Fable’s first step in one episode: “I’m not sure whether I’m meant to play both sides or face a human opponent.” In one Astra episode, the left gripper goes for a cross and tries to pick it up, until the person’s grabber tool appears and places the cross. Astra then assumes that three in a row would end the game: it blocks the crosses and also avoids completing a row of its own rings.</p>
+    <figure class="fig fig-wide">
+      <div class="fig-body" data-fig="rules">
+        <p class="fig-cap"><span class="fc-t">The same model with the full rules and with one sentence.</span> Left: simulation, GPT-6.2 Astra, final board. Its first three rings make a row along the far edge, and the game continues until all nine cells are full. Right: real robot, GPT-6.2 Astra, 1000 s. The left gripper straddles one of the opponent’s crosses.</p>
+        <div class="imgs2">
+          <div class="pimg"><img loading="lazy" decoding="async" class="natural" src="img/sim_ttt_final.jpg" alt="Simulated top view: a full tic-tac-toe board on a wooden table, with three gold rings along the far row." width="640" height="480"></div>
+          <div class="pimg"><img loading="lazy" decoding="async" class="natural" src="img/4b5c_1000.jpg" alt="Real top camera: the left gripper over the row of yellow crosses behind the board. Left wrist camera: a cross between the open jaws." width="960" height="480"></div>
+        </div>
+      </div>
+    </figure>
+    <p>In simulation, the instruction states that an opponent arm places the crosses, that both arms return to where they started during its turn, and that no winner is needed. With it, Astra completes a row of its own with its third ring and plays on until the board is full.</p>
+
+    <h3 id="ttt-hold" data-short="Tic-tac-toe: a 23-minute hold">Tic-tac-toe: Astra held a spare ring for 23 minutes, a plan that rests on a guessed rule</h3>
+    <p>In one episode that Astra solves, it keeps a spare ring in its left gripper for 23 minutes on purpose, as a reserve for blocking. The left gripper picks up the ring at step 76, 1,146 seconds into the episode, and keeps it closed until step 223, at 2,522 seconds. Model response time makes up about 1,150 of those 1,376 seconds. Meanwhile the right arm tries to place a ring on the top-right cell, with 16 failed grasps and a drop on the way. In its notes, Astra calls the rings O, the crosses X and the top-right cell TR. The notes give the plan: “Keep the left ring in reserve and line up the right arm with the far-right spare O to block the top row,” and later “MUST block TR now to prevent X win before board full.”</p>
+    <p>On this robot, the box that limits each gripper splits the board: only the right arm reaches the right column, and the left arm reaches the left and centre columns. The plan is consistent with that split. It rests on the belief that a row of crosses would end the game, which the success check does not require.</p>
+    <figure class="fig">
+      <div class="fig-body" data-fig="hold">
+        <p class="fig-cap"><span class="fc-t">The left gripper holds one ring while the right arm keeps trying.</span> GPT-6.2 Astra, tic-tac-toe, 1,140 to 2,540 s at 32× speed, a 44-second clip. Top camera on the left, wrist cameras on the right; the strip in front of the table is blanked.</p>
+        <div class="vlog"><div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/hold_32x_hd.jpg?v=41b88231" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/hold_32x_hd.mp4?v=1f123099"></video></div><div class="steplog" data-steps="steps/4b5c.json?v=bee7b65a" data-t0="1140" data-t1="2540" data-x="32"></div></div>
+      </div>
+    </figure>
+
+    <!-- ===== FINDING 6 ===== -->
+    <h2 id="f6" data-short="Interfaces and actions"><span class="num">06</span>Agent interfaces and action abstractions matter</h2>
+    <p>In simulation, the agent writes programs that run whole motions and check the cameras between them: code as policy. On the real robot, it controls the arms step by step, and the model itself closes the loop after every command. The same model then makes many more decisions, each one a full model call. This changes how the agent decides, and how much model time a task takes.</p>
+    <div class="tscroll ctl"><table class="fst tx">
+      <thead><tr><th></th><th>Simulation (Standard Setting)</th><th>Real robot</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">What the agent writes</th><td class="txt">Python programs, run in a shell, that call the robot service; each robot command is a trajectory of joint targets</td><td class="txt">one command per model call: a target pose for each gripper, open or close, a sequence of 1 to 4 of these, a replay of earlier camera frames, or a short lookup in its own command log, which returns text and moves nothing</td></tr>
+        <tr><th scope="row">How much one call does</th><td class="txt">a program can send many robot commands; in Fable’s simulated tic-tac-toe run one call sent 88, checking the camera between them while it waited for the opponent</td><td class="txt">at most 4 moves or gripper commands; each move must stay within 0.25 m and 0.8 rad of the current pose</td></tr>
+        <tr><th scope="row">Who closes the loop</th><td class="txt">the program, which reads camera images and joint readings between robot commands; the model, which reads the program’s output between calls</td><td class="txt">the model, from new camera images after every command</td></tr>
+        <tr><th scope="row">A solved tic-tac-toe game</th><td class="txt">Astra: 73 tool calls that sent 11 robot commands; Fable: 34 tool calls that sent 212 robot commands</td><td class="txt">Astra: 190 and 280 model calls in its two solved episodes</td></tr>
+      </tbody>
+    </table></div>
+    <p>Tic-tac-toe shows the scale. In simulation, Astra plays the whole game with 11 robot commands, each a whole trajectory. On the real robot it takes 190 and 280 steps in its two solved episodes, and 190 in the one it fails. In Fable’s simulated run, a single call sent 88 robot commands; on the real robot, one call sends at most 4.</p>
+
+    <h3 id="ttt-log" data-short="Rereading the log">Astra used 323 of its 1,203 steps to reread its own command log, and none of them moves the robot</h3>
+    <p>The step interface lets the agent look up its own earlier commands, and each lookup is a full model call. Astra does so in 323 of its 1,203 steps over its nine episodes, and Fable in 8 of its 315. In tic-tac-toe, in the episode with the 23-minute hold, 85 of Astra’s 280 steps are log lookups, many of them rereading the arguments of an earlier successful grasp to copy it. Together they take about 570 seconds of waiting for the model. In cover blocks, in Astra’s failed episode, 120 of its 293 steps are lookups, about 920 seconds of waiting for the model.</p>
+
+    <!-- ===== TAKEAWAY ===== -->
+    <h2 id="takeaway" data-short="Overall takeaway">Overall takeaway</h2>
+    <p>Real-world embodiment demands more than task-level reasoning. Both agents could solve these three tasks in simulation. On the real robot, they also had to interact with the physical world, adapt through experience, recover from mistakes, and make timely decisions under uncertainty, with the clock running while they thought. This motivates evaluating agents for physical robustness, real-time efficiency, adaptability and long-horizon reliability, and not only for whether they can work out how to solve a task.</p>
+
     <!-- ===== APPENDIX ===== -->
+    <h2 id="appendix" data-short="Appendix">Appendix</h2>
+    <details class="more" id="tasks">
+      <summary>The three tasks</summary>
+
+      <h4 id="tic-tac-toe">Tic-tac-toe</h4>
+      <div class="tscroll"><table class="fst tx taskdef">
+        <tbody>
+          <tr><th scope="row">In simulation</th><td class="txt">“Play tic-tac-toe against the opponent arm and go first: put one of your gold rings in an empty cell, then move both arms back to where they started and keep them there until the opponent has placed its cross. Repeat until all nine cells are filled.”</td></tr>
+          <tr><th scope="row">On the real robot</th><td class="txt">“Play tic-tac-toe as the first player and fill the board with the opponent.” The agent plays the rings, and a person places the crosses.</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="fig">
+        <div class="fig-body" data-fig="task-ttt">
+          <p class="fig-cap"><span class="fc-t">Tic-tac-toe on the real robot, at the start of an episode.</span> Top camera: five rings in front of the board, four crosses behind it.</p>
+          <div class="pimg narrow"><img class="natural" src="img/task_ttt.jpg" alt="Top camera view of a two-arm robot on a white table: a black tic-tac-toe board with five yellow rings in front of it and four yellow crosses behind it." width="480" height="304"></div>
+        </div>
+      </figure>
+      <p>Astra solved 2 of its 3 real episodes and Fable none of its 3. All four failed episodes end after failed grasps or a ring knocked out of reach. A solved episode is shown in full in <a href="#ttt-search">Finding 3</a>.</p>
+      <div class="tscroll"><table class="fst res">
+        <thead><tr><th>Agent</th><th>Simulation</th><th>Real, solved</th><th>Real, length (s)</th><th>Real, s per step</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">GPT-6.2 Astra</th><td><a href="../../run/?r=robodojo-play-tic-tac-toe-i00-standard--9uxlzkt">solved</a></td><td class="lead">2 of 3</td><td>2,178–3,033</td><td>9–11</td></tr>
+          <tr><th scope="row">Claude Fable 5.2</th><td><a href="../../run/?r=robodojo-play-tic-tac-toe-i00-standard--fabknon">solved</a></td><td class="lead">0 of 3</td><td>1,108–2,286</td><td>78–106</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4 id="cover-blocks">Cover blocks</h4>
+      <div class="tscroll"><table class="fst tx taskdef">
+        <tbody>
+          <tr><th scope="row">In simulation</th><td class="txt">“Cover the three blocks with the three cups one at a time from left to right, then lift the cups off one at a time to uncover the red block first, then the green one, then the blue one. Then move both arms back to where they started.”</td></tr>
+          <tr><th scope="row">On the real robot</th><td class="txt">“Cover the blocks from left to right, remember their colors, then uncover them in the order: red, green, and blue.”</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="fig">
+        <div class="fig-body" data-fig="task-cover">
+          <p class="fig-cap"><span class="fc-t">Cover blocks on the real robot, at the start of an episode.</span> Top camera: three cups in front of three colored blocks.</p>
+          <div class="pimg narrow"><img class="natural" src="img/task_cover.jpg" alt="Top camera view of a two-arm robot on a white table: three yellow cups in front of a red, a green and a blue block." width="480" height="304"></div>
+        </div>
+      </figure>
+      <p>Each agent solved 2 of its 3 real episodes. In the four solved episodes, the agent covers the blocks from left to right and then uncovers them red, green, blue, in 586 to 1,855 seconds. Both failed episodes end after a cup tips over or falls and the agent gives up (<a href="#cb-cups">Finding 4</a>).</p>
+      <div class="tscroll"><table class="fst res">
+        <thead><tr><th>Agent</th><th>Simulation</th><th>Real, solved</th><th>Real, length (s)</th><th>Real, s per step</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">GPT-6.2 Astra</th><td><a href="../../run/?r=robodojo-cover-blocks-i00-standard--rqtf2bb">solved</a></td><td class="lead">2 of 3</td><td>586–3,571</td><td>9–11</td></tr>
+          <tr><th scope="row">Claude Fable 5.2</th><td><a href="../../run/?r=robodojo-cover-blocks-i00-standard--rvrryxb">solved</a></td><td class="lead">2 of 3</td><td>1,765–3,093</td><td>34–49</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="fig">
+        <div class="fig-body" data-fig="solved-cover">
+          <p class="fig-cap"><span class="fc-t">A solved cover-blocks episode.</span> Claude Fable 5.2, the whole episode (1,855 s) at 32× speed, a 58-second clip. Top camera on the left, wrist cameras on the right.</p>
+          <div class="vlog"><div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_32x_hd.jpg?v=ff0b2939" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/cover_32x_hd.mp4?v=ed35775a"></video></div><div class="steplog" data-steps="steps/770e.json?v=436c4161" data-t0="0" data-t1="1855.3" data-x="32"></div></div>
+        </div>
+      </figure>
+
+      <h4 id="push-t">Push-T</h4>
+      <div class="tscroll"><table class="fst tx taskdef">
+        <tbody>
+          <tr><th scope="row">In simulation</th><td class="txt">“Push the T-shaped block, without lifting it, until it lies exactly on the gray T-shaped pad, the same way round. Then move both arms back to where they started.”</td></tr>
+          <tr><th scope="row">On the real robot</th><td class="txt">“Push the T-shaped block to align it precisely with the gray T-shaped pad.”</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="fig">
+        <div class="fig-body" data-fig="task-pusht">
+          <p class="fig-cap"><span class="fc-t">Push-T on the real robot, at the start of an episode.</span> Top camera: the red block to the right of the gray pad.</p>
+          <div class="pimg narrow"><img class="natural" src="img/task_pusht.jpg" alt="Top camera view of a two-arm robot on a white table: a gray T-shaped pad with a red T-shaped block to its right." width="480" height="304"></div>
+        </div>
+      </figure>
+      <p>Astra solved 1 of its 3 real episodes and Fable none of its 3. In its solved episode, Astra pushes the block onto the pad in 600 seconds, and the graders mark no lift. All five failed episodes lift the block (<a href="#pt-lift">Finding 5</a>).</p>
+      <div class="tscroll"><table class="fst res">
+        <thead><tr><th>Agent</th><th>Simulation</th><th>Real, solved</th><th>Real, length (s)</th><th>Real, s per step</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">GPT-6.2 Astra</th><td><a href="../../run/?r=robodojo-push-t-i00-standard--6lwt4kp">solved</a></td><td class="lead">1 of 3</td><td>575–874</td><td>10–13</td></tr>
+          <tr><th scope="row">Claude Fable 5.2</th><td><a href="../../run/?r=robodojo-push-t-i00-standard--g9rbiav">solved</a></td><td class="lead">0 of 3</td><td>972–1,707</td><td>30–43</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="fig">
+        <div class="fig-body" data-fig="solved-pusht">
+          <p class="fig-cap"><span class="fc-t">The solved push-T episode.</span> GPT-6.2 Astra, the whole episode (600 s) at 32× speed, a 19-second clip. Top camera on the left, wrist cameras on the right.</p>
+          <div class="vlog"><div class="pimg"><video data-auto controls preload="metadata" muted loop playsinline poster="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_32x_hd.jpg?v=8206c915" src="https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/pusht_32x_hd.mp4?v=37fa1be0"></video></div><div class="steplog" data-steps="steps/d199.json?v=7e2db951" data-t0="0" data-t1="600.3" data-x="32"></div></div>
+        </div>
+      </figure>
+    </details>
+
     <details class="more" id="episodes">
-      <summary>Appendix: every real episode, and limitations</summary>
+      <summary>Every real episode</summary>
       <p class="tbl-note">Solved: whether the episode passes the success check. Outcome: the graders’ subtask score out of 100, which can be 100 for an episode that fails, as in push-T with a lift. Failed grasps, drops and lifts: the graders’ failure marks. Steps: model calls. Seconds per step: the mean over the episode.</p>
       <div class="tscroll"><table class="fst">
         <thead><tr><th>Task</th><th>Agent</th><th>Solved</th><th>Outcome</th><th>Length (s)</th><th>Steps</th><th>s / step</th><th>Failed grasps</th><th>Drops</th><th>Lifts</th><th>Ended by</th></tr></thead>
@@ -627,11 +654,33 @@
           <tr><th scope="row">Claude Fable 5.2</th><td>no</td><td>100</td><td>1,707</td><td>38</td><td>42.7</td><td>1</td><td>0</td><td>1</td><td>done</td></tr>
         </tbody>
       </table></div>
-      <p><b>Limitations.</b> The trials cover three tasks, one real robot and two agents, with three real episodes per agent and task and one simulated run per agent and task. They show failure modes and do not rank the agents. On the real robot the models act through commands that set gripper positions and receive a one-sentence task, while in simulation they write programs and receive the full instruction, so no single difference between the two results can be assigned to the change of world alone. Failures are marked by hand from the recordings, and a lift is judged by eye. The reasoning we quote is the summary that each model provider returns.</p>
+    </details>
+
+    <details class="more" id="limitations">
+      <summary>Limitations</summary>
+      <p>The trials cover three tasks, one real robot and two agents, with three real episodes per agent and task and one simulated run per agent and task. They show failure modes and do not rank the agents. On the real robot the models act through commands that set gripper positions and receive a one-sentence task, while in simulation they write programs and receive the full instruction, so no single difference between the two results can be assigned to the change of world alone. Failures are marked by hand from the recordings, and a lift is judged by eye. The reasoning we quote is the summary that each model provider returns.</p>
     </details>
 
     <h2 id="acknowledgements" data-short="Acknowledgements">Acknowledgements</h2>
     <p>We truly appreciate our partner <a href="https://www.xdof.ai/">xDoF</a>, with whom we ran these real-robot experiments.</p>
+    <script>
+      /* a link to a part inside a closed fold (the leaderboard's task links, the appendix) opens the fold first */
+      (function () {
+        function openFor(id) {
+          var el = id && document.getElementById(id);
+          var d = el && el.closest('details');
+          if (d && !d.open) { d.open = true; return el; }
+          return null;
+        }
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[href^="#"]');
+          if (a) openFor(decodeURIComponent(a.getAttribute('href').slice(1)));
+        });
+        function fromHash() { var el = openFor(decodeURIComponent(location.hash.slice(1))); if (el) el.scrollIntoView(); }
+        addEventListener('hashchange', fromHash);
+        fromHash();
+      })();
+    </script>
   </article>
 </main>
 <div id="footer" data-pre><!--pre:footer--><footer class="footer"><div class="footer-grid">
