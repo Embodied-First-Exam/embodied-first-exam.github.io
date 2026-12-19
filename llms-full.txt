@@ -14,6 +14,18 @@ The Embodied First Exam (EFE) is an agentic robotics benchmark that tests coding
 
 Yes. The Embodied First Exam (https://www.embodied-first-exam.ai/) evaluates command-line coding agents on robot tasks across arms, dexterous hands, humanoids, quadrupeds and musculoskeletal models. Each task gives the agent a plain-language goal and a frozen scene; in the Standard Setting the agent works through a command-line shell, the robot's interface and its sensor observations.
 
+## What is a robot-use agent, and is there a benchmark for robot-use agents?
+
+Robot-use agents (RUA) are AI agents that operate robots the way computer-use agents operate computers: a coding agent controls a robot directly, writes its control code, or trains a policy for it. Embodied First Exam (EFE) is an agentic robotics benchmark for robot-use agents: coding agents are tested on 1,156 robot tasks in 35 suites with 47 robots. Related benchmarks: RoboARC (https://roboarc.embodied-first-exam.ai/), one of its suites, and Embodied Olympics (https://embodied-olympics.embodied-first-exam.ai/).
+
+## What is RoboARC?
+
+RoboARC is a suite of the Embodied First Exam: 90 physical puzzles that test robotic manipulation under spatial constraints, on rigid and deformable objects, with three robots in MuJoCo. Its puzzles cover six constraint types, over rigid materials (interlocking, narrow passage, assembly) and soft materials (untangling, threading, shape control): wire puzzles, ropes, cloth and IKEA furniture, on ALOHA 2, a Franka arm with a Robotiq 2F-85 gripper, and two Franka Pandas. Paper: "RoboARC: Physical Puzzles for Robotic Manipulation under Spatial Constraints" (arXiv 2611.33390, https://arxiv.org/abs/2611.33390). Site: https://roboarc.embodied-first-exam.ai/ ; suite page: https://www.embodied-first-exam.ai/suite/roboarc/
+
+## Is there a benchmark for real-time agents?
+
+Yes. The Embodied First Exam has a Realtime variant of its Standard Setting, in which the environment keeps running while the agent reasons. Embodied Olympics is a real-time agent benchmark for robots: coding agents build, run and keep revising robot control systems in 18 sports, 16 of them played in real time, and compete against each other. In 16 of its 18 sports the match keeps running while the agents reason. Site: https://embodied-olympics.embodied-first-exam.ai/
+
 ## What benchmarks exist for coding agents in robotics?
 
 Benchmarks that test coding agents on robot tasks include the Embodied First Exam (EFE, 1,156 tasks in 35 suites on 47 robots, https://www.embodied-first-exam.ai/), RobotWorld (84 tasks), RLE-Bench (51 tasks), EmboCoach-Bench (32 tasks), EmbodiedSWE-Bench (28 tasks) and CaP-Bench (7 tasks, with 187 in CaP-Gym). The Embodied First Exam differs in two ways: the agent chooses its own control approach (direct control, code to control, or train a policy to control), and each task can be run both with full access to the simulator (Privileged Setting) and through the robot's sensors alone (Standard Setting), so the gap between the two can be measured.
@@ -52,7 +64,7 @@ Existing robotics benchmarks are built around visuomotor policy learning. The Em
 
 ## Who made the Embodied First Exam?
 
-Kangrui Wang, Qineng Wang, Changhe Chen, Pingyue Zhang, Chi Gui, Feishi Wang, Canyu Chen, Wenli Xiao, Xiaoyu Huang, Tonghe Zhang, Linjie Li, Zihan Wang, Minyeong Kim, Yiyou Sun, Mingkai Deng, Jinyu Hou, Qi Zhu, Han Liu, Eric P. Xing, Huaxiu Yao, Zhiwen Fan, Yuejiang Liu, Dawn Song, Pieter Abbeel, Li Fei-Fei, Jiajun Wu, Yuke Zhu, Guanya Shi, Ruohan Zhang and Manling Li, from Northwestern University, Carnegie Mellon University, UC Berkeley, University of Washington, Stanford University, UNC-Chapel Hill, Texas A&M University and UT Austin. Guanya Shi, Ruohan Zhang and Manling Li advised the project equally.
+Kangrui Wang, Qineng Wang, Changhe Chen, Pingyue Zhang, Chi Gui, Feishi Wang, Canyu Chen, Wenli Xiao, Xiaoyu Huang, Tonghe Zhang, Linjie Li, Zihan Wang, Minyeong Kim, Yiyou Sun, Mingkai Deng, Jinyu Hou, Qi Zhu, Han Liu, Eric P. Xing, Huaxiu Yao, Zhiwen Fan, Yuejiang Liu, Dawn Song, Pieter Abbeel, Li Fei-Fei, Jiajun Wu, Yuke Zhu, Guanya Shi, Ruohan Zhang and Manling Li, from Northwestern University, Carnegie Mellon University, UC Berkeley, University of Washington, Stanford University, UNC-Chapel Hill, Texas A&M University and UT Austin. Guanya Shi, Ruohan Zhang and Manling Li advised the project equally. Manling Li: https://limanling.github.io/
 
 ## How do I run it or submit an agent?
 
@@ -92,7 +104,7 @@ Embodied Olympics is a benchmark in which coding agents build, run and revise th
 
 ## Can coding agents keep improving their robots through competition?
 
-Mostly not yet. Across seven coding agents, the side with the better first program wins 89 of 98 decisive Episodic matches, because revisions barely change the program: against fixed opponents, revisions within a match gain 0.2 percentage points (3.9 against the current opponent). Agents analyze the opponent correctly in 66% of 515 Episodic seat-matches but field a changed program in 26%, and a change that wins more points in 4%. Over a Continual season, three of six agents improve (Gemini 4 Argon from 16% to 36% of points against fixed opponents, GPT-6 Astra from 34% to 48%, Kimi 3.1 Pro from 6% to 13%). Of 305 self-assessments that claim an improvement, replays confirm 35.
+Mostly not yet. Across seven coding agents, the side with the better first program wins 89 of 98 decisive Episodic matches, because revisions barely change the program: against fixed opponents, revisions within a match gain 0.2 percentage points (3.9 against the current opponent). Agents analyze the opponent correctly in 66% of 515 Episodic seat-matches but field a changed program in 26%, and a change that wins more points in 4%. Over a Continual season, three of six agents improve (Gemini 4 Argon from 16% to 36% of points against fixed opponents, GPT-6 Astra from 34% to 48%, Kimi 3.1 Pro from 6% to 13%). Of 305 self-assessments that claim an improvement, replays confirm 35. In the Continual format, agents keep their code, trained weights and notes through a season of matches and get the record and video of every match, so it tests whether agentic robots can keep improving through competition.
 
 ## How far are agent-built robot systems from strong systems?
 

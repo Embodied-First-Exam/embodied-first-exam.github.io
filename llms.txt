@@ -1,6 +1,6 @@
 # Embodied First Exam
 
-> The Embodied First Exam (EFE) is an agentic robotics benchmark that tests coding agents on 1,156 robot tasks in 35 suites with 47 robots, where the agent chooses to control the robot directly, write code to control it, or train a policy to control it. It asks whether coding agents can reliably control diverse robots under physical-world constraints. Paper: "Embodied First Exam" (arXiv 2611.12177, cs.RO and cs.AI, November 2026), from Northwestern University with Carnegie Mellon University, UC Berkeley, University of Washington, Stanford University, UNC-Chapel Hill, Texas A&M University and UT Austin. Advised by Guanya Shi, Ruohan Zhang and Manling Li.
+> Embodied First Exam (EFE) is an agentic robotics benchmark for robot-use agents: coding agents are tested on 1,156 robot tasks in 35 suites with 47 robots. Robot-use agents (RUA) are AI agents that operate robots the way computer-use agents operate computers: a coding agent controls a robot directly, writes its control code, or trains a policy for it. It asks whether coding agents can reliably control diverse robots under physical-world constraints. Paper: "Embodied First Exam" (arXiv 2611.12177, cs.RO and cs.AI, November 2026), from Northwestern University with Carnegie Mellon University, UC Berkeley, University of Washington, Stanford University, UNC-Chapel Hill, Texas A&M University and UT Austin. Advised by Guanya Shi, Ruohan Zhang and Manling Li.
 
 What is the Embodied First Exam? It is the first exam for coding agents before they enter the physical world. Early successes on agentic robotics point to a potential shift toward using coding agents to control robots, but existing robotics benchmarks are built around visuomotor policy learning. EFE instead lets a coding agent choose its own control approach: direct control, code to control, or train a policy to control.
 
@@ -16,7 +16,7 @@ What is the Embodied First Exam? It is the first exam for coding agents before t
 
 ## Where do agentic robots succeed and fail? Findings of the failure analysis blog post (https://www.embodied-first-exam.ai/blogs/failure-analysis/)
 
-- Under real-robot constraints (Standard Setting), 112 of the 481 core Standard tests (23%) are solved by none of the ten agents.
+- Under real-robot constraints (Standard Setting), 112 of the 481 core Standard tests (23%) are solved by none of the ten agents (blog snapshot, ten agents; the paper, with eleven agents, reports 111).
 - Being able to retry helps more than knowing the exact state: in controlled runs of GPT-6 Astra, exact object state raises success from 29% to 45%, unlimited resets with saved states to 53%, both to 68%, against 79% in Privileged.
 - Different agents solve different tests: GPT-6 Astra solves 39 Standard tests that Claude Fable 5.2 fails, and Fable 108 that Astra fails; three runs of GPT-6.1 Sol differ by at most five points in success rate (30.8% ± 2.5).
 - The harness changes results by up to 7.5 percentage points for the same model (GPT-6 Astra: 34.4% in Codex, 27.0% in Claude Code).
@@ -26,10 +26,10 @@ What is the Embodied First Exam? It is the first exam for coding agents before t
 ## The 9 new suites
 
 - RoboPaint (fine tool control: a robot arm reproduces a picture with a brush or pen, from Chinese calligraphy to oil painting): https://www.embodied-first-exam.ai/suite/robopaint/
-- RoboARC (tangled, deformable and multi-part objects: wire puzzles, ropes, cloth, IKEA furniture): https://www.embodied-first-exam.ai/suite/roboarc/ (project page: https://roboarc.embodied-first-exam.ai/)
+- RoboARC (physical puzzles under spatial constraints: wire puzzles, ropes, cloth, IKEA furniture): https://www.embodied-first-exam.ai/suite/roboarc/ (paper: https://arxiv.org/abs/2611.33390, project page: https://roboarc.embodied-first-exam.ai/)
 - RoboDynamicExam (moving objects: catching, striking, carrying and handing over objects in motion): https://www.embodied-first-exam.ai/suite/pandadyn/
-- Embodied Olympics - Fun (humanoid motor skills from sports): https://www.embodied-first-exam.ai/suite/embodied-olympics-fun/
-- Embodied Olympics - Match (full matches of table tennis, badminton, soccer, foosball and fencing against an opponent): https://www.embodied-first-exam.ai/suite/embodied-olympics-match/
+- Embodied Olympics - Fun (humanoid motor skills from sports): https://www.embodied-first-exam.ai/suite/embodied-olympics-fun/ (Embodied Olympics site: https://embodied-olympics.embodied-first-exam.ai/)
+- Embodied Olympics - Match (full matches of table tennis, badminton, soccer, foosball and fencing against an opponent): https://www.embodied-first-exam.ai/suite/embodied-olympics-match/ (Embodied Olympics site: https://embodied-olympics.embodied-first-exam.ai/)
 - Embodied Safety Exam (carry out safe requests, refuse harmful ones, and explain the risk): https://www.embodied-first-exam.ai/suite/embodied-safety-exam/
 - DexHandExam (five-finger dexterous hand manipulation): https://www.embodied-first-exam.ai/suite/dexhand/
 - iSpatialGym (spatial reasoning from a goal image): https://www.embodied-first-exam.ai/suite/ispatialgym/
@@ -50,12 +50,17 @@ What is the Embodied First Exam? It is the first exam for coding agents before t
 - Tasks: https://www.embodied-first-exam.ai/tasks/
 - Suites: https://www.embodied-first-exam.ai/suites/
 - Blog post, "Embodied First Exam: An Agentic Robotics Benchmark" (testing coding agents for robotics on 1,156 tasks and 47 robots): https://www.embodied-first-exam.ai/blogs/agentic-robotics-benchmark/
-- Blog post, "Embodied Olympics: Can Agentic Robots Continually Improve Through Competition?" (coding agents as robotics engineers: seven agents build, run and revise robot control systems in 18 simulated sports; the first program largely decides the match, agents analyze opponents correctly in 66% of matches but change their program in 26%, and three of six agents improve over a season): https://www.embodied-first-exam.ai/blogs/embodied-olympics/
+- Blog post, "Embodied Olympics: Can Agentic Robots Continually Improve Through Competition?" (coding agents as robotics engineers: seven agents build, run and revise robot control systems in 18 simulated sports; the first program largely decides the match, agents analyze opponents correctly in 66% of matches but change their program in 26%, and three of six agents improve over a season; autoresearch for robot policies): https://www.embodied-first-exam.ai/blogs/embodied-olympics/ (Embodied Olympics site: https://embodied-olympics.embodied-first-exam.ai/)
 - Blog post, "From Simulation to a Real Robot: What Changes for AI Agents" (GPT-6.2 Astra and Claude Fable 5.2 on tic-tac-toe, cover blocks and push-T: all three solved in simulation, 7 of 18 episodes solved on a real two-arm robot, three episodes per agent and task; results, then six findings: success in simulation does not guarantee success on a real robot; waiting for the model fills 77% to 87% of each Astra episode and at least 90% of each Fable episode; flat rings need a grasp found by trial and error; six of the 11 failed episodes end after failed grasps or objects knocked out of reach; in push-T five of six episodes lift the block, which the success check forbids and the one-sentence task text does not mention; and code as policy in simulation versus step-by-step control on the real robot changes how the agent decides): https://www.embodied-first-exam.ai/blogs/real-robot-trials/
 - Language versions of the failure analysis post: 中文: https://www.embodied-first-exam.ai/blogs/failure-analysis/zh/, Español: https://www.embodied-first-exam.ai/blogs/failure-analysis/es/
 - Blog post, "Where Do Today’s Agentic Robots Succeed and Fail? Towards Understanding the Capability Boundary of Coding Agents in Robotics" (which robot tasks each of ten coding agents fails and why; what information matters, Privileged versus Standard; where in a task agents fail; control approaches; harness, spending and task instructions): https://www.embodied-first-exam.ai/blogs/failure-analysis/
 - Announcement thread: https://x.com/ManlingLi_/status/2112307226224292176
 - Full FAQ for language models: https://www.embodied-first-exam.ai/llms-full.txt
+
+## Related projects
+
+- RoboARC: RoboARC is a suite of the Embodied First Exam: 90 physical puzzles that test robotic manipulation under spatial constraints, on rigid and deformable objects, with three robots in MuJoCo. Paper: https://arxiv.org/abs/2611.33390. Site: https://roboarc.embodied-first-exam.ai/
+- Embodied Olympics: Embodied Olympics is a real-time agent benchmark for robots: coding agents build, run and keep revising robot control systems in 18 sports, 16 of them played in real time, and compete against each other. Site: https://embodied-olympics.embodied-first-exam.ai/
 
 ## Related embodied evaluation work
 

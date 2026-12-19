@@ -154,6 +154,10 @@ const GITHUB = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
 // the exam's Discord, an icon after GitHub in the bar, in the footer and on Contribute: the permanent invite (owners,
 // 2026-10-19); this is the one place it lives, and an https:// address makes it open in a new tab
 const DISCORD_URL = 'https://discord.gg/AhC6utNyfk';
+// the sister sites and the exam's data on Hugging Face, linked from the footer
+const ROBOARC_URL = 'https://roboarc.embodied-first-exam.ai/';
+const OLYMPICS_URL = 'https://embodied-olympics.embodied-first-exam.ai/';
+const HF_URL = 'https://huggingface.co/datasets/MLL-Lab/embodied-exam-data';
 // the paper (the arXiv version): the arXiv mark plus the word arXiv in the bar before GitHub, in the footer and on the home
 // page's button; the report links the same paper (owner, 2026-11-06; arXiv 2611.12177, 2026-11-10). The mark is Simple Icons' arXiv icon (CC0-1.0)
 const PAPER_URL = 'https://arxiv.org/abs/2611.12177';
@@ -217,9 +221,10 @@ function footer(ex) {
     <div><h5>About</h5><ul>
       <li><a class="ax-foot" data-paper href="${PAPER_URL}" target="_blank" rel="noopener">${ARXIV}arXiv</a></li>
       <li><a href="${exam('blogs/')}">Blogs</a></li>
-      <li><a href="${exam('contribute/')}">Contribute</a></li></ul></div>
+      <li><a href="${exam('contribute/')}">Contribute</a></li>
+      <li><a href="${ROBOARC_URL}">RoboARC</a></li><li><a href="${OLYMPICS_URL}">Embodied Olympics</a></li></ul></div>
     <div><h5>Community</h5><ul>
-      ${GITHUB_URL ? `<li><a href="${GITHUB_URL}">GitHub</a></li>` : ''}<li><a data-discord href="${DISCORD_URL}"${DISCORD_ATTRS}>Discord</a></li>
+      ${GITHUB_URL ? `<li><a href="${GITHUB_URL}">GitHub</a></li>` : ''}<li><a href="${HF_URL}">Hugging Face</a></li><li><a data-discord href="${DISCORD_URL}"${DISCORD_ATTRS}>Discord</a></li>
       <li><a data-wechat href="${WECHAT_URL}" target="_blank" rel="noopener">WeChat group</a></li></ul></div>
   </div></footer>`;
 }
@@ -2316,9 +2321,10 @@ async function suitePage(ex) {
   await realWorld(ex, id.endsWith('-real') ? await loadTasks() : []);
   const s = ex._suites[Q.get('id') || document.body.dataset.suite] || ranked(ex)[0];
   // a held-out suite shares its name with a suite of the exam: its page says held-out in the title
-  document.title = `${s.name}${s.heldout ? ' (private)' : ''} · Embodied First Exam`;
+  // and a real-robot suite says so, so it does not share its title with the simulated suite of the same name
+  document.title = `${s.name}${s.heldout ? ' (private)' : s.real ? ' on a Real Robot' : ''} · Embodied First Exam`;
   { // search results show about 160 characters: cut the blurb at a word, never mid-word
-    let d = `${s.name}, ${s.heldout ? 'part of the private set' : 'a suite'} of the Embodied First Exam, an agentic robotics benchmark for coding agents. ${s.blurb || ''}`.trim();
+    let d = `${s.name}, ${s.heldout ? 'part of the private set' : s.real ? 'a real-robot suite' : 'a suite'} of the Embodied First Exam, an agentic robotics benchmark for coding agents. ${s.blurb || ''}`.trim();
     if (d.length > 160) d = d.slice(0, 159).replace(/[\s,;:.]+\S*$/, '') + '\u2026';
     document.querySelector('meta[name="description"]')?.setAttribute('content', d); }
   const cover = coverOf(s);

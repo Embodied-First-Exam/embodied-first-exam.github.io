@@ -80,6 +80,52 @@ def set_head(text: str, title: str, desc: str) -> str:
     return re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(desc)}">', text, count=1)
 
 
+ROBOARC = "https://roboarc.embodied-first-exam.ai/"
+OLYMPICS_PAPER = "https://embodied-olympics.embodied-first-exam.ai/paper/#paper"
+# the suite's own pages shown on its page (app.js suitePage), in the same order
+LINK_KEYS = ("paper", "website", "project_page", "project", "site", "repository", "tasks", "blog", "dataset",
+             "documentation", "challenge", "leaderboard")
+
+
+def suite_meta(text: str, s: dict, title: str, desc: str, poster: str) -> str:
+    """A suite page's structured data (a WebPage about the suite, part of the exam's dataset) and its preview image."""
+    esc = lambda v: v.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
+    sid = s["id"]
+    name = title.split(" · ")[0] or s.get("name") or sid
+    url = f"{SITE}suite/{sid}/"
+    links = []
+    for k in LINK_KEYS:
+        v = (s.get("links") or {}).get(k)
+        if v:
+            v = v if re.match(r"https?://", v) else SITE + v.lstrip("/")
+            if v not in links:
+                links.append(v)
+    about = {"@type": "Dataset", "name": name, "url": url, "isPartOf": {"@id": f"{SITE}#dataset"}}
+    if sid == "roboarc":
+        about = {"@type": "Dataset", "@id": f"{ROBOARC}#dataset", "name": "RoboARC", "url": ROBOARC,
+                 "isPartOf": {"@id": f"{SITE}#dataset"}}
+    elif sid in ("embodied-olympics-fun", "embodied-olympics-match"):
+        about["isBasedOn"] = {"@type": "ScholarlyArticle", "@id": OLYMPICS_PAPER,
+                              "name": "Embodied Olympics: Benchmarking Agentic Robots in Real-Time Competition"}
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": url, "description": desc,
+          "isPartOf": {"@id": f"{SITE}#website"}, "about": about}
+    if links:
+        ld["relatedLink"] = links
+    if poster:
+        ld["primaryImageOfPage"] = {"@type": "ImageObject", "contentUrl": poster}
+    text = re.sub(r'<script type="application/ld\+json">.*?</script>',
+                  lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>",
+                  text, count=1, flags=re.S)
+    if poster:
+        kind = "the private set of the Embodied First Exam" if s.get("heldout") else "the Embodied First Exam"
+        text = text.replace('<meta name="twitter:card" content="summary">\n',
+                            f'<meta property="og:image" content="{esc(poster)}">\n'
+                            f'<meta property="og:image:alt" content="{esc(f"A scene from {name}, in {kind}")}">\n'
+                            '<meta name="twitter:card" content="summary_large_image">\n'
+                            f'<meta name="twitter:image" content="{esc(poster)}">\n', 1)
+    return text
+
+
 def pages(suite_ids: list[str]) -> list[Path]:
     out = []
     for p in sorted(ROOT.glob("**/index.html")):
@@ -124,7 +170,10 @@ CAPTURE = """(ids) => {
     const s = swap && document.querySelector(swap);
     if (s) out[id] = textOnly(s).outerHTML;
   }
-  return { parts: out, title: document.title, desc: document.querySelector('meta[name="description"]')?.content || '' };
+  // a suite page's cover picture, for the page's preview image
+  const cv = document.querySelector('#suite-head .cover video')?.poster || document.querySelector('#suite-head .cover img')?.src || '';
+  return { parts: out, title: document.title, desc: document.querySelector('meta[name="description"]')?.content || '',
+           poster: /^https:/.test(cv) ? cv : '' };
 }"""
 
 
@@ -194,11 +243,14 @@ def main() -> int:
         return 1
     ex = json.loads((ROOT / "data/exam.json").read_text(encoding="utf-8"))
     suite_ids = [s["id"] for s in ex.get("suites", [])]
+    info = {s["id"]: s for s in ex.get("suites", [])}
     # the real-world suites (data/realworld.json, edited by hand) have their own pages too
     # and so do the held-out suites (data/heldout.json, edited by hand)
     for rw in (ROOT / "data/realworld.json", ROOT / "data/heldout.json"):
         if rw.is_file():
-            suite_ids += [s["id"] for s in json.loads(rw.read_text(encoding="utf-8")).get("suites", []) if s.get("id") not in suite_ids]
+            more = [s for s in json.loads(rw.read_text(encoding="utf-8")).get("suites", []) if s.get("id") not in suite_ids]
+            suite_ids += [s["id"] for s in more]
+            info.update({s["id"]: {**s, "heldout": rw.name == "heldout.json"} for s in more})
     template = (ROOT / "suite/index.html").read_text(encoding="utf-8")
     # 1. one page per suite, from the template (the old ones first removed, so a dropped suite leaves no page behind)
     for d in (ROOT / "suite").iterdir():
@@ -214,7 +266,8 @@ def main() -> int:
     fwd = ("<script>/* suite/?id= forwards to the suite's own page (scripts/prerender.py) */(function(){var k=" + known
            + ",a={robosafe:'embodied-safety-exam','roboolympics-fun':'embodied-olympics-fun','roboolympics-match':'embodied-olympics-match',"
            "roboolympics:'embodied-olympics-fun','ikea-mujoco':'roboarc'},q=new URLSearchParams(location.search),i=q.get('id');"
-           "i=a[i]||i;if(i&&k.indexOf(i)>=0){q.delete('id');var s=q.toString();location.replace(i+'/'+(s?'?'+s:'')+location.hash);}})();</script>\n")
+           "i=a[i]||i;if(i&&k.indexOf(i)>=0){q.delete('id');var s=q.toString();location.replace(i+'/'+(s?'?'+s:'')+location.hash);}"
+           "else if(!i){location.replace('../suites/');}})();</script>\n")
     template = re.sub(r'<script>/\* suite/\?id= forwards.*?</script>\n', "", template, flags=re.S)
     template = template.replace('<meta name="robots" content="noindex, follow">\n', "")
     template = template.replace("<!-- search-meta:start -->", fwd + "<!-- search-meta:start -->", 1)
@@ -238,6 +291,7 @@ def main() -> int:
         text = fill(shell(p.read_text(encoding="utf-8")), r["parts"])
         if p.parent.parent == ROOT / "suite":
             text = set_head(text, r["title"], r["desc"])
+            text = suite_meta(text, info.get(p.parent.name, {"id": p.parent.name}), r["title"], r["desc"], r.get("poster", ""))
         p.write_text(text, encoding="utf-8")
     if bad:
         print(f"prerender: errors on {len(bad)} pages, left as they were: "
