@@ -78,6 +78,9 @@ const UPDATING = new Set();   // exam.json leaderboard.shared.updating: the runs
 // runs on the site but off the Core boards and tables, shown in the All views only (exam.json leaderboard.shared.core_off;
 // owner, 2026-11-20)
 const CORE_OFF = new Set();
+// runs on the boards beside the generator's runs (exam.json leaderboard.shared.alt_runs, written by
+// scripts/import_external_run.py): shown only in the Core settings whose view has their score, never in the All views
+const ALT_RUNS = new Set();
 const updatingOn = (id, suite) => SHOWN_SETS[id] && SHOWN_SETS[id][suite] !== 0;
 // a run is in a setting's Updating group only when a suite with core tests in that setting is updating for it (11-19:
 // GPT-6 Luna's RoboDojo, which has no realtime tests, keeps it Ready in Realtime)
@@ -86,6 +89,7 @@ const loadExam = () => (examData ??= getJSON('data/exam.json').then((ex) => { fo
   Object.assign(SHOWN_SETS, ex.leaderboard?.shared?.shown_sets || {});
   CORE_TASKS = ex.totals?.core_tasks || 0;
   for (const id of ex.leaderboard?.shared?.core_off || []) CORE_OFF.add(id);
+  for (const id of ex.leaderboard?.shared?.alt_runs || []) ALT_RUNS.add(id);
   for (const id of ex.leaderboard?.shared?.updating || []) UPDATING.add(id); Object.assign(TASK_ALIAS, ex.task_alias || {}); return ex; }));
 const loadTasks = () => (taskData ??= getJSON('data/tasks.json'));
 /** The real-world suites (data/realworld.json, edited by hand; `make data` leaves it alone): tasks set up on real robots, each
@@ -250,6 +254,89 @@ function reveal(root = document) {
 const suiteMap = (ex) => Object.fromEntries(ex.suites.map((s) => [s.id, s]));
 const runMap = (ex) => Object.fromEntries(ex.runs.map((r) => [r.id, r]));
 const ranked = (ex) => ex.suites.filter((s) => !s.example);
+// The boards' lenses (leaderboard page; the home page shows All), one switch. All: each model's default run
+// (leaderboard.shared.runs) and, for each harness none of them uses, one representative run (lensView). By model: the
+// runs of one model at one reasoning effort, one row per harness; By harness: the runs of one harness at one effort, one
+// row per model. Two lists beside the switch pick the model (or harness) and the effort. Each run is shown only in the
+// settings it has a score for (runIn).
+const LENSES = [{ id: 'all', label: 'All' }, { id: 'model', label: 'By model' }, { id: 'harness', label: 'By harness' }];
+const lensOf = (v) => (LENSES.some((l) => l.id === v) ? v : LENSES[0].id);
+const effortOf = (r) => r.effort || '';
+const effortLabel = (e) => (e ? e[0].toUpperCase() + e.slice(1) : '–');
+/** Whether a run is shown in a setting. A model's default run (leaderboard.shared.runs) is shown in every setting as
+ *  before; any other run (leaderboard.shared.alt_runs) only in the Core settings whose view has its score, so a run
+ *  without every mode a task has is never in Overall, and the All views show the default runs. */
+const runIn = (ex, r, set) => !ALT_RUNS.has(r.id) || (!set.all && !!ex.leaderboard?.shared?.views?.[set.id]?.scores?.[r.id]);
+/** A board's rows in one lens. `cand`: the runs shown in the setting (runIn); `score(id)`: [solved, tests]; `sel`: the
+ *  model, harness and effort asked for ({model, harness, effort}); `full(r)`: whether the run has a result on every
+ *  test of the setting (a run beside the default runs without one is never ranked, only listed apart: `extra`).
+ *  All: the default runs, and for each harness that no default run uses its best full run (highest share; a tie keeps
+ *  the one registered first, alt_runs order), never chosen task by task. By model / By harness: the runs of the model
+ *  (harness) and effort asked for; one not in this setting falls back to the default: By model, the best model with
+ *  more than one harness at one effort, else the top model; By harness, the harness of the best run beside the default
+ *  runs, else the top run's; the effort asked for if that choice has it, else the one with the most runs.
+ *  {runs: ranked rows, best first; extra: unranked rows; choices: the models or harnesses on offer, best first; efforts:
+ *  the choice's efforts; pick: {value, effort}} */
+function lensView(cand, score, lens, sel = {}, full = () => true) {
+  const share = (r) => { const v = score(r.id); return v?.[1] ? v[0] / v[1] : -1; };
+  const solved = (r) => score(r.id)?.[0] || 0;
+  const strong = (a, b) => share(b) - share(a) || solved(b) - solved(a);
+  const ranked = [...cand].sort((a, b) => strong(a, b) || (ALT_RUNS.has(a.id) - ALT_RUNS.has(b.id)));
+  const ok = (r) => !ALT_RUNS.has(r.id) || full(r);
+  if (lens === 'all') {
+    const base = ranked.filter((r) => !ALT_RUNS.has(r.id));
+    const own = new Set(base.map((r) => r.harness));
+    const order = [...ALT_RUNS];
+    const reps = new Set(), extra = [];
+    for (const h of new Set(ranked.filter((r) => ALT_RUNS.has(r.id) && !own.has(r.harness)).map((r) => r.harness))) {
+      const of = ranked.filter((r) => ALT_RUNS.has(r.id) && r.harness === h);
+      const best = of.filter(full).sort((a, b) => share(b) - share(a) || order.indexOf(a.id) - order.indexOf(b.id))[0];
+      if (best) reps.add(best); else extra.push(of[0]);
+    }
+    return { runs: ranked.filter((r) => !ALT_RUNS.has(r.id) || reps.has(r)), extra, choices: [], efforts: [], pick: {} };
+  }
+  const key = (r) => (lens === 'model' ? r.model : r.harness);
+  const choices = [...new Set(ranked.map(key))];
+  const multi = (m) => { const rs = cand.filter((r) => r.model === m); return rs.some((r) => new Set(rs.filter((x) => effortOf(x) === effortOf(r)).map((x) => x.harness)).size > 1); };
+  const want = lens === 'model' ? sel.model : sel.harness;
+  const value = choices.includes(want) ? want
+    : (lens === 'model' ? choices.find(multi) : ranked.find((r) => ALT_RUNS.has(r.id))?.harness) || choices[0] || '';
+  const of = ranked.filter((r) => key(r) === value);
+  const efforts = [...new Set(of.map(effortOf))];
+  const most = (e) => of.filter((r) => effortOf(r) === e).length;
+  const effort = efforts.includes(sel.effort) ? sel.effort
+    : (lens === 'harness' && of.find((r) => ALT_RUNS.has(r.id)) ? effortOf(of.find((r) => ALT_RUNS.has(r.id))) : [...efforts].sort((a, b) => most(b) - most(a))[0]) ?? '';
+  const rows = of.filter((r) => effortOf(r) === effort);
+  return { runs: rows.filter(ok), extra: rows.filter((r) => !ok(r)), choices, efforts, pick: { value, effort } };
+}
+/** The lens and its picks in an address (?lens=, ?model= or ?harness=, ?effort=; All, the default, needs none). */
+function writeLens(u, lens, pick = {}) {
+  ['lens', 'model', 'harness', 'effort'].forEach((k) => u.searchParams.delete(k));
+  if (lens !== LENSES[0].id) {
+    u.searchParams.set('lens', lens);
+    if (pick.value) u.searchParams.set(lens, pick.value);
+    if (pick.effort) u.searchParams.set('effort', pick.effort);
+  }
+  return u;
+}
+/** The lists beside the lens switch, hidden in All: the models or harnesses on offer, and the efforts of the one shown
+ *  (a list only when it has more than one; else the effort as plain text). */
+function fillPick(sel, effortEl, oneEl, lens, view) {
+  if (!sel) return;
+  const all = lens === 'all';
+  sel.hidden = all;
+  sel.setAttribute('aria-label', lens === 'harness' ? 'Harness' : 'Model');
+  sel.innerHTML = view.choices.map((c) => `<option value="${esc(c)}"${c === view.pick.value ? ' selected' : ''}>${esc(c)}</option>`).join('');
+  const many = !all && view.efforts.length > 1;
+  if (effortEl) {
+    effortEl.hidden = !many;
+    effortEl.innerHTML = many ? view.efforts.map((e) => `<option value="${esc(e)}"${e === view.pick.effort ? ' selected' : ''}>${esc(effortLabel(e))}</option>`).join('') : '';
+  }
+  if (oneEl) {
+    oneEl.hidden = all || many || !view.efforts.length;
+    oneEl.textContent = effortLabel(view.pick.effort || '');
+  }
+}
 
 function mixColor(color, share) {
   const p = Math.max(0, Math.min(100, Math.round(share * 100)));
@@ -358,7 +445,18 @@ const MODE_KEY = { standard: 's', 'realtime': 't', privileged: 'p' };
 /** A run's setting from its task dir: -realtime (formerly -standard-realtime), -standard, else privileged. */
 const runMode = (task) => (/-realtime$/.test(task || '') ? 'realtime' : /-standard$/.test(task || '') ? 'standard' : 'privileged');
 const pctOf = (v) => (v && v[1] ? (100 * v[0]) / v[1] : null);
-const solvedOf = (v) => (v?.[1] ? `${int(v[0])}/${int(v[1])}` : '–');
+// a score as solved / tested / total (owner, 2026-12-22): tested, the tests the run is scored on in the view; total, the
+// view's tests (of the setting, or of the suite); the share beside it stays solved / tested. HTML: the total is a <small>,
+// set smaller on phones
+const solvedOf = (v, total) => (v?.[1] ? `${int(v[0])}/${int(v[1])}${total ? `<small class="tot">/${int(total)}</small>` : ''}` : '–');
+// whether a row's count names the total when the run was scored on all of it (one switch, the board rows, the home
+// page's and the suite-by-suite table's cells): off, a row shows solved / tested, and solved / tested / total only where
+// fewer were tested than the total; an opened row always shows all three
+const TOTAL_WHEN_EQUAL = false;
+const rowTotal = (v, total) => (total && (TOTAL_WHEN_EQUAL || (v?.[1] || 0) < total) ? total : 0);
+// a board's share: to a tenth (the order is on the share unrounded)
+const pct1 = (q) => (q == null ? '–' : q.toFixed(1));
+const solvedWords = (v, total) => `${int(v[0])} solved of ${int(v[1])} tested${total ? `, ${int(total)} in total` : ''}`;
 /** The switch between the settings: one button each, the chosen one pressed; arrow keys move along it. */
 function settingSwitch(el, current, pick, list = LB_SETTINGS) {
   el.setAttribute('role', 'group');
@@ -379,83 +477,201 @@ function settingSwitch(el, current, pick, list = LB_SETTINGS) {
 }
 
 /** A model, suite by suite, in one setting: a bar and the share solved, the counts beside it. */
-function suiteBars(ex, suites, set) {
+function suiteBars(ex, suites, set, totals = {}) {
   const minis = ranked(ex).filter((s) => suites[s.id]?.[1]).map((s) => {
     const v = suites[s.id], q = pctOf(v);
     const k = Math.round(38 + 62 * (q ?? 0) / 100);
-    return `<a class="lbh-mini" href="${exam('suite/')}${s.id}/" style="--i:0" title="${esc(s.name)}, ${esc(set.label)}: ${v[0]} of ${v[1]} solved">
+    return `<a class="lbh-mini" href="${exam('suite/')}${s.id}/" style="--i:0" title="${esc(s.name)}, ${esc(set.label)}: ${solvedWords(v, totals[s.id])}">
       <span class="nm">${codeMark(s)}<span>${esc(s.name)}</span></span>
       <span class="lbh-track"><span class="lbh-s" style="--w:${q.toFixed(1)}%;--k:${k}%"></span></span>
-      <span class="lbh-val" style="--k:${k}%"><b>${Math.round(q)}<small>%</small></b><em>${solvedOf(v)}</em></span></a>`;
+      <span class="lbh-val" style="--k:${k}%"><b>${Math.round(q)}<small>%</small></b><em>${solvedOf(v, totals[s.id])}</em></span></a>`;
   }).join('');
   return `<div class="lbh-minis">${minis || '<p class="muted">No suite marked yet.</p>'}</div>`;
 }
 
-/** One ranked row in one setting: place (gold, silver, bronze), maker's mark, model and harness, the share solved as an
- *  ink bar (deeper for higher, relative to `best`), then the share and solved / sat. `part`: a smaller run, not ranked. */
-function lbRow(r, v, rank, best, set, { part = false, open = false, still = false, norank = false } = {}) {
+/** One ranked row in one setting (`named`: its model has another row, so the label names the harness too): place (gold, silver, bronze), maker's mark, model with its harness and effort under it, the share solved as an
+ *  ink bar (deeper for higher, relative to `best`), then the share to a tenth and solved / tested (rowTotal). `part`: a smaller run, not ranked. */
+function lbRow(r, v, rank, best, set, { part = false, open = false, still = false, norank = false, named = false, total = 0 } = {}) {
   const q = pctOf(v);
   const k = Math.round(38 + 62 * (q ?? 0) / Math.max(best || 0, 1));
   const tag = still ? 'div' : 'button';
   return `<${still ? 'div' : 'button type="button"'} class="lbh-row lb1${part ? ' part' : ''}${open ? ' on' : ''}${still ? ' still' : ''}" data-id="${esc(r.id)}" style="--i:${Math.min(rank || 12, 12)}"${still ? '' : ` aria-expanded="${open}"`}
-      aria-label="${esc(r.model)}${part ? '' : `, place ${rank}`}: ${esc(set.label)}, ${v?.[1] ? `${v[0]} of ${v[1]} solved, ${Math.round(q)}%` : 'not sat'}">
+      aria-label="${esc(r.model)}${named ? ` · ${esc(r.harness)}` : ''}${part || norank ? '' : `, place ${rank}`}: ${esc(set.label)}, ${v?.[1] ? `${solvedWords(v, total)}, ${pct1(q)}%` : 'not sat'}">
     <span class="rk r${part || norank ? 0 : rank}">${part || norank ? '·' : rank}</span>${makerMark(r.model)}
     <span class="lbh-name"><span class="lbh-nl"><b>${esc(r.model)}</b><span class="lbh-set">${esc([r.harness, r.effort].filter(Boolean).join(' · '))}</span></span></span>
     <span class="lbh-track">${q != null ? `<span class="lbh-s" style="--w:${q.toFixed(1)}%;--k:${k}%"></span>` : ''}</span>
-    <span class="lbh-val" style="--k:${k}%"><b>${q != null ? `${Math.round(q)}<small>%</small>` : '–'}</b><em>${solvedOf(v)}</em></span>
+    <span class="lbh-val" style="--k:${k}%"><b>${q != null ? `${pct1(q)}<small>%</small>` : '–'}</b><em>${solvedOf(v, rowTotal(v, total))}</em></span>
   </${tag}>`;
 }
 
-/** A model opened under its row, in one setting: its share and count, cost and time, then its suites one by one. */
-function lbDetail(ex, r, sc, set, href = true) {
-  const usd = r.est_n ? r.est_usd / r.est_n : null;
+const tokens = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(2)}M` : n >= 1e3 ? `${(n / 1e3).toFixed(1)}k` : `${Math.round(n)}`);
+/** A model opened under its row, in one setting: its share and count (solved / tested / total), its use and time, then
+ *  its suites one by one. `use`: the run's usage summed over this setting's tests ({n, input, output, sec, cost, cost_n};
+ *  exam.json views[setting].usage, scripts/import_external_run.py), shown when it covers every test the run was scored
+ *  on: mean input and output tokens, cost to the cent (over the tests that have one) and time to a tenth of a minute.
+ *  Without it, the run's own totals over all its modes (est_usd, agent_s) as before. */
+function lbDetail(ex, r, sc, set, href = true, more = '', use = null) {
   const q = pctOf(sc.v);
+  const here = !!(use?.n && use.n === sc.v?.[1]);
+  let stats = '';
+  if (here) {
+    const cost = use.cost_n ? use.cost / use.cost_n : null;
+    stats = `<span class="x" title="Mean input tokens per trial, cached input included"><b>${tokens(use.input / use.n)}</b>Input / trial</span>
+        <span class="x" title="Mean output tokens per trial, reasoning included"><b>${tokens(use.output / use.n)}</b>Output / trial</span>
+        ${cost != null ? `<span class="x" title="Estimated at public API list prices${use.cost_n < use.n ? `, over the ${int(use.cost_n)} of ${int(use.n)} tests with itemized usage logs` : ''}"><b>$${cost.toFixed(2)}</b>Est. cost / trial</span>` : ''}
+        <span class="x"><b>${(use.sec / use.n / 60).toFixed(1)} min</b>Time / trial</span>`;
+  } else {
+    const usd = r.est_n ? r.est_usd / r.est_n : null;
+    const min = r.agent_n ? r.agent_s / r.agent_n / 60 : 0;
+    stats = `${usd != null ? `<span class="x" title="Model use per test at list price"><b>$${usd.toFixed(usd < 1 ? 2 : 1)}</b>Per test</span>` : ''}
+        ${r.agent_n ? `<span class="x"><b>${Math.round(min)} min</b>Per attempt</span>` : ''}`;
+  }
   return `<div class="lbh-detail in"><div class="lbh-dh">${makerMark(r.model)}<div class="lbh-nl"><b>${esc(r.model)}</b><span class="lbh-set">${esc([r.harness, r.effort].filter(Boolean).join(' · '))}</span></div>
-      <div class="lbh-pair"><span class="s"><b>${q != null ? Math.round(q) : '–'}%</b>${esc(set.label)}</span>
-        <span class="s"><b>${solvedOf(sc.v)}</b>Solved</span>
-        ${usd != null ? `<span class="x" title="Model use per test at list price"><b>$${usd.toFixed(usd < 1 ? 2 : 1)}</b>Per test</span>` : ''}
-        ${r.agent_n ? `<span class="x"><b>${Math.round(r.agent_s / r.agent_n / 60)} min</b>Per attempt</span>` : ''}</div>
-      ${href ? `<a class="btn small" href="${exam('leaderboard/')}?${set.id === LB_SETTINGS[0].id ? '' : `mode=${set.id}&`}open=${encodeURIComponent(r.id)}">On the leaderboard →</a>` : ''}</div>
-    ${suiteBars(ex, sc.suites || {}, set)}</div>`;
+      <div class="lbh-pair"><span class="s"><b>${q != null ? pct1(q) : '–'}%</b>${esc(set.label)}</span>
+        <span class="s" title="${sc.v?.[1] ? esc(solvedWords(sc.v, sc.total)) : ''}"><b>${solvedOf(sc.v, sc.total)}</b>Solved / tested / total</span>
+        ${stats}</div>
+      ${href ? `<a class="btn small" href="${exam('leaderboard/')}?${set.id === LB_SETTINGS[0].id ? '' : `mode=${set.id}&`}${more}open=${encodeURIComponent(r.id)}">On the leaderboard →</a>` : ''}</div>
+    ${suiteBars(ex, sc.suites || {}, set, sc.totals || {})}</div>`;
 }
 /** The scale over the rows, and the setting's fixed denominator at its end: every agent is counted on all these tests. */
 const lbAxis = (tests, set) => { const u = set?.overall ? 'task' : 'test'; return `<div class="lbh-axis lb1"><span></span><span class="lbh-ticks" aria-hidden="true">${[0, 25, 50, 75, 100].map((v) => `<i style="left:${v}%">${v}%</i>`).join('')}</span><span class="lbh-n">${int(tests)} ${u}${tests === 1 ? '' : 's'}</span></div>`; };
 
-/** The leaderboard page: the setting switch (remembered in ?mode=), the ranked board, a model's suites on a click. */
+/** Usage of some runs in one setting, from tasks.json usage[run][mode key] = [input, output, cost or null, seconds]
+ *  (scripts/import_external_run.py): per run {n, input, output, sec, cost, cost_n} over the setting's tests it has usage
+ *  for, and `cells`, one array per test (the runs' usage on it, in order). None in Overall, which joins modes. */
+function usageOf(runs, tasks, set) {
+  const use = Object.fromEntries(runs.map((r) => [r.id, { n: 0, input: 0, output: 0, sec: 0, cost: 0, cost_n: 0 }]));
+  const cells = [];
+  if (set.overall || !set.key) return { use, cells };
+  for (const t of tasks) {
+    if (t.suite === 'robosuite' || !(t.core || '').includes(set.key)) continue;
+    const row = runs.map((r) => t.usage?.[r.id]?.[set.key]);
+    row.forEach((u, i) => {
+      if (!u) return;
+      const o = use[runs[i].id];
+      o.n += 1; o.input += u[0]; o.output += u[1]; o.sec += u[3];
+      if (u[2] != null) { o.cost += u[2]; o.cost_n += 1; }
+    });
+    cells.push(row);
+  }
+  return { use, cells };
+}
+
+/** By model and By harness: the rows side by side in one table (the model or harness and the effort in its caption),
+ *  each with its share to a hundredth, solved / tested, and, where the runs have per-test usage in this setting, the mean
+ *  input and output tokens, estimated cost and time per trial. Cost is compared on the same tests: those where every
+ *  ranked row with usage has a cost (a test without itemized usage logs has none, never 0), said in a note under the
+ *  table; the other columns cover every test. A column no row has is left out. A click on a row opens its suites. On
+ *  phones a row keeps its name, share and count, and the rest moves into the opened row, in two columns. */
+function cmpTable(ex, tasks, g, set, lens, view, open) {
+  const all = [...view.runs, ...view.extra];
+  const { use, cells } = usageOf(all, tasks, set);
+  const done = (r) => use[r.id].n > 0 && use[r.id].n === g.scores[r.id]?.v?.[1];
+  const pairOn = all.map((r) => view.runs.includes(r) && done(r) && use[r.id].cost_n > 0);
+  const pc = {}; let paired = 0;
+  if (pairOn.some(Boolean)) {
+    for (const row of cells) {
+      if (!pairOn.every((on, i) => !on || row[i]?.[2] != null)) continue;
+      paired += 1;
+      pairOn.forEach((on, i) => { if (on) pc[all[i].id] = (pc[all[i].id] || 0) + row[i][2]; });
+    }
+  }
+  const tested = Math.max(0, ...view.runs.map((r) => g.scores[r.id]?.v?.[1] || 0));
+  const cost = (r) => (pc[r.id] != null && paired ? pc[r.id] / paired : done(r) && use[r.id].cost_n ? use[r.id].cost / use[r.id].cost_n : null);
+  const mean = (k, f) => (r) => (done(r) ? f(use[r.id][k] / use[r.id].n) : null);
+  const metrics = [
+    { h: 'Input / trial', t: 'Mean input tokens per trial, cached input included', f: mean('input', tokens) },
+    { h: 'Output / trial', t: 'Mean output tokens per trial, reasoning included', f: mean('output', tokens) },
+    { h: 'Est. cost / trial*', t: 'Estimated at public API list prices, not billed cost', f: (r) => { const c = cost(r); return c != null ? `$${c.toFixed(2)}` : null; } },
+    { h: 'Time / trial', f: mean('sec', (s) => `${(s / 60).toFixed(1)} min`) },
+  ].filter((m) => all.some((r) => m.f(r) != null));
+  const noun = lens === 'model' ? 'harness' : 'model';
+  const cap = `<div class="cmp-cap">${lens === 'model' ? makerMark(view.pick.value) : ''}<b>${esc([view.pick.value, view.pick.effort].filter(Boolean).join(' · '))}</b>
+    <span>${esc(set.label)} · Core · ${int(g.tests)} ${set.overall ? 'task' : 'test'}${g.tests === 1 ? '' : 's'} · ${int(Object.keys(g.totals).length)} suites</span></div>`;
+  const head = `<div class="cmp-row cmp-head" aria-hidden="true"><span>${noun === 'harness' ? 'Harness' : 'Model'}</span><span>Success</span><span>Solved / tested</span>${metrics.map((m) => `<span class="cmp-m"${m.t ? ` title="${esc(m.t)}"` : ''}>${m.h}</span>`).join('')}</div>`;
+  const row = (r, unranked) => {
+    const sc = g.scores[r.id] || { v: [0, 0, 0], suites: {} }, q = pctOf(sc.v), on = open === r.id;
+    const name = lens === 'model' ? esc(r.harness || r.model) : `${makerMark(r.model)}<b>${esc(r.model)}</b>`;
+    const vals = metrics.map((m) => m.f(r));
+    const more = metrics.map((m, i) => `<span><b>${vals[i] ?? '–'}</b>${m.h.replace('*', '')}</span>`).join('');
+    return `<button type="button" class="cmp-row${ALT_RUNS.has(r.id) ? ' alt' : ''}${on ? ' on' : ''}${unranked ? ' part' : ''}" data-id="${esc(r.id)}" aria-expanded="${on}"
+        aria-label="${esc(lens === 'model' ? r.harness : r.model)}: ${sc.v?.[1] ? `${q.toFixed(2)}%, ${solvedWords(sc.v, g.tests)}` : 'not sat'}${metrics.map((m, i) => (vals[i] != null ? `, ${m.h.replace('*', '')} ${vals[i]}` : '')).join('')}">
+      <span class="cmp-nm">${lens === 'model' ? `<b>${name}</b>` : name}</span><span class="cmp-sr">${q != null ? `${q.toFixed(2)}%` : '–'}</span>
+      <span class="cmp-n">${sc.v?.[1] ? `${int(sc.v[0])} / ${int(sc.v[1])}${rowTotal(sc.v, g.tests) ? `<small class="tot"> / ${int(g.tests)}</small>` : ''}` : '–'}</span>${vals.map((v) => `<span class="cmp-m">${v ?? '–'}</span>`).join('')}</button>`
+      + (on && metrics.length ? `<div class="cmp-more">${more}</div>` : '');
+  };
+  // the open row's suites, under the table and its note (the note stays next to the cost column)
+  const openRun = all.find((r) => r.id === open);
+  const detail = (r) => { const sc = g.scores[r.id] || { v: [0, 0, 0], suites: {} };
+    return `<div class="cmp-detail"><p class="cmp-full" title="${esc(solvedWords(sc.v, g.tests))}"><span class="cmp-who">${lens === 'model' ? esc(r.harness || r.model) : esc(r.model)}</span> <b>${solvedOf(sc.v, g.tests)}</b> solved / tested / total</p>${suiteBars(ex, sc.suites || {}, set, g.totals)}</div>`; };
+  const k = all.filter((r, i) => pairOn[i]).length;
+  const note = metrics.some((m) => m.h.endsWith('*')) && paired ? `<p class="cmp-note">*${paired < tested
+    ? `Estimated cost uses the ${int(paired)} tasks with itemized usage logs${k > 1 ? ` for ${k === 2 ? 'both' : `all ${k}`} ${noun === 'harness' ? 'harnesses' : 'models'}` : ''}. Success, tokens and time cover all ${int(tested)} tasks.`
+    : `Estimated cost uses all ${int(tested)} tasks, each with itemized usage logs.`}</p>` : '';
+  const extra = view.extra.length ? `<div class="cmp-sec"><b>Not ranked</b><span>Results on part of the core set: solved / tested / total</span></div>${view.extra.map((r) => row(r, true)).join('')}` : '';
+  return `<div class="cmp" style="--m:${metrics.length}">${cap}<div class="cmp-grid">${head}${view.runs.map((r) => row(r, false)).join('')}${extra}</div>${note}${openRun ? detail(openRun) : ''}</div>`;
+}
+
+/** The leaderboard page: the setting switch (remembered in ?mode=), the lens switch and its lists (?lens=, ?model= or
+ *  ?harness=, ?effort=), the ranked board (By model and By harness: a table side by side, cmpTable), a model's suites
+ *  on a click (?open=). */
 function lbBoard(ex, tasks, onDraw) {
   const lb = ex.leaderboard || {};
   const minSuites = lb.min_suites || 10;
   const board = $('#lb-board');
-  const harnesses = [...new Set(ex.runs.filter((r) => (r.kind || 'agent') === 'agent').map((r) => r.harness))];
+  const pickEl = $('#lb-harness'), effortEl = $('#lb-effort'), oneEl = $('#lb-effort-one');   // the lens's lists
   // all the core tests of the chosen setting, a missing result counted as failed (owners, 2026-10-19)
+  const lens0 = lensOf(Q.get('lens'));
   const state = { scope: Q.get('set') === 'all' || Q.get('mode') === 'all' ? 'all' : 'core', set: lbSetting(Q.get('mode')).id,
-    harness: 'all', kind: 'agent', open: Q.get('open'), small: false };
+    kind: 'agent', open: Q.get('open'), small: false, lens: lens0,
+    model: lens0 === 'model' ? Q.get('model') || '' : '', harness: lens0 === 'harness' ? Q.get('harness') || '' : '', effort: lens0 === 'all' ? '' : Q.get('effort') || '' };
+  let pick = {}, shownIds = [];
   function draw() {
     const set = pageSetting('core', state.set);
-    const poolAll = ex.runs.filter((r) => (r.kind || 'agent') === state.kind && (state.harness === 'all' || r.harness === state.harness));
-    const pool = poolAll.filter((r) => !CORE_OFF.has(r.id));   // the board is the core set: no core_off run
+    const poolAll = ex.runs.filter((r) => (r.kind || 'agent') === state.kind);
+    // the board is the core set: no core_off run; every run with a score in this setting is scored, then the lens keeps
+    // its rows (lensView); a run beside the default runs is ranked only with a result on every test
+    const cand = poolAll.filter((r) => !CORE_OFF.has(r.id) && runIn(ex, r, set));
+    const g = scoreGroup(cand, tasks, set);
+    const full = (r) => (g.scores[r.id]?.v?.[2] || 0) >= g.tests && g.tests > 0;
+    const view = lensView(cand, (id) => g.scores[id]?.v, state.lens, state, full);
+    pick = view.pick;
+    // the picks kept are the ones shown: one not in this setting gives way to the default
+    if (state.lens !== 'all') { state[state.lens] = pick.value; state.effort = pick.effort; }
+    fillPick(pickEl, effortEl, oneEl, state.lens, view);
+    const pool = view.runs;
+    const named = (r) => pool.filter((x) => x.model === r.model).length > 1;
     const main = pool.filter((r) => (r.suites?.length || 0) >= minSuites);
     const partial = pool.filter((r) => (r.suites?.length || 0) < minSuites).sort((a, b) => (b.suites?.length || 0) - (a.suites?.length || 0));
-    const g = scoreGroup([...main, ...partial], tasks, set);
     const scores = g.scores, pscores = g.scores;
     const key = (sc) => pctOf(sc.v) ?? -1;
     main.sort((a, b) => key(scores[b.id]) - key(scores[a.id]) || a.model.localeCompare(b.model));
-    const row = (r, sc, rank, part, best) => lbRow(r, sc.v, rank, best, set, { part, open: state.open === r.id }) + (state.open === r.id ? lbDetail(ex, r, sc, set, false) : '');
+    const use = ex.leaderboard?.shared?.views?.[set.id]?.usage || {};
+    const full3 = (sc) => ({ ...sc, total: g.tests, totals: g.totals });
+    const row = (r, sc, rank, part, best, o = {}) => lbRow(r, sc.v, rank, best, set, { part, open: state.open === r.id, named: named(r), total: g.tests, ...o }) + (state.open === r.id ? lbDetail(ex, r, full3(sc), set, false, '', use[r.id]) : '');
+    shownIds = [...pool, ...view.extra].map((r) => r.id);
+    if (state.open && !shownIds.includes(state.open)) state.open = null;   // a run not on this board (an old link) opens nothing
     let html = '';
-    if (!main.length && !partial.length) {
+    { const d = $('#lb-desc'); if (d) d.textContent = lbDesc(set.id, g.tests); }
+    { const d = $('#lb-read'); if (d) d.textContent = ''; }   // the column head says it (owner, 2026-11-20: no repeated readings)
+    if (!main.length && !partial.length && !view.extra.length) {
       html = `<div class="empty-state">${state.kind === 'vla' ? 'No VLA policy has sat the exam yet.' : 'No run with this harness yet.'}</div>`;
+    } else if (state.lens !== 'all') {
+      const upd = main.filter((r) => updatingIn(r.id, g.totals));
+      html = cmpTable(ex, tasks, g, set, state.lens, { ...view, runs: main.filter((r) => !upd.includes(r)), extra: [...upd, ...partial, ...view.extra] }, state.open);
     } else {
       let rank = 0, prev = null;
       const best = Math.max(0, ...main.map((r) => pctOf(scores[r.id].v) ?? 0));
-      { const d = $('#lb-desc'); if (d) d.textContent = lbDesc(set.id, g.tests); }
-      { const d = $('#lb-read'); if (d) d.textContent = ''; }   // the column head says it (owner, 2026-11-20: no repeated readings)
       // two groups (owner, 2026-11-19): Ready, the models whose results cover the current core set, ranked; then Updating,
       // the models whose runs on it go on, listed by share with their own counts
       const ready = main.filter((r) => !updatingIn(r.id, g.totals)), upd = main.filter((r) => updatingIn(r.id, g.totals));
       html = lbAxis(g.tests, set) + (upd.length ? '<div class="lbh-sec"><b>Ready</b><span>Results on the whole core set</span></div>' : '')
         + ready.map((r, i) => { const k = key(scores[r.id]); if (k !== prev) { rank = i + 1; prev = k; } return row(r, scores[r.id], rank, false, best); }).join('');
       if (upd.length) html += `<div class="lbh-sec upd"><b>Updating</b></div>`
-        + upd.map((r) => lbRow(r, scores[r.id].v, 0, best, set, { norank: true, open: state.open === r.id }) + (state.open === r.id ? lbDetail(ex, r, scores[r.id], set, false) : '')).join('');
+        + upd.map((r) => row(r, scores[r.id], 0, false, best, { norank: true })).join('');
+      // a harness whose runs have results on part of the core set only: its best run apart, with its own counts, not ranked
+      if (view.extra.length) html += '<div class="lbh-sec"><b>Not ranked</b><span>Results on part of the core set</span></div>'
+        + view.extra.map((r) => row(r, scores[r.id], 0, false, best, { norank: true })).join('');
       if (partial.length) {
         const open = state.small || partial.some((r) => r.id === state.open);
         html += `<div class="db-group"><button type="button" class="btn small" data-small>${open ? 'Hide' : 'Show'} ${partial.length} smaller run${partial.length === 1 ? '' : 's'}, under ${minSuites} suites, not ranked</button></div>`;
@@ -464,27 +680,46 @@ function lbBoard(ex, tasks, onDraw) {
     }
     board.innerHTML = html;
     $('[data-small]', board)?.addEventListener('click', () => { state.small = !state.small; if (!state.small && partial.some((r) => r.id === state.open)) state.open = null; draw(); });
-    $$('.lbh-row', board).forEach((row) => row.addEventListener('click', () => { state.open = state.open === row.dataset.id ? null : row.dataset.id; draw(); }));
-    // the suite-by-suite table may show the All set, on the same runs in the board's order
+    $$('.lbh-row, .cmp-row:not(.cmp-head)', board).forEach((row) => row.addEventListener('click', () => { state.open = state.open === row.dataset.id ? null : row.dataset.id; sync(); }));
+    // the suite-by-suite table follows the rows: in the All set, the same lens on the runs that set shows
     const sset = pageSetting(state.scope, state.set);
-    const off = sset.all ? poolAll.filter((r) => CORE_OFF.has(r.id) && (r.suites?.length || 0) >= minSuites) : [];
-    const sg = sset.all ? scoreGroup([...main, ...off, ...partial], tasks, sset) : g;
-    if (onDraw) onDraw({ state, main: [...main, ...off], scores: sg.scores, totals: sg.totals, tests: sg.tests, set: sset });
+    let sMain = main, sg = g;
+    if (sset.all) {
+      const cAll = poolAll.filter((r) => runIn(ex, r, sset) && (!CORE_OFF.has(r.id) || (r.suites?.length || 0) >= minSuites));
+      sg = scoreGroup(cAll, tasks, sset);
+      const keep = state.lens === 'all' ? () => true : (r) => (state.lens === 'model' ? r.model : r.harness) === pick.value && effortOf(r) === pick.effort;
+      const at = (r) => { const i = main.findIndex((x) => x.id === r.id); return i < 0 ? 1e6 : i; };
+      sMain = cAll.filter((r) => keep(r) && !CORE_OFF.has(r.id) && (r.suites?.length || 0) >= minSuites).sort((x, y) => at(x) - at(y));
+      sMain = [...sMain, ...cAll.filter((r) => keep(r) && CORE_OFF.has(r.id))];
+    }
+    if (onDraw) onDraw({ state, main: sMain, scores: sg.scores, totals: sg.totals, tests: sg.tests, set: sset });
   }
   function sync() {
-    $('#lb-harness').value = state.harness;
     scopePresses.forEach((press) => press(state.scope));
     presses.forEach((press) => press(state.set));
-    // the setting in the address, so a link can point at a view; standard and Core, the defaults, need none
+    lensPress?.(state.lens);
+    draw();
+    // the view in the address, so a link can point at it and a reload shows it again; the defaults (Overall, Core,
+    // All) need none
     const u = new URL(location.href);
     if (state.set === LB_SETTINGS[0].id) u.searchParams.delete('mode'); else u.searchParams.set('mode', state.set);
     if (state.scope === 'core') u.searchParams.delete('set'); else u.searchParams.set('set', state.scope);
+    writeLens(u, state.lens, pick);
+    if (state.open) u.searchParams.set('open', state.open); else u.searchParams.delete('open');
     history.replaceState(null, '', u);
-    draw();
   }
-  // the harness: one choice from a list (owners, 2026-10-19)
-  $('#lb-harness').innerHTML = ['all', ...harnesses].map((h) => `<option value="${esc(h)}">${h === 'all' ? 'Default harness' : esc(h)}</option>`).join('');
-  $('#lb-harness').addEventListener('change', (e) => { state.harness = e.target.value; sync(); });
+  // the lens and its lists. Switching lens keeps what can be kept: the effort, and the model or harness picked before in
+  // that lens, else the one of the row open (or of the only row) in the lens left
+  const lensEl = $('#lb-lens');
+  const lensPress = lensEl && settingSwitch(lensEl, state.lens, (id) => {
+    if (id === state.lens) return;
+    const from = ex.runs.find((r) => r.id === state.open) || (shownIds.length === 1 ? ex.runs.find((r) => r.id === shownIds[0]) : null);
+    if (from && id !== 'all') { if (!state[id]) state[id] = id === 'model' ? from.model : from.harness; if (!state.effort) state.effort = effortOf(from); }
+    state.lens = id; state.small = false; sync();
+  }, LENSES);
+  lensEl?.setAttribute('aria-label', 'Rows');
+  pickEl?.addEventListener('change', (e) => { state[state.lens] = e.target.value; sync(); });
+  effortEl?.addEventListener('change', (e) => { state.effort = e.target.value; sync(); });
   // the mode switch above the board and above the suite-by-suite table, kept in step; the task set above the table only
   // (owner, 2026-10-23)
   const scopePresses = ['#lb-suites-scope'].map((q) => $(q)).filter(Boolean).map((el) => {
@@ -515,31 +750,38 @@ function lbSuites(el, ex, runs, scores, set, totals = {}, allTests = 0) {
   if (!runs.length) { el.innerHTML = '<div class="empty-state">No ranked model in this view.</div>'; return; }
   const value = (r, s) => pctOf(scores[r.id]?.suites?.[s.id]);
   const suites = ranked(ex).filter((s) => totals[s.id] || runs.some((r) => scores[r.id]?.suites?.[s.id]));
-  const cellOf = (r, name, sv, best, upd = false) => {
+  const cellOf = (r, name, sv, best, upd = false, all = 0) => {
     const v = pctOf(sv);
     if (v == null) return `<span class="sx-cell na${upd ? ' upd' : ''}" title="${esc(`${name} · ${r.model}: ${upd ? 'updating' : `no ${u} of this setting run for this model`}`)}">–</span>`;
-    const tip = `${name} · ${r.model}, ${set.label}: SR ${Math.round(v)}%, ${int(sv[0])} solved of the ${nU(sv[1])} tested for this model`;
+    const tip = `${name} · ${r.model}, ${set.label}: SR ${Math.round(v)}% (solved / tested), ${int(sv[0])} solved of the ${nU(sv[1])} tested for this model${all ? `, ${nU(all)} in total` : ''}`;
     // tints stay light enough for dark text everywhere: up to 60% of the colour
     const tint = Math.round(4 + v * 0.56);
-    return `<span class="sx-cell lu-cell${best ? ' best' : ''}${upd ? ' upd' : ''}" style="--t:${tint}%" title="${esc(tip)}"><b>${Math.round(v)}<small>%</small></b><em>${int(sv[0])}/${int(sv[1])}</em></span>`;
+    return `<span class="sx-cell lu-cell${best ? ' best' : ''}${upd ? ' upd' : ''}" style="--t:${tint}%" title="${esc(tip)}"><b>${Math.round(v)}<small>%</small></b><em>${solvedOf(sv, rowTotal(sv, all))}</em></span>`;
   };
   // no small effort line under a model's name (owner, 2026-10-19): the harness joins the name only where a model appears twice
   const twice = (r) => runs.filter((x) => x.model === r.model).length > 1;
-  const head = `<div class="sx-row sx-head"><span class="sx-key"><b>SR</b> % · solved / tested</span>${runs.map((r) => `<span class="sx-col" title="${esc([r.harness, r.effort].filter(Boolean).join(' · '))}"><b>${esc(r.model)}${twice(r) && r.harness ? ` · ${esc(r.harness)}` : ''}</b>${!set.all && updatingIn(r.id, totals) ? '<small class="upd-tag">Updating</small>' : ''}</span>`).join('')}</div>`;
+  const colName = (r) => `${esc(r.model)}${twice(r) && r.harness ? ` · ${esc(r.harness)}` : ''}`;
+  const head = `<div class="sx-row sx-head"><span class="sx-key" title="Success rate, then solved / tested, and / total where fewer tests were run than the suite has"><b>SR</b> % · solved / tested</span>${runs.map((r) => `<span class="sx-col" title="${esc([r.harness, r.effort].filter(Boolean).join(' · '))}"><b>${colName(r)}</b>${!set.all && updatingIn(r.id, totals) ? '<small class="upd-tag">Updating</small>' : ''}</span>`).join('')}</div>`;
   const row = (s) => {
     const vals = runs.map((r) => value(r, s));
     const top = Math.max(...vals.filter((v) => v != null).map((v) => Math.round(v)));
     // the suite's own number of tests (tasks) in this set and setting (owner, 2026-11-19: the actual total, not "up to")
     const n = totals[s.id] || Math.max(0, ...runs.map((r) => scores[r.id]?.suites?.[s.id]?.[1] || 0));
     return `<div class="sx-row"><a class="sd-name" href="${exam('suite/')}${s.id}/">${codeMark(s)}<span>${esc(s.name)}<small class="sd-n">${nU(n)}</small></span></a>
-      ${runs.map((r, i) => cellOf(r, s.name, scores[r.id]?.suites?.[s.id], vals[i] != null && Math.round(vals[i]) === top && top > 0, !set.all && updatingOn(r.id, s.id))).join('')}</div>`;
+      ${runs.map((r, i) => cellOf(r, s.name, scores[r.id]?.suites?.[s.id], vals[i] != null && Math.round(vals[i]) === top && top > 0, !set.all && updatingOn(r.id, s.id), n)).join('')}</div>`;
   };
   // the team's own suites and the others under their headings, as on the Suites page (owner, 2026-10-19)
   const rows = suiteGroups(suites).map(([title, list]) => `<div class="sx-grp">${title}</div>${list.map(row).join('')}`).join('');
   // all suites together: the same cell over every test of the setting (the board's number in the core set)
   const total = allTests ? `<div class="sx-rule" aria-hidden="true"></div><div class="sx-row sx-total"><span class="sd-name"><span class="code-mark sx-sum" aria-hidden="true">Σ</span><span>All suites<small class="sd-n">${nU(allTests)}</small></span></span>
-      ${runs.map((r) => cellOf(r, 'All suites', scores[r.id]?.v, false, !set.all && updatingIn(r.id, totals))).join('')}</div>` : '';
+      ${runs.map((r) => cellOf(r, 'All suites', scores[r.id]?.v, false, !set.all && updatingIn(r.id, totals), allTests)).join('')}</div>` : '';
   el.innerHTML = `<div class="sd-scroll"><div class="sx-grid sx-${set.id} sx-frac" style="--n:${runs.length}">${head}${rows}${total}</div></div>`;
+  // a table wider than its card scrolls sideways inside it (its header then scrolls with it, no longer held under the
+  // nav); one that fits keeps the held header
+  const sc = $('.sd-scroll', el);
+  const fit = () => sc.classList.toggle('wide', sc.scrollWidth > sc.clientWidth + 1);
+  fit();
+  if (!el.dataset.fit) { el.dataset.fit = '1'; addEventListener('resize', () => { const x = $('.sd-scroll', el); if (x) { x.classList.remove('wide'); x.classList.toggle('wide', x.scrollWidth > x.clientWidth + 1); } }); }
 }
 
 /* ---------------------------------------------------------------------------------------------- suites */
@@ -968,7 +1210,7 @@ function drawerShell() {
 
 /** A task's results over every model: 'solved' (by some model), 'unsolved' (graded, never solved) or 'unrun'. */
 function resultOf(t) {
-  const cells = Object.entries(t.results || {}).filter(([id]) => !UNRANKED_RUNS.has(id)).flatMap(([, r]) => Object.values(r).map(scored));
+  const cells = Object.entries(t.results || {}).filter(([id]) => !UNRANKED_RUNS.has(id) && !ALT_RUNS.has(id)).flatMap(([, r]) => Object.values(r).map(scored));
   return cells.includes('S') ? 'solved' : cells.some((c) => GRADED.has(c)) ? 'unsolved' : 'unrun';
 }
 
@@ -1983,7 +2225,8 @@ function makerMark(model) {
 /** The leaderboard on the home page, the same rule as the leaderboard page (owners, 2026-10-19): one setting at a time,
  *  standard first, a compact switch for the others; one bar per ranked model, longest first, with its maker's mark and its
  *  place. A click on a bar opens that model's suites in the setting shown. The numbers are the generator's
- *  (leaderboard.shared.views: all the core tests of each setting, a missing result counted as failed). */
+ *  (leaderboard.shared.views: all the core tests of each setting, a missing result counted as failed). The rows are the
+ *  leaderboard's All lens (lensView); By model and By harness are on the leaderboard page. */
 function homeBoard(el, ex) {
   const sh = ex.leaderboard?.shared;
   const runs = runMap(ex);
@@ -1999,15 +2242,20 @@ function homeBoard(el, ex) {
   const draw = () => {
     const vw = sh.views[set.id] || { scores: {}, suites: {} };
     const P = (id) => pctOf(vw.scores?.[id]) ?? -1;
-    const order = [...sh.runs].sort((a, b) => P(b) - P(a) || (runs[a]?.model || a).localeCompare(runs[b]?.model || b));
+    // the boards' runs with a score in this setting's view, the All lens keeping its rows (lensView)
+    const cand = [...sh.runs, ...(sh.alt_runs || [])].map((id) => runs[id] || { id, model: id }).filter((r) => vw.scores?.[r.id] && runIn(ex, r, set));
+    const view = lensView(cand, (id) => vw.scores?.[id], 'all', {}, (r) => (vw.scores?.[r.id]?.[2] || 0) >= vw.tests && vw.tests > 0);
+    const order = view.runs.map((r) => r.id).sort((a, b) => P(b) - P(a) || (runs[a]?.model || a).localeCompare(runs[b]?.model || b));
+    const named = (id) => order.filter((x) => runs[x]?.model === runs[id]?.model).length > 1;
     const best = Math.max(0, P(order[0]));
     let rank = 0, prev = null;
-    list.innerHTML = order.map((id, i) => { if (P(id) !== prev) { rank = i + 1; prev = P(id); } return lbRow(runs[id] || { id, model: id }, vw.scores?.[id], rank, best, set); }).join('');
+    list.innerHTML = order.map((id, i) => { if (P(id) !== prev) { rank = i + 1; prev = P(id); } return lbRow(runs[id] || { id, model: id }, vw.scores?.[id], rank, best, set, { named: named(id), total: vw.tests }); }).join('');
     det.hidden = true;
     el.classList.remove('picked');
     $('.lbh-ax', el).innerHTML = lbAxis(vw.tests || 0, set);
     $('#lbh-desc', el).textContent = lbDesc(set.id, vw.tests || 0);
-    if (note) note.innerHTML = `<a href="${exam('leaderboard/')}${set.id === LB_SETTINGS[0].id ? '' : `?mode=${set.id}`}">Full leaderboard, per suite →</a>`;
+    const qs = set.id === LB_SETTINGS[0].id ? '' : `mode=${set.id}`;
+    if (note) note.innerHTML = `<a href="${exam('leaderboard/')}${qs ? `?${qs}` : ''}">Full leaderboard, per suite →</a>`;
   };
   settingSwitch($('#lbh-set', el), set.id, (id) => { set = lbSetting(id); draw(); });
   list.addEventListener('click', (e) => {
@@ -2018,7 +2266,9 @@ function homeBoard(el, ex) {
     if (was) { det.hidden = true; return; }
     b.setAttribute('aria-expanded', 'true'); b.classList.add('on');
     const id = b.dataset.id, r = runs[id] || { model: id }, vw = sh.views[set.id] || {};
-    det.innerHTML = lbDetail(ex, r, { v: vw.scores?.[id], suites: vw.suites?.[id] || {} }, set).replace(/^<div class="lbh-detail in">|<\/div>$/g, '');
+    const totals = {};
+    for (const su of Object.values(vw.suites || {})) for (const [k, x] of Object.entries(su)) totals[k] = Math.max(totals[k] || 0, x[1]);
+    det.innerHTML = lbDetail(ex, r, { v: vw.scores?.[id], suites: vw.suites?.[id] || {}, total: vw.tests, totals }, set, true, '', vw.usage?.[id]).replace(/^<div class="lbh-detail in">|<\/div>$/g, '');
     b.after(det);
     det.hidden = false;
     det.classList.remove('in'); void det.offsetWidth; det.classList.add('in');
@@ -2303,9 +2553,9 @@ function suiteResults(el, ex, tasks, s = {}) {
     const ready = set.all ? order : order.filter((r) => !updatingOn(r.id, sid));
     const upd = set.all ? [] : order.filter((r) => updatingOn(r.id, sid) && g.scores[r.id].v[1]);
     $('.lbh-rows', el).innerHTML = (upd.length ? '<div class="lbh-sec"><b>Ready</b><span>Results on all of the suite’s core tests</span></div>' : '')
-      + ready.map((r, i) => { if (P(r) !== prev) { rank = i + 1; prev = P(r); } return lbRow(r, g.scores[r.id].v, rank, best, set, { still: true, norank: !!set.all }); }).join('')
+      + ready.map((r, i) => { if (P(r) !== prev) { rank = i + 1; prev = P(r); } return lbRow(r, g.scores[r.id].v, rank, best, set, { still: true, norank: !!set.all, total: g.tests }); }).join('')
       + (upd.length ? `<div class="lbh-sec upd"><b>Updating</b></div>`
-        + upd.map((r) => lbRow(r, g.scores[r.id].v, 0, best, set, { still: true, norank: true })).join('') : '');
+        + upd.map((r) => lbRow(r, g.scores[r.id].v, 0, best, set, { still: true, norank: true, total: g.tests })).join('') : '');
     $('.lbh-ax', el).innerHTML = lbAxis(g.tests, set);
   };
   draw();

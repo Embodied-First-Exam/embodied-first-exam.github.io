@@ -338,6 +338,8 @@ def main() -> int:
     DATA.mkdir(exist_ok=True)
     (DATA / "exam.json").write_text(json.dumps(exam, ensure_ascii=False, separators=(",", ":")))
     (DATA / "tasks.json").write_text(json.dumps(tasks, ensure_ascii=False, separators=(",", ":")))
+    # the runs imported from per-task tables (scripts/external_runs/), merged in again
+    subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "import_external_run.py")], check=True)
     size = sum(hf[r][0] if r not in upload else (media.STAGE / r).stat().st_size for r in version)
     print(f"data/exam.json, data/tasks.json written ({len(tasks)} tasks); media: {len(version)} files, {size / 1e6:.0f} MB, "
           f"{len(jobs)} web copies made into {media.STAGE}, {len(upload)} to upload")

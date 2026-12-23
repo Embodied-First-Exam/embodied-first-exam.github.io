@@ -49,6 +49,27 @@ and Google Chrome. Run it after every `make data`, or the pages show the old num
 `make check` also fails if any page or data file points at the internals of other sites (run logs, review pages,
 private repositories): this site links only to its own pages and to public upstream projects.
 
+## Runs from other harnesses
+
+A run evaluated outside the exam's source (another team's harness, say) is added from its per-task table, one CSV per
+mode, and a small JSON file that names it (model, harness, effort, kind, mode):
+
+```bash
+make runs TABLE=<table.csv> RUN=<run.json>    # check it against the core set, register it in scripts/external_runs/, merge
+make runs                                     # merge every registered run again (`make data` does this too)
+```
+
+`scripts/import_external_run.py` describes both files. The run gets its results in `data/tasks.json` and its scores in
+the views of the modes it has; it shows in Overall only if it has every core mode, and the All task set keeps showing
+the exam's own runs. A table with per-task usage (tokens, estimated cost, seconds) also gives `usage` in tasks.json and
+`views[<mode>].usage` in exam.json; a run already on the site can get the same from a usage-only table
+(`"usage_only": true`), whose solved column must agree with its results.
+
+The leaderboard has three views. All: each model's default run and, for each harness none of them uses, its best run
+with results on every test of the setting. By model: the runs of one model at one reasoning effort, side by side with
+their success, tokens, estimated cost and time per trial (cost on the tests every row has a cost for). By harness: the
+same for the runs of one harness. The home page shows All. No page or script needs a change for a new run.
+
 ## Intro video
 
 The intro video (`site/blog/efe-intro.mp4` on HF, on the home page, the report and its card in `data/blogs.json`) has

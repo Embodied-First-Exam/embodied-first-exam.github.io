@@ -1,0 +1,16 @@
+{
+  "id": "codex-gpt6_1_sol-high",
+  "usage_only": true,
+  "expect": {
+    "standard": {
+      "tasks": 481,
+      "solved": 163,
+      "suites": 32,
+      "input_tokens": 9977372069,
+      "output_tokens": 42895063,
+      "estimated_cost_usd": "1884.3270378",
+      "cost_n": 480,
+      "agent_seconds": 1984629
+    }
+  }
+}

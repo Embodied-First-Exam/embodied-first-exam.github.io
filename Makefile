@@ -13,7 +13,7 @@ PRPY ?= $(PY)
 export MEDIA_DIR
 
 .DEFAULT_GOAL := help
-.PHONY: help serve data media realworld stamp prerender check release
+.PHONY: help serve data media realworld runs stamp prerender check release
 
 help: ## List the targets
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk -F':.*?## ' '{printf "  \033[36m%-8s\033[0m %s\n", $$1, $$2}'
@@ -28,6 +28,9 @@ data: ## Refresh data/ from the exam's source checkout (SRC=path), then the Atla
 
 realworld: ## Each real-robot task's text (data/realworld.json) from the ## Task section of its instruction.md (RW_REPO=path to the realrobot repo)
 	$(PY) scripts/realworld_prompts.py $(RW_REPO)
+
+runs: ## Merge the runs imported from per-task tables (scripts/external_runs/) into data/; TABLE=x.csv RUN=x.json imports a new one
+	$(PY) scripts/import_external_run.py $(TABLE) $(RUN)
 
 media: ## Upload new or replaced media from the stage to HF (site/); DRY=1 only lists, PRUNE=1 also removes unused files
 	$(HFPY) scripts/upload_media.py $(if $(DRY),--dry-run,) $(if $(PRUNE),--prune,)

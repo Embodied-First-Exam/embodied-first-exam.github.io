@@ -52,5 +52,18 @@
   ],
   "video": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/hold_32x_hd.mp4?v=1f123099",
   "poster": "https://huggingface.co/datasets/MLL-Lab/embodied-exam-data/resolve/main/site/blog/real-robot-trials/hold_32x_hd.jpg?v=41b88231"
+ },
+ {
+  "slug": "robo-pi",
+  "title": "Robo-Pi on EFE Standard with GPT-6.1 Sol",
+  "short": "Robo-Pi on EFE with GPT-6.1 Sol",
+  "date": "2026-12-22",
+  "kind": "Update",
+  "summary": "Robo-Pi, a robot harness that lets a model write and run control code in a persistent Python workspace, solved 160 of the 481 Standard core tasks with GPT-6.1 Sol at high effort; Codex solved 163 with the same model and effort. Robo-Pi used 48.8% fewer input tokens per trial.",
+  "tags": [
+   "results",
+   "harness"
+  ],
+  "read": "Read the post"
  }
 ]

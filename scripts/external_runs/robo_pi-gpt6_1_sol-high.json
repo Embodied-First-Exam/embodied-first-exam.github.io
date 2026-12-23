@@ -1,0 +1,19 @@
+{
+  "id": "robo_pi-gpt6_1_sol-high",
+  "model": "GPT-6.1 Sol",
+  "harness": "Robo-Pi",
+  "effort": "high",
+  "kind": "agent",
+  "label": "Robo-Pi + GPT-6.1 Sol, reasoning high",
+  "expect": {
+    "standard": {
+      "tasks": 481,
+      "solved": 160,
+      "suites": 32,
+      "input_tokens": 5110067554,
+      "output_tokens": 34431974,
+      "estimated_cost_usd": "1228.7570138",
+      "agent_seconds": "1787438.531407"
+    }
+  }
+}
