@@ -64,11 +64,14 @@ the views of the modes it has; it shows in Overall only if it has every core mod
 the exam's own runs. A table with per-task usage (tokens, estimated cost, seconds) also gives `usage` in tasks.json and
 `views[<mode>].usage` in exam.json; a run already on the site can get the same from a usage-only table
 (`"usage_only": true`), whose solved column must agree with its results.
+`make release` merges the registered runs again first, and `scripts/check.py` fails if data/ is not what
+scripts/external_runs/ gives, so a step that rewrites data/ some other way cannot drop them unnoticed.
 
 The leaderboard has three views. All: each model's default run and, for each harness none of them uses, its best run
 with results on every test of the setting. By model: the runs of one model at one reasoning effort, side by side with
 their success, tokens, estimated cost and time per trial (cost on the tests every row has a cost for). By harness: the
-same for the runs of one harness. The home page shows All. No page or script needs a change for a new run.
+same for every run of one harness, one row per model and effort. The lists offer every published model and harness; one
+with no run in the setting shown moves the board to the first setting that has one. The home page shows All. No page or script needs a change for a new run.
 
 ## Intro video
 

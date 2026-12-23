@@ -44,4 +44,4 @@ prerender: ## Write what app.js draws into the pages' HTML, and one page per sui
 check: ## Check every link, that every picture and video is on HF, and that nothing points at other sites' internals
 	$(PY) scripts/check.py
 
-release: stamp prerender check ## What to run before a commit: stamp, prerender, then check
+release: runs stamp prerender check ## What to run before a commit: merge the imported runs again, stamp, prerender, then check

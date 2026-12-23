@@ -35,6 +35,34 @@ def exists(base: Path, ref: str) -> bool:
     return p.is_file() or (p / "index.html").is_file()
 
 
+def imported_runs_problems() -> list[str]:
+    """The runs imported from per-task tables (scripts/external_runs/, scripts/import_external_run.py) must be in data/ as
+    the importer writes them: their results and usage in tasks.json, their record, scores, suites and usage in the
+    views of their modes in exam.json. A step that rewrites data/ some other way (and drops them) fails here; `make runs`
+    puts them back. Every run in leaderboard.shared.alt_runs must also be registered there and scored in some view."""
+    import copy
+    import import_external_run as imp
+    exam = json.loads((ROOT / "data/exam.json").read_text(encoding="utf-8"))
+    tasks = json.loads((ROOT / "data/tasks.json").read_text(encoding="utf-8"))
+    runs = imp.registered()
+    out = [e for meta, tables in runs.values() for mode, rows in tables.items() for e in imp.check(meta, mode, rows, tasks, exam)]
+    if out:
+        return [f"external runs: {e}" for e in out]
+    e2, t2 = copy.deepcopy(exam), copy.deepcopy(tasks)
+    for meta, tables in runs.values():
+        imp.merge(meta, tables, e2, t2)
+    if e2 != exam or t2 != tasks:
+        out.append("data/exam.json or data/tasks.json is not what scripts/external_runs/ gives (a run imported from a "
+                   "per-task table lost or changed): run `make runs`")
+    sh = exam.get("leaderboard", {}).get("shared", {})
+    for rid in sh.get("alt_runs") or []:
+        if rid not in runs:
+            out.append(f"alt_runs: {rid} is not registered in scripts/external_runs/")
+        if not any(rid in (v.get("scores") or {}) and rid in (v.get("suites") or {}) for v in (sh.get("views") or {}).values()):
+            out.append(f"alt_runs: {rid} has no scores or suites in any view")
+    return out
+
+
 def main() -> int:
     problems = []
     pages = sorted([*ROOT.glob("**/index.html"), ROOT / "404.html"])
@@ -98,6 +126,7 @@ def main() -> int:
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     if re.search(r"(?mi)^\s*Disallow:\s*\S", robots) or "Sitemap:" not in robots:
         problems.append("robots.txt: a Disallow line, or no Sitemap line")
+    problems += imported_runs_problems()
     print(f"checked {len(pages)} pages, {len(refs)} media files on HF ({media.PREFIX}/) and "
           f"{sum(len(x) for x in others.values())} links to its other folders")
     for p in problems:
