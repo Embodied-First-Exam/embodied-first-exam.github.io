@@ -34,7 +34,8 @@ What the merge writes, the same every time (it replaces what an earlier merge wr
   - exam.json leaderboard.shared: views[<mode>].scores[<id>] = [solved, tests, tests] and views[<mode>].suites[<id>]
     for each mode imported; views.overall only when the run covers every core mode of every core task (a task counts
     as solved there when all its core modes are); views[<mode>].usage[<id>] = {n, input, output, sec, cost, cost_n}, the
-    usage summed over that mode's core tasks (cost over the cost_n tasks that have one); shown_sets[<id>] (every suite
+    usage summed over that mode's core tasks (cost over the cost_n tasks that have one); views.overall.usage[<id>] for
+    every run on the Overall board, generator runs too (overall_usage: per trial over all core modes); shown_sets[<id>] (every suite
     current); and the id in alt_runs.
 
 A usage-only table (run.json "usage_only") is for a run the generator already puts on the site: its solved column must
@@ -158,6 +159,52 @@ def merge_usage(rid: str, tables: dict[str, list[dict]], exam: dict, tasks: list
             "sec": tot("agent_seconds"), "cost": tot("estimated_cost_usd"), "cost_n": sum(r.get("estimated_cost_usd") not in (None, "") for r in rs)}
 
 
+def overall_usage(exam: dict) -> None:
+    """views.overall.usage[<id>] for every run with an Overall score: its usage per trial over the core trials of all
+    modes, trial-weighted (sums over trials, never a mean of the modes' means): {n, input, output, sec, sec_n, cost,
+    cost_n, of}. Tokens (n trials) are the per-mode usage summed (views[<mode>].usage), else the run's own token totals
+    (input_tokens, output_tokens, tok_n); cost and time are the run's own totals over its core trials (est_usd and est_n,
+    agent_s and agent_n, written by the generator or by the merge above), or the per-mode sums where those cover more
+    trials. `of` is the run's core trials, its tests summed over the modes (views[<mode>].scores[<id>][1])."""
+    views = exam["leaderboard"]["shared"]["views"]
+    ov = views.get("overall")
+    if not ov:
+        return
+    ov.pop("usage", None)
+    runs = {r["id"]: r for r in exam.get("runs") or []}
+    out = {}
+    for rid in ov.get("scores") or {}:
+        modes = [m for m in MODE_KEY if rid in (views.get(m, {}).get("scores") or {})]
+        of = sum(views[m]["scores"][rid][1] for m in modes)
+        per = [views[m]["usage"][rid] for m in modes if rid in (views[m].get("usage") or {})]
+        r = runs.get(rid, {})
+        u = {"n": sum(x["n"] for x in per), "input": num(sum((Decimal(str(x["input"])) for x in per), Decimal(0))),
+             "output": num(sum((Decimal(str(x["output"])) for x in per), Decimal(0)))}
+        if not u["n"] and r.get("tok_n"):
+            u.update(n=r["tok_n"], input=r.get("input_tokens", 0), output=r.get("output_tokens", 0))
+        sec_n = sum(x["n"] for x in per)
+        cost_n = sum(x["cost_n"] for x in per)
+        if (r.get("agent_n") or 0) > sec_n:
+            u.update(sec=r["agent_s"], sec_n=r["agent_n"])
+        else:
+            u.update(sec=num(sum((Decimal(str(x["sec"])) for x in per), Decimal(0))), sec_n=sec_n)
+        if (r.get("est_n") or 0) > cost_n:
+            u.update(cost=r["est_usd"], cost_n=r["est_n"])
+        else:
+            u.update(cost=num(sum((Decimal(str(x["cost"])) for x in per), Decimal(0))), cost_n=cost_n)
+        if u["n"] or u["sec_n"] or u["cost_n"]:
+            out[rid] = {**u, "of": of}
+    if out:
+        ov["usage"] = out
+
+
+def merge_all(runs: dict, exam: dict, tasks: list[dict]) -> list[str]:
+    """Merge every registered run, then the Overall usage of every run (what `make runs` writes and check.py replays)."""
+    said = [merge(meta, tables, exam, tasks) for meta, tables in runs.values()]
+    overall_usage(exam)
+    return said
+
+
 def merge(meta: dict, tables: dict[str, list[dict]], exam: dict, tasks: list[dict]) -> str:
     rid = meta["id"]
     if meta.get("usage_only"):
@@ -271,8 +318,8 @@ def main() -> int:
         for meta, tables in runs.values():
             print(f"{meta['id']}: " + ", ".join(f"{m} {len(r)} tasks match the core set" for m, r in tables.items()))
         return 0
-    for meta, tables in runs.values():
-        print(merge(meta, tables, exam, tasks))
+    for said in merge_all(runs, exam, tasks):
+        print(said)
     (DATA / "exam.json").write_text(json.dumps(exam, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (DATA / "tasks.json").write_text(json.dumps(tasks, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return 0

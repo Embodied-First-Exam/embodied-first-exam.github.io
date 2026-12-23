@@ -2064,3 +2064,17 @@ button.rw-tr:hover { background: var(--bg-2); }
   .cmp-more span { display: grid; font-size: 12px; color: var(--ink-3); }
   .cmp-more b { font: 600 15px/1.2 var(--mono); color: var(--ink); }
 }
+
+/* the boards' usage columns (app.js lbRow `use`, lbAxis `cols`): input, output, estimated cost and time per trial after
+   the share, the heads in the axis row on the same grid as the rows; below 1200px they leave the row (the opened row
+   lists them) */
+.lbh-u, .lbh-uh { display: none; }
+@media (min-width: 1200px) {
+  .lbh-row.lb1.u, .lbh-axis.lb1.u { grid-template-columns: 22px 26px minmax(150px, 210px) minmax(90px, 1fr) 136px 76px 76px 84px 76px; column-gap: 10px; }
+  .lbh-axis.lb1.u { padding: 0 6px; align-items: end; }
+  .lbh-axis.lb1.u > span:first-child { grid-column: 1 / 4; }
+  .lbh-axis.lb1.u .lbh-n { padding-right: 0; }
+  .lbh-u { display: block; text-align: right; font: 500 13px/1 var(--mono); font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+  .lbh-uh { display: block; text-align: right; font: 600 11px/1.2 var(--body); color: var(--ink-3); }
+}
+.lbh-note { margin: 12px 0 0; padding: 0 6px; font-size: 12.5px; color: var(--ink-3); }

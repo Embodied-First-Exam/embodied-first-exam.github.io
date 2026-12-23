@@ -49,8 +49,7 @@ def imported_runs_problems() -> list[str]:
     if out:
         return [f"external runs: {e}" for e in out]
     e2, t2 = copy.deepcopy(exam), copy.deepcopy(tasks)
-    for meta, tables in runs.values():
-        imp.merge(meta, tables, e2, t2)
+    imp.merge_all(runs, e2, t2)
     if e2 != exam or t2 != tasks:
         out.append("data/exam.json or data/tasks.json is not what scripts/external_runs/ gives (a run imported from a "
                    "per-task table lost or changed): run `make runs`")

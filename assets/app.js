@@ -489,41 +489,57 @@ function suiteBars(ex, suites, set, totals = {}) {
 
 /** One ranked row in one setting (`named`: its model has another row, so the label names the harness too): place (gold, silver, bronze), maker's mark, model with its harness and effort under it, the share solved as an
  *  ink bar (deeper for higher, relative to `best`), then the share to a tenth and solved / tested (rowTotal). `part`: a smaller run, not ranked. */
-function lbRow(r, v, rank, best, set, { part = false, open = false, still = false, norank = false, named = false, total = 0 } = {}) {
+function lbRow(r, v, rank, best, set, { part = false, open = false, still = false, norank = false, named = false, total = 0, use = undefined } = {}) {
   const q = pctOf(v);
+  // `use` given (null too): the usage columns, one cell each (useVals), an em dash where the run has none
+  const uv = use === undefined ? [] : useVals(use, v, set);
+  const cells = uv.map((c) => `<span class="lbh-u"${c?.tip ? ` title="${esc(c.tip)}"` : ''}>${c ? c.v : '—'}</span>`).join('');
+  const said = uv.map((c, i) => (c ? `, ${USE_COLS[i].h.replace('*', '')} ${c.v}` : '')).join('');
   const k = Math.round(38 + 62 * (q ?? 0) / Math.max(best || 0, 1));
   const tag = still ? 'div' : 'button';
-  return `<${still ? 'div' : 'button type="button"'} class="lbh-row lb1${part ? ' part' : ''}${open ? ' on' : ''}${still ? ' still' : ''}" data-id="${esc(r.id)}" style="--i:${Math.min(rank || 12, 12)}"${still ? '' : ` aria-expanded="${open}"`}
-      aria-label="${esc(r.model)}${named ? ` · ${esc(r.harness)}` : ''}${part || norank ? '' : `, place ${rank}`}: ${esc(set.label)}, ${v?.[1] ? `${solvedWords(v, total)}, ${pct1(q)}%` : 'not sat'}">
+  return `<${still ? 'div' : 'button type="button"'} class="lbh-row lb1${use === undefined ? '' : ' u'}${part ? ' part' : ''}${open ? ' on' : ''}${still ? ' still' : ''}" data-id="${esc(r.id)}" style="--i:${Math.min(rank || 12, 12)}"${still ? '' : ` aria-expanded="${open}"`}
+      aria-label="${esc(r.model)}${named ? ` · ${esc(r.harness)}` : ''}${part || norank ? '' : `, place ${rank}`}: ${esc(set.label)}, ${v?.[1] ? `${solvedWords(v, total)}, ${pct1(q)}%` : 'not sat'}${said}">
     <span class="rk r${part || norank ? 0 : rank}">${part || norank ? '·' : rank}</span>${makerMark(r.model)}
     <span class="lbh-name"><span class="lbh-nl"><b>${esc(r.model)}</b><span class="lbh-set">${esc([r.harness, r.effort].filter(Boolean).join(' · '))}</span></span></span>
     <span class="lbh-track">${q != null ? `<span class="lbh-s" style="--w:${q.toFixed(1)}%;--k:${k}%"></span>` : ''}</span>
-    <span class="lbh-val" style="--k:${k}%"><b>${q != null ? `${pct1(q)}<small>%</small>` : '–'}</b><em>${solvedOf(v, rowTotal(v, total))}</em></span>
+    <span class="lbh-val" style="--k:${k}%"><b>${q != null ? `${pct1(q)}<small>%</small>` : '–'}</b><em>${solvedOf(v, rowTotal(v, total))}</em></span>${cells}
   </${tag}>`;
 }
 
 const tokens = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(2)}M` : n >= 1e3 ? `${(n / 1e3).toFixed(1)}k` : `${Math.round(n)}`);
-/** A model opened under its row, in one setting: its share and count (solved / tested / total), its use and time, then
- *  its suites one by one. `use`: the run's usage summed over this setting's tests ({n, input, output, sec, cost, cost_n};
- *  exam.json views[setting].usage, scripts/import_external_run.py), shown when it covers every test the run was scored
- *  on: mean input and output tokens, cost to the cent (over the tests that have one) and time to a tenth of a minute.
- *  Without it, the run's own totals over all its modes (est_usd, agent_s) as before. */
+/** The usage columns of the boards (the same heads and tips as By model and By harness, cmpTable). */
+const USE_COLS = [
+  { h: 'Input / trial', t: 'Mean input tokens per trial, cached input included' },
+  { h: 'Output / trial', t: 'Mean output tokens per trial, reasoning included' },
+  { h: 'Est. cost / trial*', t: 'Estimated at public API list prices, not billed cost' },
+  { h: 'Time / trial', t: 'Mean time per trial' },
+];
+/** A run's usage per trial in one setting, one entry per USE_COLS ({v, tip}, or null where it has none). `use`: exam.json
+ *  views[setting].usage[run] = {n, input, output, sec, cost, cost_n}, over the setting's tests it has usage for (out of
+ *  `v`[1], the tests it is scored on); Overall's (scripts/import_external_run.py overall_usage) is per trial over the core
+ *  trials of all settings, with its own counts for time (sec_n) and the trials in all (of). A mean over part of the
+ *  trials says so in its tip. */
+function useVals(use, v, set) {
+  if (!use) return USE_COLS.map(() => null);
+  const of = use.of ?? v?.[1] ?? 0, u = set?.overall ? 'trial' : 'test';
+  const over = (n) => (n < of ? `, over the ${int(n)} of ${int(of)} ${u}s with itemized usage logs` : '');
+  const cell = (n, f, t) => (n > 0 ? { v: f(), tip: `${t}${over(n)}` } : null);
+  const secN = use.sec_n ?? use.n;
+  return [
+    cell(use.n, () => tokens(use.input / use.n), USE_COLS[0].t),
+    cell(use.n, () => tokens(use.output / use.n), USE_COLS[1].t),
+    cell(use.cost_n, () => `$${(use.cost / use.cost_n).toFixed(2)}`, USE_COLS[2].t),
+    cell(secN, () => `${(use.sec / secN / 60).toFixed(1)} min`, USE_COLS[3].t),
+  ];
+}
+/** The note under a board with usage columns: what the starred cost is, and in Overall what a trial is. */
+const useNote = (set) => `<p class="lbh-note">*Estimated at public API list prices, not billed cost.${set?.overall ? ' Overall: per trial, with the core trials of all three settings pooled.' : ''}</p>`;
+/** A model opened under its row, in one setting: its share and count (solved / tested / total), its usage per trial
+ *  (useVals on `use`, exam.json views[setting].usage[run]: the board's columns, which leave the row on narrow screens),
+ *  then its suites one by one. */
 function lbDetail(ex, r, sc, set, href = true, more = '', use = null) {
   const q = pctOf(sc.v);
-  const here = !!(use?.n && use.n === sc.v?.[1]);
-  let stats = '';
-  if (here) {
-    const cost = use.cost_n ? use.cost / use.cost_n : null;
-    stats = `<span class="x" title="Mean input tokens per trial, cached input included"><b>${tokens(use.input / use.n)}</b>Input / trial</span>
-        <span class="x" title="Mean output tokens per trial, reasoning included"><b>${tokens(use.output / use.n)}</b>Output / trial</span>
-        ${cost != null ? `<span class="x" title="Estimated at public API list prices${use.cost_n < use.n ? `, over the ${int(use.cost_n)} of ${int(use.n)} tests with itemized usage logs` : ''}"><b>$${cost.toFixed(2)}</b>Est. cost / trial</span>` : ''}
-        <span class="x"><b>${(use.sec / use.n / 60).toFixed(1)} min</b>Time / trial</span>`;
-  } else {
-    const usd = r.est_n ? r.est_usd / r.est_n : null;
-    const min = r.agent_n ? r.agent_s / r.agent_n / 60 : 0;
-    stats = `${usd != null ? `<span class="x" title="Model use per test at list price"><b>$${usd.toFixed(usd < 1 ? 2 : 1)}</b>Per test</span>` : ''}
-        ${r.agent_n ? `<span class="x"><b>${Math.round(min)} min</b>Per attempt</span>` : ''}`;
-  }
+  const stats = useVals(use, sc.v, set).map((c, i) => (c ? `<span class="x" title="${esc(c.tip)}"><b>${c.v}</b>${USE_COLS[i].h.replace('*', '')}</span>` : '')).join('');
   return `<div class="lbh-detail in"><div class="lbh-dh">${makerMark(r.model)}<div class="lbh-nl"><b>${esc(r.model)}</b><span class="lbh-set">${esc([r.harness, r.effort].filter(Boolean).join(' · '))}</span></div>
       <div class="lbh-pair"><span class="s"><b>${q != null ? pct1(q) : '–'}%</b>${esc(set.label)}</span>
         <span class="s" title="${sc.v?.[1] ? esc(solvedWords(sc.v, sc.total)) : ''}"><b>${solvedOf(sc.v, sc.total)}</b>Solved / tested / total</span>
@@ -532,7 +548,7 @@ function lbDetail(ex, r, sc, set, href = true, more = '', use = null) {
     ${suiteBars(ex, sc.suites || {}, set, sc.totals || {})}</div>`;
 }
 /** The scale over the rows, and the setting's fixed denominator at its end: every agent is counted on all these tests. */
-const lbAxis = (tests, set) => { const u = set?.overall ? 'task' : 'test'; return `<div class="lbh-axis lb1"><span></span><span class="lbh-ticks" aria-hidden="true">${[0, 25, 50, 75, 100].map((v) => `<i style="left:${v}%">${v}%</i>`).join('')}</span><span class="lbh-n">${int(tests)} ${u}${tests === 1 ? '' : 's'}</span></div>`; };
+const lbAxis = (tests, set, cols = false) => { const u = set?.overall ? 'task' : 'test'; return `<div class="lbh-axis lb1${cols ? ' u' : ''}"><span></span><span class="lbh-ticks" aria-hidden="true">${[0, 25, 50, 75, 100].map((v) => `<i style="left:${v}%">${v}%</i>`).join('')}</span><span class="lbh-n">${int(tests)} ${u}${tests === 1 ? '' : 's'}</span>${cols ? USE_COLS.map((c) => `<span class="lbh-uh" title="${esc(c.t)}">${c.h}</span>`).join('') : ''}</div>`; };
 
 /** Usage of some runs in one setting, from tasks.json usage[run][mode key] = [input, output, cost or null, seconds]
  *  (scripts/import_external_run.py): per run {n, input, output, sec, cost, cost_n} over the setting's tests it has usage
@@ -661,7 +677,7 @@ function lbBoard(ex, tasks, onDraw) {
     main.sort((a, b) => key(scores[b.id]) - key(scores[a.id]) || a.model.localeCompare(b.model));
     const use = ex.leaderboard?.shared?.views?.[set.id]?.usage || {};
     const full3 = (sc) => ({ ...sc, total: g.tests, totals: g.totals });
-    const row = (r, sc, rank, part, best, o = {}) => lbRow(r, sc.v, rank, best, set, { part, open: state.open === r.id, named: named(r), total: g.tests, ...o }) + (state.open === r.id ? lbDetail(ex, r, full3(sc), set, false, '', use[r.id]) : '');
+    const row = (r, sc, rank, part, best, o = {}) => lbRow(r, sc.v, rank, best, set, { part, open: state.open === r.id, named: named(r), total: g.tests, use: use[r.id] || null, ...o }) + (state.open === r.id ? lbDetail(ex, r, full3(sc), set, false, '', use[r.id]) : '');
     shownIds = [...pool, ...view.extra].map((r) => r.id);
     if (state.open && !shownIds.includes(state.open)) state.open = null;   // a run not on this board (an old link) opens nothing
     let html = '';
@@ -678,7 +694,7 @@ function lbBoard(ex, tasks, onDraw) {
       // two groups (owner, 2026-11-19): Ready, the models whose results cover the current core set, ranked; then Updating,
       // the models whose runs on it go on, listed by share with their own counts
       const ready = main.filter((r) => !updatingIn(r.id, g.totals)), upd = main.filter((r) => updatingIn(r.id, g.totals));
-      html = lbAxis(g.tests, set) + (upd.length ? '<div class="lbh-sec"><b>Ready</b><span>Results on the whole core set</span></div>' : '')
+      html = lbAxis(g.tests, set, true) + (upd.length ? '<div class="lbh-sec"><b>Ready</b><span>Results on the whole core set</span></div>' : '')
         + ready.map((r, i) => { const k = key(scores[r.id]); if (k !== prev) { rank = i + 1; prev = k; } return row(r, scores[r.id], rank, false, best); }).join('');
       if (upd.length) html += `<div class="lbh-sec upd"><b>Updating</b></div>`
         + upd.map((r) => row(r, scores[r.id], 0, false, best, { norank: true })).join('');
@@ -690,6 +706,7 @@ function lbBoard(ex, tasks, onDraw) {
         html += `<div class="db-group"><button type="button" class="btn small" data-small>${open ? 'Hide' : 'Show'} ${partial.length} smaller run${partial.length === 1 ? '' : 's'}, under ${minSuites} suites, not ranked</button></div>`;
         if (open) html += partial.map((r) => row(r, pscores[r.id], 0, true, best)).join('');
       }
+      html += useNote(set);
     }
     board.innerHTML = html;
     $('[data-small]', board)?.addEventListener('click', () => { state.small = !state.small; if (!state.small && partial.some((r) => r.id === state.open)) state.open = null; draw(); });
@@ -2250,7 +2267,7 @@ function homeBoard(el, ex) {
   if (!el || !sh?.runs?.length || !sh.views) { if (el) el.innerHTML = '<div class="empty-state">No ranked runs yet.</div>'; return; }
   el.innerHTML = `<div class="lbh-top"><div class="seg lb-set" id="lbh-set"></div></div>
     <p class="lb-desc" id="lbh-desc"></p>
-    <div class="lbh-chart"><div class="lbh-ax"></div><div class="lbh-rows"></div></div>
+    <div class="lbh-chart"><div class="lbh-ax"></div><div class="lbh-rows"></div><div class="lbh-fn"></div></div>
     <p class="lbh-hint">Click a model to see its suites one by one.</p>
     <div class="lbh-detail" hidden></div>`;
   const list = $('.lbh-rows', el), det = $('.lbh-detail', el);
@@ -2265,10 +2282,11 @@ function homeBoard(el, ex) {
     const named = (id) => order.filter((x) => runs[x]?.model === runs[id]?.model).length > 1;
     const best = Math.max(0, P(order[0]));
     let rank = 0, prev = null;
-    list.innerHTML = order.map((id, i) => { if (P(id) !== prev) { rank = i + 1; prev = P(id); } return lbRow(runs[id] || { id, model: id }, vw.scores?.[id], rank, best, set, { named: named(id), total: vw.tests }); }).join('');
+    list.innerHTML = order.map((id, i) => { if (P(id) !== prev) { rank = i + 1; prev = P(id); } return lbRow(runs[id] || { id, model: id }, vw.scores?.[id], rank, best, set, { named: named(id), total: vw.tests, use: vw.usage?.[id] || null }); }).join('');
     det.hidden = true;
     el.classList.remove('picked');
-    $('.lbh-ax', el).innerHTML = lbAxis(vw.tests || 0, set);
+    $('.lbh-ax', el).innerHTML = lbAxis(vw.tests || 0, set, true);
+    $('.lbh-fn', el).innerHTML = useNote(set);
     $('#lbh-desc', el).textContent = lbDesc(set.id, vw.tests || 0);
     const qs = set.id === LB_SETTINGS[0].id ? '' : `mode=${set.id}`;
     if (note) note.innerHTML = `<a href="${exam('leaderboard/')}${qs ? `?${qs}` : ''}">Full leaderboard, per suite →</a>`;
