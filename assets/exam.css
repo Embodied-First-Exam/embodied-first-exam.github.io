@@ -2022,9 +2022,7 @@ button.rw-tr:hover { background: var(--bg-2); }
 .lbh-row.lb1 { grid-template-columns: 22px 26px minmax(150px, 210px) minmax(0, 1fr) 136px; }
 .lbh-axis.lb1 { grid-template-columns: calc(22px + 26px + 20px + clamp(150px, 20vw, 210px) + 6px) minmax(0, 1fr) 146px; }
 @media (max-width: 760px) { .lbh-row.lb1 { grid-template-columns: 20px 24px minmax(0, 1fr) auto; } }
-/* the effort beside the lens lists when the choice has one only */
-.lb-effort-one { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); font-size: 13.5px; color: var(--ink-2); }
-.lb-effort-one[hidden] { display: none; }
+
 
 /* By model / By harness: the rows side by side (app.js cmpTable) */
 .cmp { display: grid; gap: 10px; }

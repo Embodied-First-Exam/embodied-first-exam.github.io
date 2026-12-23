@@ -257,13 +257,14 @@ const ranked = (ex) => ex.suites.filter((s) => !s.example);
 // The boards' lenses (leaderboard page; the home page shows All), one switch. All: each model's default run
 // (leaderboard.shared.runs) and, for each harness none of them uses, one representative run (lensView). By model: the
 // runs of one model at one reasoning effort, one row per harness (the effort is the model's, owner 2026-12-22); By
-// harness: every run of one harness, one row per model and effort. Beside the switch, By model has two lists (model,
-// effort), By harness one (harness). Each run is shown only in the
+// harness: every run of one harness, one row per model and effort. Beside the switch one list: By model, a model and
+// effort together ("GPT-6.1 Sol · high"); By harness, a harness. Each run is shown only in the
 // settings it has a score for (runIn).
 const LENSES = [{ id: 'all', label: 'All' }, { id: 'model', label: 'By model' }, { id: 'harness', label: 'By harness' }];
 const lensOf = (v) => (LENSES.some((l) => l.id === v) ? v : LENSES[0].id);
 const effortOf = (r) => r.effort || '';
-const effortLabel = (e) => (e ? e[0].toUpperCase() + e.slice(1) : '–');
+// a model and its effort as one option of the By model list (owner, 2026-12-22: one list, not two)
+const comboOf = (model, effort) => [model, effort].filter(Boolean).join(' · ');
 /** Whether a run is shown in a setting. A model's default run (leaderboard.shared.runs) is shown in every setting as
  *  before; any other run (leaderboard.shared.alt_runs) only in the Core settings whose view has its score, so a run
  *  without every mode a task has is never in Overall, and the All views show the default runs. */
@@ -311,7 +312,9 @@ function lensView(cand, score, lens, sel = {}, full = () => true, pub = cand) {
   const most = (e) => of.filter((r) => effortOf(r) === e).length;
   const effort = efforts.includes(sel.effort) ? sel.effort : [...efforts].sort((a, b) => most(b) - most(a))[0] ?? '';
   const rows = of.filter((r) => effortOf(r) === effort);
-  return { runs: rows.filter(ok), extra: rows.filter((r) => !ok(r)), choices, efforts, pick: { value, effort } };
+  // the list's options: one per model and effort ("GPT-6.1 Sol · high"), this setting's first, best first
+  const combos = [...new Map([...ranked, ...pub].map((r) => [comboOf(r.model, effortOf(r)), { model: r.model, effort: effortOf(r) }])).values()];
+  return { runs: rows.filter(ok), extra: rows.filter((r) => !ok(r)), choices: combos.map((c) => comboOf(c.model, c.effort)), combos, efforts, pick: { value, effort } };
 }
 /** The lens and its picks in an address (?lens=, then ?model= and ?effort=, or ?harness=; All, the default, needs none). */
 function writeLens(u, lens, pick = {}) {
@@ -323,23 +326,14 @@ function writeLens(u, lens, pick = {}) {
   }
   return u;
 }
-/** The lists beside the lens switch, hidden in All: the models or harnesses on offer, and the efforts of the one shown
- *  (a list only when it has more than one; else the effort as plain text). */
-function fillPick(sel, effortEl, oneEl, lens, view) {
+/** The list beside the lens switch, hidden in All: By model, one option per model and effort ("GPT-6.1 Sol · high");
+ *  By harness, one per harness. */
+function fillPick(sel, lens, view) {
   if (!sel) return;
-  const all = lens === 'all';
-  sel.hidden = all;
-  sel.setAttribute('aria-label', lens === 'harness' ? 'Harness' : 'Model');
-  sel.innerHTML = view.choices.map((c) => `<option value="${esc(c)}"${c === view.pick.value ? ' selected' : ''}>${esc(c)}</option>`).join('');
-  const many = lens === 'model' && view.efforts.length > 1;
-  if (effortEl) {
-    effortEl.hidden = !many;
-    effortEl.innerHTML = many ? view.efforts.map((e) => `<option value="${esc(e)}"${e === view.pick.effort ? ' selected' : ''}>${esc(effortLabel(e))}</option>`).join('') : '';
-  }
-  if (oneEl) {
-    oneEl.hidden = lens !== 'model' || many || !view.efforts.length;
-    oneEl.textContent = effortLabel(view.pick.effort || '');
-  }
+  sel.hidden = lens === 'all';
+  sel.setAttribute('aria-label', lens === 'harness' ? 'Harness' : 'Model and reasoning effort');
+  const on = lens === 'model' ? comboOf(view.pick.value, view.pick.effort) : view.pick.value;
+  sel.innerHTML = view.choices.map((c) => `<option value="${esc(c)}"${c === on ? ' selected' : ''}>${esc(c)}</option>`).join('');
 }
 
 function mixColor(color, share) {
@@ -623,13 +617,13 @@ function lbBoard(ex, tasks, onDraw) {
   const lb = ex.leaderboard || {};
   const minSuites = lb.min_suites || 10;
   const board = $('#lb-board');
-  const pickEl = $('#lb-harness'), effortEl = $('#lb-effort'), oneEl = $('#lb-effort-one');   // the lens's lists
+  const pickEl = $('#lb-harness');   // the lens's list: a model and effort (By model) or a harness (By harness)
   // all the core tests of the chosen setting, a missing result counted as failed (owners, 2026-10-19)
   const lens0 = lensOf(Q.get('lens'));
   const state = { scope: Q.get('set') === 'all' || Q.get('mode') === 'all' ? 'all' : 'core', set: lbSetting(Q.get('mode')).id,
     kind: 'agent', open: Q.get('open'), small: false, lens: lens0,
     model: lens0 === 'model' ? Q.get('model') || '' : '', harness: lens0 === 'harness' ? Q.get('harness') || '' : '', effort: lens0 === 'model' ? Q.get('effort') || '' : '', jump: true };
-  let pick = {}, shownIds = [];
+  let pick = {}, shownIds = [], combos = [];
   function draw() {
     const set = pageSetting('core', state.set);
     const poolAll = ex.runs.filter((r) => (r.kind || 'agent') === state.kind);
@@ -656,7 +650,8 @@ function lbBoard(ex, tasks, onDraw) {
     // the picks kept are the ones shown: one not in this setting gives way to the default
     if (state.lens !== 'all') state[state.lens] = pick.value;
     if (state.lens === 'model') state.effort = pick.effort;
-    fillPick(pickEl, effortEl, oneEl, state.lens, view);
+    fillPick(pickEl, state.lens, view);
+    combos = view.combos || [];
     const pool = view.runs;
     const named = (r) => pool.filter((x) => x.model === r.model).length > 1;
     const main = pool.filter((r) => (r.suites?.length || 0) >= minSuites);
@@ -736,8 +731,11 @@ function lbBoard(ex, tasks, onDraw) {
     state.lens = id; state.small = false; state.jump = true; sync();
   }, LENSES);
   lensEl?.setAttribute('aria-label', 'Rows');
-  pickEl?.addEventListener('change', (e) => { state[state.lens] = e.target.value; state.jump = true; sync(); });
-  effortEl?.addEventListener('change', (e) => { state.effort = e.target.value; state.jump = true; sync(); });
+  pickEl?.addEventListener('change', (e) => {
+    const c = state.lens === 'model' && combos.find((x) => comboOf(x.model, x.effort) === e.target.value);
+    if (c) { state.model = c.model; state.effort = c.effort; } else state[state.lens] = e.target.value;
+    state.jump = true; sync();
+  });
   // the mode switch above the board and above the suite-by-suite table, kept in step; the task set above the table only
   // (owner, 2026-10-23)
   const scopePresses = ['#lb-suites-scope'].map((q) => $(q)).filter(Boolean).map((el) => {
