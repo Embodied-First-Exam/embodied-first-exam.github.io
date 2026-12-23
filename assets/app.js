@@ -525,10 +525,7 @@ function useVals(use, v, set) {
   const over = (n) => (n < of ? `, over the ${int(n)} of ${int(of)} ${u}s with itemized usage logs` : '');
   const cell = (n, f, t) => (n > 0 ? { v: f(), tip: `${t}${over(n)}` } : null);
   const secN = use.sec_n ?? use.n;
-  // Overall tokens only on (nearly) the trials its cost and time cover, at least 90% of them; else a dash that says why
-  const few = set?.overall && use.n > 0 && use.n < 0.9 * of;
-  const tok = (k, i) => (few ? { v: '—', tip: `${USE_COLS[i].t}: itemized token counts cover ${int(use.n)} of ${int(of)} trials, too few for an Overall mean`, none: true }
-    : cell(use.n, () => tokens(use[k] / use.n), USE_COLS[i].t));
+  const tok = (k, i) => cell(use.n, () => tokens(use[k] / use.n), USE_COLS[i].t);
   return [
     tok('input', 0),
     tok('output', 1),
@@ -585,8 +582,16 @@ function usageOf(runs, tasks, set) {
 function cmpTable(ex, tasks, g, set, lens, view, open) {
   const all = [...view.runs, ...view.extra];
   const { use, cells } = usageOf(all, tasks, set);
-  const done = (r) => use[r.id].n > 0 && use[r.id].n === g.scores[r.id]?.v?.[1];
-  const pairOn = all.map((r) => view.runs.includes(r) && done(r) && use[r.id].cost_n > 0);
+  // each row's usage as on the main board (useVals on exam.json views[setting].usage: tokens, cost and time each over
+  // the trials that have them, a tip when that is part of the trials, a dash when none; Overall too)
+  const vuse = ex.leaderboard?.shared?.views?.[set.id]?.usage || {};
+  const uv = Object.fromEntries(all.map((r) => [r.id, useVals(vuse[r.id] || null, g.scores[r.id]?.v, set)]));
+  // By model: one model's harnesses (Codex and Robo-Pi) compared on cost on the same tests: the ranked rows with usage on
+  // every test they were scored on, over the tests where each of them has a cost, when there are two or more such rows.
+  // By harness: each row's own mean, as on the main board
+  const done = (r) => use[r.id].n > 0 && use[r.id].n === g.scores[r.id]?.v?.[1] && use[r.id].sec_n === use[r.id].n;
+  let pairOn = all.map((r) => lens === 'model' && view.runs.includes(r) && done(r) && use[r.id].cost_n > 0);
+  if (pairOn.filter(Boolean).length < 2) pairOn = pairOn.map(() => false);
   const pc = {}; let paired = 0;
   if (pairOn.some(Boolean)) {
     for (const row of cells) {
@@ -596,14 +601,8 @@ function cmpTable(ex, tasks, g, set, lens, view, open) {
     }
   }
   const tested = Math.max(0, ...view.runs.map((r) => g.scores[r.id]?.v?.[1] || 0));
-  const cost = (r) => (pc[r.id] != null && paired ? pc[r.id] / paired : done(r) && use[r.id].cost_n ? use[r.id].cost / use[r.id].cost_n : null);
-  const mean = (k, f, n = 'n') => (r) => (done(r) && use[r.id][n] ? f(use[r.id][k] / use[r.id][n]) : null);
-  const metrics = [
-    { h: 'Input / trial', t: 'Mean input tokens per trial, cached input included', f: mean('input', tokens) },
-    { h: 'Output / trial', t: 'Mean output tokens per trial, reasoning included', f: mean('output', tokens) },
-    { h: 'Est. cost / trial*', t: 'Estimated at public API list prices, not billed cost', f: (r) => { const c = cost(r); return c != null ? `$${c.toFixed(2)}` : null; } },
-    { h: 'Time / trial', f: mean('sec', (s) => `${(s / 60).toFixed(1)} min`, 'sec_n') },
-  ].filter((m) => all.some((r) => m.f(r) != null));
+  const cost = (r) => (pc[r.id] != null && paired ? { v: `$${(pc[r.id] / paired).toFixed(2)}`, tip: `${USE_COLS[2].t}, on the ${int(paired)} tasks compared` } : uv[r.id][2]);
+  const metrics = USE_COLS.map((c, i) => ({ h: c.h, t: c.t, f: i === 2 ? cost : (r) => uv[r.id][i] }));
   const noun = lens === 'model' ? 'harness' : 'model';
   const cap = `<div class="cmp-cap">${lens === 'model' ? makerMark(view.pick.value) : ''}<b>${esc([view.pick.value, view.pick.effort].filter(Boolean).join(' · '))}</b>
     <span>${esc(set.label)} · Core · ${int(g.tests)} ${set.overall ? 'task' : 'test'}${g.tests === 1 ? '' : 's'} · ${int(Object.keys(g.totals).length)} suites</span></div>`;
@@ -611,12 +610,14 @@ function cmpTable(ex, tasks, g, set, lens, view, open) {
   const row = (r, unranked) => {
     const sc = g.scores[r.id] || { v: [0, 0, 0], suites: {} }, q = pctOf(sc.v), on = open === r.id;
     const name = lens === 'model' ? esc(r.harness || r.model) : `${makerMark(r.model)}<b>${esc([r.model, r.effort].filter(Boolean).join(' · '))}</b>`;
-    const vals = metrics.map((m) => m.f(r));
-    const more = metrics.map((m, i) => `<span><b>${vals[i] ?? '–'}</b>${m.h.replace('*', '')}</span>`).join('');
+    const cs = metrics.map((m) => m.f(r));
+    const vals = cs.map((c) => (c && !c.none ? c.v : null));
+    const tip = (c) => (c?.tip ? ` title="${esc(c.tip)}"` : '');
+    const more = metrics.map((m, i) => `<span${tip(cs[i])}><b>${vals[i] ?? '—'}</b>${m.h.replace('*', '')}</span>`).join('');
     return `<button type="button" class="cmp-row${ALT_RUNS.has(r.id) ? ' alt' : ''}${on ? ' on' : ''}${unranked ? ' part' : ''}" data-id="${esc(r.id)}" aria-expanded="${on}"
         aria-label="${esc(lens === 'model' ? r.harness : [r.model, r.effort].filter(Boolean).join(' · '))}: ${sc.v?.[1] ? `${q.toFixed(2)}%, ${solvedWords(sc.v, g.tests)}` : 'not sat'}${metrics.map((m, i) => (vals[i] != null ? `, ${m.h.replace('*', '')} ${vals[i]}` : '')).join('')}">
       <span class="cmp-nm">${lens === 'model' ? `<b>${name}</b>` : name}</span><span class="cmp-sr">${q != null ? `${q.toFixed(2)}%` : '–'}</span>
-      <span class="cmp-n">${sc.v?.[1] ? `${int(sc.v[0])} / ${int(sc.v[1])}${rowTotal(sc.v, g.tests) ? `<small class="tot"> / ${int(g.tests)}</small>` : ''}` : '–'}</span>${vals.map((v) => `<span class="cmp-m">${v ?? '–'}</span>`).join('')}</button>`
+      <span class="cmp-n">${sc.v?.[1] ? `${int(sc.v[0])} / ${int(sc.v[1])}${rowTotal(sc.v, g.tests) ? `<small class="tot"> / ${int(g.tests)}</small>` : ''}` : '–'}</span>${cs.map((c, i) => `<span class="cmp-m"${tip(c)}>${vals[i] ?? '—'}</span>`).join('')}</button>`
       + (on && metrics.length ? `<div class="cmp-more">${more}</div>` : '');
   };
   // the open row's suites, under the table and its note (the note stays next to the cost column)
@@ -624,9 +625,11 @@ function cmpTable(ex, tasks, g, set, lens, view, open) {
   const detail = (r) => { const sc = g.scores[r.id] || { v: [0, 0, 0], suites: {} };
     return `<div class="cmp-detail"><p class="cmp-full" title="${esc(solvedWords(sc.v, g.tests))}"><span class="cmp-who">${lens === 'model' ? esc(r.harness || r.model) : esc([r.model, r.effort].filter(Boolean).join(' · '))}</span> <b>${solvedOf(sc.v, g.tests)}</b> solved / tested / total</p>${suiteBars(ex, sc.suites || {}, set, g.totals)}</div>`; };
   const k = all.filter((r, i) => pairOn[i]).length;
-  const note = metrics.some((m) => m.h.endsWith('*')) && paired ? `<p class="cmp-note">*${paired < tested
-    ? `Estimated cost uses the ${int(paired)} tasks with itemized usage logs${k > 1 ? ` for ${k === 2 ? 'both' : `all ${k}`} ${noun === 'harness' ? 'harnesses' : 'models'}` : ''}. Success, tokens and time cover all ${int(tested)} tasks.`
-    : `Estimated cost uses all ${int(tested)} tasks, each with itemized usage logs.`}</p>` : '';
+  const full = view.runs.every((r) => done(r));
+  const note = `<p class="cmp-note">*${paired && paired < tested
+    ? `Estimated cost uses the ${int(paired)} tasks with itemized usage logs for ${k === 2 ? 'both' : `all ${k}`} ${noun === 'harness' ? 'harnesses' : 'models'}${k < view.runs.length ? ' with usage on every task' : ''}.${full ? ` Success, tokens and time cover all ${int(tested)} tasks.` : ' Estimated at public API list prices, not billed cost.'}`
+    : paired && full ? `Estimated cost uses all ${int(tested)} tasks, each with itemized usage logs.`
+      : `Estimated at public API list prices, not billed cost.${set.overall ? ' Overall: per trial, with the core trials of all three settings pooled.' : ''}`}</p>`;
   const extra = view.extra.length ? `<div class="cmp-sec"><b>Not ranked</b><span>Results on part of the core set: solved / tested / total</span></div>${view.extra.map((r) => row(r, true)).join('')}` : '';
   return `<div class="cmp" style="--m:${metrics.length}">${cap}<div class="cmp-grid">${head}${view.runs.map((r) => row(r, false)).join('')}${extra}</div>${note}${openRun ? detail(openRun) : ''}</div>`;
 }
