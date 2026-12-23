@@ -494,7 +494,7 @@ function lbRow(r, v, rank, best, set, { part = false, open = false, still = fals
   // `use` given (null too): the usage columns, one cell each (useVals), an em dash where the run has none
   const uv = use === undefined ? [] : useVals(use, v, set);
   const cells = uv.map((c) => `<span class="lbh-u"${c?.tip ? ` title="${esc(c.tip)}"` : ''}>${c ? c.v : '—'}</span>`).join('');
-  const said = uv.map((c, i) => (c ? `, ${USE_COLS[i].h.replace('*', '')} ${c.v}` : '')).join('');
+  const said = uv.map((c, i) => (c && !c.none ? `, ${USE_COLS[i].h.replace('*', '')} ${c.v}` : '')).join('');
   const k = Math.round(38 + 62 * (q ?? 0) / Math.max(best || 0, 1));
   const tag = still ? 'div' : 'button';
   return `<${still ? 'div' : 'button type="button"'} class="lbh-row lb1${use === undefined ? '' : ' u'}${part ? ' part' : ''}${open ? ' on' : ''}${still ? ' still' : ''}" data-id="${esc(r.id)}" style="--i:${Math.min(rank || 12, 12)}"${still ? '' : ` aria-expanded="${open}"`}
@@ -525,9 +525,13 @@ function useVals(use, v, set) {
   const over = (n) => (n < of ? `, over the ${int(n)} of ${int(of)} ${u}s with itemized usage logs` : '');
   const cell = (n, f, t) => (n > 0 ? { v: f(), tip: `${t}${over(n)}` } : null);
   const secN = use.sec_n ?? use.n;
+  // Overall tokens only on (nearly) the trials its cost and time cover, at least 90% of them; else a dash that says why
+  const few = set?.overall && use.n > 0 && use.n < 0.9 * of;
+  const tok = (k, i) => (few ? { v: '—', tip: `${USE_COLS[i].t}: itemized token counts cover ${int(use.n)} of ${int(of)} trials, too few for an Overall mean`, none: true }
+    : cell(use.n, () => tokens(use[k] / use.n), USE_COLS[i].t));
   return [
-    cell(use.n, () => tokens(use.input / use.n), USE_COLS[0].t),
-    cell(use.n, () => tokens(use.output / use.n), USE_COLS[1].t),
+    tok('input', 0),
+    tok('output', 1),
     cell(use.cost_n, () => `$${(use.cost / use.cost_n).toFixed(2)}`, USE_COLS[2].t),
     cell(secN, () => `${(use.sec / secN / 60).toFixed(1)} min`, USE_COLS[3].t),
   ];
@@ -539,7 +543,7 @@ const useNote = (set) => `<p class="lbh-note">*Estimated at public API list pric
  *  then its suites one by one. */
 function lbDetail(ex, r, sc, set, href = true, more = '', use = null) {
   const q = pctOf(sc.v);
-  const stats = useVals(use, sc.v, set).map((c, i) => (c ? `<span class="x" title="${esc(c.tip)}"><b>${c.v}</b>${USE_COLS[i].h.replace('*', '')}</span>` : '')).join('');
+  const stats = useVals(use, sc.v, set).map((c, i) => (c && !c.none ? `<span class="x" title="${esc(c.tip)}"><b>${c.v}</b>${USE_COLS[i].h.replace('*', '')}</span>` : '')).join('');
   return `<div class="lbh-detail in"><div class="lbh-dh">${makerMark(r.model)}<div class="lbh-nl"><b>${esc(r.model)}</b><span class="lbh-set">${esc([r.harness, r.effort].filter(Boolean).join(' · '))}</span></div>
       <div class="lbh-pair"><span class="s"><b>${q != null ? pct1(q) : '–'}%</b>${esc(set.label)}</span>
         <span class="s" title="${sc.v?.[1] ? esc(solvedWords(sc.v, sc.total)) : ''}"><b>${solvedOf(sc.v, sc.total)}</b>Solved / tested / total</span>
@@ -551,10 +555,10 @@ function lbDetail(ex, r, sc, set, href = true, more = '', use = null) {
 const lbAxis = (tests, set, cols = false) => { const u = set?.overall ? 'task' : 'test'; return `<div class="lbh-axis lb1${cols ? ' u' : ''}"><span></span><span class="lbh-ticks" aria-hidden="true">${[0, 25, 50, 75, 100].map((v) => `<i style="left:${v}%">${v}%</i>`).join('')}</span><span class="lbh-n">${int(tests)} ${u}${tests === 1 ? '' : 's'}</span>${cols ? USE_COLS.map((c) => `<span class="lbh-uh" title="${esc(c.t)}">${c.h}</span>`).join('') : ''}</div>`; };
 
 /** Usage of some runs in one setting, from tasks.json usage[run][mode key] = [input, output, cost or null, seconds]
- *  (scripts/import_external_run.py): per run {n, input, output, sec, cost, cost_n} over the setting's tests it has usage
- *  for, and `cells`, one array per test (the runs' usage on it, in order). None in Overall, which joins modes. */
+ *  (scripts/import_external_run.py; a value the trial has none of is null): per run {n, input, output, sec, sec_n, cost,
+ *  cost_n} over the setting's tests it has each for (tokens n, time sec_n, cost cost_n), and `cells`, one array per test (the runs' usage on it, in order). None in Overall, which joins modes. */
 function usageOf(runs, tasks, set) {
-  const use = Object.fromEntries(runs.map((r) => [r.id, { n: 0, input: 0, output: 0, sec: 0, cost: 0, cost_n: 0 }]));
+  const use = Object.fromEntries(runs.map((r) => [r.id, { n: 0, input: 0, output: 0, sec: 0, sec_n: 0, cost: 0, cost_n: 0 }]));
   const cells = [];
   if (set.overall || !set.key) return { use, cells };
   for (const t of tasks) {
@@ -563,7 +567,8 @@ function usageOf(runs, tasks, set) {
     row.forEach((u, i) => {
       if (!u) return;
       const o = use[runs[i].id];
-      o.n += 1; o.input += u[0]; o.output += u[1]; o.sec += u[3];
+      if (u[0] != null && u[1] != null) { o.n += 1; o.input += u[0]; o.output += u[1]; }
+      if (u[3] != null) { o.sec += u[3]; o.sec_n += 1; }
       if (u[2] != null) { o.cost += u[2]; o.cost_n += 1; }
     });
     cells.push(row);
@@ -592,12 +597,12 @@ function cmpTable(ex, tasks, g, set, lens, view, open) {
   }
   const tested = Math.max(0, ...view.runs.map((r) => g.scores[r.id]?.v?.[1] || 0));
   const cost = (r) => (pc[r.id] != null && paired ? pc[r.id] / paired : done(r) && use[r.id].cost_n ? use[r.id].cost / use[r.id].cost_n : null);
-  const mean = (k, f) => (r) => (done(r) ? f(use[r.id][k] / use[r.id].n) : null);
+  const mean = (k, f, n = 'n') => (r) => (done(r) && use[r.id][n] ? f(use[r.id][k] / use[r.id][n]) : null);
   const metrics = [
     { h: 'Input / trial', t: 'Mean input tokens per trial, cached input included', f: mean('input', tokens) },
     { h: 'Output / trial', t: 'Mean output tokens per trial, reasoning included', f: mean('output', tokens) },
     { h: 'Est. cost / trial*', t: 'Estimated at public API list prices, not billed cost', f: (r) => { const c = cost(r); return c != null ? `$${c.toFixed(2)}` : null; } },
-    { h: 'Time / trial', f: mean('sec', (s) => `${(s / 60).toFixed(1)} min`) },
+    { h: 'Time / trial', f: mean('sec', (s) => `${(s / 60).toFixed(1)} min`, 'sec_n') },
   ].filter((m) => all.some((r) => m.f(r) != null));
   const noun = lens === 'model' ? 'harness' : 'model';
   const cap = `<div class="cmp-cap">${lens === 'model' ? makerMark(view.pick.value) : ''}<b>${esc([view.pick.value, view.pick.effort].filter(Boolean).join(' · '))}</b>

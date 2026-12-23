@@ -1,0 +1,28 @@
+{
+  "id": "codex-gpt6_3_astra-high",
+  "usage_only": true,
+  "usage_from": "generator",
+  "expect": {
+    "standard": {
+      "tasks": 481,
+      "solved": 346,
+      "input_tokens_n": 465,
+      "cost_n": 465,
+      "agent_seconds_n": 465
+    },
+    "privileged": {
+      "tasks": 416,
+      "solved": 407,
+      "input_tokens_n": 409,
+      "cost_n": 409,
+      "agent_seconds_n": 409
+    },
+    "realtime": {
+      "tasks": 54,
+      "solved": 33,
+      "input_tokens_n": 51,
+      "cost_n": 51,
+      "agent_seconds_n": 51
+    }
+  }
+}

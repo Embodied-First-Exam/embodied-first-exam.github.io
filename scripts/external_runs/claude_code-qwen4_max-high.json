@@ -1,0 +1,28 @@
+{
+  "id": "claude_code-qwen4_max-high",
+  "usage_only": true,
+  "usage_from": "generator",
+  "expect": {
+    "standard": {
+      "tasks": 481,
+      "solved": 39,
+      "input_tokens_n": 481,
+      "cost_n": 481,
+      "agent_seconds_n": 481
+    },
+    "privileged": {
+      "tasks": 416,
+      "solved": 108,
+      "input_tokens_n": 412,
+      "cost_n": 412,
+      "agent_seconds_n": 412
+    },
+    "realtime": {
+      "tasks": 54,
+      "solved": 3,
+      "input_tokens_n": 54,
+      "cost_n": 54,
+      "agent_seconds_n": 54
+    }
+  }
+}

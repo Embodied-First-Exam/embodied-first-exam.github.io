@@ -1,0 +1,28 @@
+{
+  "id": "dsh-deepseek_v4_1_flash-high",
+  "usage_only": true,
+  "usage_from": "generator",
+  "expect": {
+    "standard": {
+      "tasks": 481,
+      "solved": 17,
+      "input_tokens_n": 481,
+      "cost_n": 481,
+      "agent_seconds_n": 481
+    },
+    "privileged": {
+      "tasks": 416,
+      "solved": 73,
+      "input_tokens_n": 411,
+      "cost_n": 411,
+      "agent_seconds_n": 416
+    },
+    "realtime": {
+      "tasks": 54,
+      "solved": 1,
+      "input_tokens_n": 54,
+      "cost_n": 54,
+      "agent_seconds_n": 54
+    }
+  }
+}

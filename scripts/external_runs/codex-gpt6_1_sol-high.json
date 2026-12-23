@@ -11,6 +11,20 @@
       "estimated_cost_usd": "1884.3270378",
       "cost_n": 480,
       "agent_seconds": 1984629
+    },
+    "privileged": {
+      "tasks": 416,
+      "solved": 309,
+      "input_tokens_n": 411,
+      "cost_n": 411,
+      "agent_seconds_n": 416
+    },
+    "realtime": {
+      "tasks": 54,
+      "solved": 13,
+      "input_tokens_n": 54,
+      "cost_n": 54,
+      "agent_seconds_n": 54
     }
   }
 }

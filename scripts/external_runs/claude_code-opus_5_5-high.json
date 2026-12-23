@@ -1,0 +1,28 @@
+{
+  "id": "claude_code-opus_5_5-high",
+  "usage_only": true,
+  "usage_from": "generator",
+  "expect": {
+    "standard": {
+      "tasks": 481,
+      "solved": 130,
+      "input_tokens_n": 460,
+      "cost_n": 460,
+      "agent_seconds_n": 460
+    },
+    "privileged": {
+      "tasks": 416,
+      "solved": 257,
+      "input_tokens_n": 410,
+      "cost_n": 410,
+      "agent_seconds_n": 415
+    },
+    "realtime": {
+      "tasks": 54,
+      "solved": 4,
+      "input_tokens_n": 54,
+      "cost_n": 54,
+      "agent_seconds_n": 54
+    }
+  }
+}

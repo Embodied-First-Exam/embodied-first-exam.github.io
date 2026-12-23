@@ -1,0 +1,28 @@
+{
+  "id": "claude_code-fable_5_2-high",
+  "usage_only": true,
+  "usage_from": "generator",
+  "expect": {
+    "standard": {
+      "tasks": 481,
+      "solved": 248,
+      "input_tokens_n": 428,
+      "cost_n": 481,
+      "agent_seconds_n": 428
+    },
+    "privileged": {
+      "tasks": 416,
+      "solved": 337,
+      "input_tokens_n": 333,
+      "cost_n": 409,
+      "agent_seconds_n": 338
+    },
+    "realtime": {
+      "tasks": 54,
+      "solved": 22,
+      "input_tokens_n": 42,
+      "cost_n": 54,
+      "agent_seconds_n": 42
+    }
+  }
+}

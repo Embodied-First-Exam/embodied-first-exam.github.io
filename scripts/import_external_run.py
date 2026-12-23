@@ -35,7 +35,7 @@ What the merge writes, the same every time (it replaces what an earlier merge wr
     for each mode imported; views.overall only when the run covers every core mode of every core task (a task counts
     as solved there when all its core modes are); views[<mode>].usage[<id>] = {n, input, output, sec, cost, cost_n}, the
     usage summed over that mode's core tasks (cost over the cost_n tasks that have one); views.overall.usage[<id>] for
-    every run on the Overall board, generator runs too (overall_usage: per trial over all core modes); shown_sets[<id>] (every suite
+    every run on the Overall board (overall_usage: per trial over all core modes, trial-weighted); shown_sets[<id>] (every suite
     current); and the id in alt_runs.
 
 A usage-only table (run.json "usage_only") is for a run the generator already puts on the site: its solved column must
@@ -69,7 +69,7 @@ MODE_KEY = {"standard": "s", "privileged": "p", "realtime": "t"}
 COLS = ["suite", "task_id", "solved", "input_tokens", "cached_input_tokens", "output_tokens", "estimated_cost_usd", "agent_seconds"]
 SUMS = {"estimated_cost_usd": ("est_usd", "est_n"), "agent_seconds": ("agent_s", "agent_n"),
         "input_tokens": ("input_tokens", "tok_n"), "output_tokens": ("output_tokens", "tok_n")}
-NAME_KEYS = ("id", "model", "harness", "effort", "kind", "label", "usage_only", "expect")
+NAME_KEYS = ("id", "model", "harness", "effort", "kind", "label", "usage_only", "usage_from", "expect")
 
 
 def num(d: Decimal):
@@ -133,14 +133,17 @@ USAGE = ("input_tokens", "output_tokens", "estimated_cost_usd", "agent_seconds")
 
 
 def merge_usage(rid: str, tables: dict[str, list[dict]], exam: dict, tasks: list[dict]) -> None:
-    """tasks.json usage[rid] and views[mode].usage[rid] from the tables that have usage columns (replacing earlier ones)."""
+    """tasks.json usage[rid] and views[mode].usage[rid] from the tables that have usage columns (replacing earlier ones).
+    A row's empty cell is a value its trial has none of (never 0): tokens count over the n rows with input and output
+    tokens, time over sec_n, cost over cost_n; `of` is the table's rows (the mode's core tasks)."""
     by = {mode: {(r["suite"], r["task_id"]): r for r in rows} for mode, rows in tables.items()
-          if rows and all(r.get(c) not in (None, "") for r in rows for c in USAGE if c != "estimated_cost_usd")}
+          if rows and any(r.get(c) not in (None, "") for r in rows for c in USAGE)}
     cell = lambda r, c: num(Decimal(r[c])) if r.get(c) not in (None, "") else None
     for t in tasks:
         use = t.get("usage") or {}
         use.pop(rid, None)
-        here = {MODE_KEY[m]: [cell(rows[(t["suite"], t["id"])], c) for c in USAGE] for m, rows in by.items() if (t["suite"], t["id"]) in rows}
+        here = {MODE_KEY[m]: [cell(rows[(t["suite"], t["id"])], c) for c in USAGE] for m, rows in by.items()
+                if (t["suite"], t["id"]) in rows and any(rows[(t["suite"], t["id"])].get(c) not in (None, "") for c in USAGE)}
         if here:
             use[rid] = here
         if use:
@@ -152,46 +155,42 @@ def merge_usage(rid: str, tables: dict[str, list[dict]], exam: dict, tasks: list
         (vw.get("usage") or {}).pop(rid, None)
         if "usage" in vw and not vw["usage"]:
             del vw["usage"]
+    has = lambda r, *cs: all(r.get(c) not in (None, "") for c in cs)
     for mode, rows in by.items():
         rs = list(rows.values())
-        tot = lambda c: num(sum(Decimal(r[c]) for r in rs if r.get(c) not in (None, "")))
-        views[mode].setdefault("usage", {})[rid] = {"n": len(rs), "input": tot("input_tokens"), "output": tot("output_tokens"),
-            "sec": tot("agent_seconds"), "cost": tot("estimated_cost_usd"), "cost_n": sum(r.get("estimated_cost_usd") not in (None, "") for r in rs)}
+        tok = [r for r in rs if has(r, "input_tokens", "output_tokens")]
+        tot = lambda rr, c: num(sum((Decimal(r[c]) for r in rr if has(r, c)), Decimal(0)))
+        views[mode].setdefault("usage", {})[rid] = {"n": len(tok), "input": tot(tok, "input_tokens"), "output": tot(tok, "output_tokens"),
+            "sec": tot(rs, "agent_seconds"), "sec_n": sum(has(r, "agent_seconds") for r in rs),
+            "cost": tot(rs, "estimated_cost_usd"), "cost_n": sum(has(r, "estimated_cost_usd") for r in rs), "of": len(rs)}
 
 
 def overall_usage(exam: dict) -> None:
     """views.overall.usage[<id>] for every run with an Overall score: its usage per trial over the core trials of all
     modes, trial-weighted (sums over trials, never a mean of the modes' means): {n, input, output, sec, sec_n, cost,
-    cost_n, of}. Tokens (n trials) are the per-mode usage summed (views[<mode>].usage), else the run's own token totals
-    (input_tokens, output_tokens, tok_n); cost and time are the run's own totals over its core trials (est_usd and est_n,
-    agent_s and agent_n, written by the generator or by the merge above), or the per-mode sums where those cover more
-    trials. `of` is the run's core trials, its tests summed over the modes (views[<mode>].scores[<id>][1])."""
+    cost_n, of}, each the per-mode usage summed (views[<mode>].usage: tokens over n trials, time over sec_n, cost over
+    cost_n). Where a run has no per-mode usage for cost or time, the run's own totals over its core trials (est_usd and
+    est_n, agent_s and agent_n). `of` is the run's core trials, its tests summed over the modes (views[<mode>].scores)."""
     views = exam["leaderboard"]["shared"]["views"]
     ov = views.get("overall")
     if not ov:
         return
     ov.pop("usage", None)
     runs = {r["id"]: r for r in exam.get("runs") or []}
+    dsum = lambda xs: num(sum((Decimal(str(x)) for x in xs), Decimal(0)))
     out = {}
     for rid in ov.get("scores") or {}:
         modes = [m for m in MODE_KEY if rid in (views.get(m, {}).get("scores") or {})]
         of = sum(views[m]["scores"][rid][1] for m in modes)
         per = [views[m]["usage"][rid] for m in modes if rid in (views[m].get("usage") or {})]
         r = runs.get(rid, {})
-        u = {"n": sum(x["n"] for x in per), "input": num(sum((Decimal(str(x["input"])) for x in per), Decimal(0))),
-             "output": num(sum((Decimal(str(x["output"])) for x in per), Decimal(0)))}
-        if not u["n"] and r.get("tok_n"):
-            u.update(n=r["tok_n"], input=r.get("input_tokens", 0), output=r.get("output_tokens", 0))
-        sec_n = sum(x["n"] for x in per)
-        cost_n = sum(x["cost_n"] for x in per)
-        if (r.get("agent_n") or 0) > sec_n:
+        u = {"n": sum(x["n"] for x in per), "input": dsum(x["input"] for x in per), "output": dsum(x["output"] for x in per),
+             "sec": dsum(x["sec"] for x in per), "sec_n": sum(x.get("sec_n", x["n"]) for x in per),
+             "cost": dsum(x["cost"] for x in per), "cost_n": sum(x["cost_n"] for x in per)}
+        if not u["sec_n"] and r.get("agent_n"):
             u.update(sec=r["agent_s"], sec_n=r["agent_n"])
-        else:
-            u.update(sec=num(sum((Decimal(str(x["sec"])) for x in per), Decimal(0))), sec_n=sec_n)
-        if (r.get("est_n") or 0) > cost_n:
+        if not u["cost_n"] and r.get("est_n"):
             u.update(cost=r["est_usd"], cost_n=r["est_n"])
-        else:
-            u.update(cost=num(sum((Decimal(str(x["cost"])) for x in per), Decimal(0))), cost_n=cost_n)
         if u["n"] or u["sec_n"] or u["cost_n"]:
             out[rid] = {**u, "of": of}
     if out:
