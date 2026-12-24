@@ -802,7 +802,7 @@ function lbSuites(el, ex, runs, scores, set, totals = {}, allTests = 0) {
   // no small effort line under a model's name (owner, 2026-10-19): the harness joins the name only where a model appears twice
   const twice = (r) => runs.filter((x) => x.model === r.model).length > 1;
   const colName = (r) => `${esc(r.model)}${twice(r) && r.harness ? ` · ${esc(r.harness)}` : ''}`;
-  const head = `<div class="sx-row sx-head"><span class="sx-key" title="Success rate, then solved / tested, and / total where fewer tests were run than the suite has"><b>SR</b> % · solved / tested</span>${runs.map((r) => `<span class="sx-col" title="${esc([r.harness, r.effort].filter(Boolean).join(' · '))}"><b>${colName(r)}</b>${!set.all && updatingIn(r.id, totals) ? '<small class="upd-tag">Updating</small>' : ''}</span>`).join('')}</div>`;
+  const head = `<div class="sx-row sx-head"><span class="sx-key" title="Success rate, then solved / tested, and / total where fewer tests were run than the suite has"><span><b>SR</b> % · solved / tested</span></span>${runs.map((r) => `<span class="sx-col" title="${esc([r.harness, r.effort].filter(Boolean).join(' · '))}"><b>${colName(r)}</b>${!set.all && updatingIn(r.id, totals) ? '<small class="upd-tag">Updating</small>' : ''}</span>`).join('')}</div>`;
   const row = (s) => {
     const vals = runs.map((r) => value(r, s));
     const top = Math.max(...vals.filter((v) => v != null).map((v) => Math.round(v)));
@@ -812,17 +812,19 @@ function lbSuites(el, ex, runs, scores, set, totals = {}, allTests = 0) {
       ${runs.map((r, i) => cellOf(r, s.name, scores[r.id]?.suites?.[s.id], vals[i] != null && Math.round(vals[i]) === top && top > 0, !set.all && updatingOn(r.id, s.id), n)).join('')}</div>`;
   };
   // the team's own suites and the others under their headings, as on the Suites page (owner, 2026-10-19)
-  const rows = suiteGroups(suites).map(([title, list]) => `<div class="sx-grp">${title}</div>${list.map(row).join('')}`).join('');
+  const rows = suiteGroups(suites).map(([title, list]) => `<div class="sx-grp"><span>${title}</span></div>${list.map(row).join('')}`).join('');
   // all suites together: the same cell over every test of the setting (the board's number in the core set)
   const total = allTests ? `<div class="sx-rule" aria-hidden="true"></div><div class="sx-row sx-total"><span class="sd-name"><span class="code-mark sx-sum" aria-hidden="true">Σ</span><span>All suites<small class="sd-n">${nU(allTests)}</small></span></span>
       ${runs.map((r) => cellOf(r, 'All suites', scores[r.id]?.v, false, !set.all && updatingIn(r.id, totals), allTests)).join('')}</div>` : '';
-  el.innerHTML = `<div class="sd-scroll"><div class="sx-grid sx-${set.id} sx-frac" style="--n:${runs.length}">${head}${rows}${total}</div></div>`;
-  // a table wider than its card scrolls sideways inside it (its header then scrolls with it, no longer held under the
-  // nav); one that fits keeps the held header
-  const sc = $('.sd-scroll', el);
-  const fit = () => sc.classList.toggle('wide', sc.scrollWidth > sc.clientWidth + 1);
-  fit();
-  if (!el.dataset.fit) { el.dataset.fit = '1'; addEventListener('resize', () => { const x = $('.sd-scroll', el); if (x) { x.classList.remove('wide'); x.classList.toggle('wide', x.scrollWidth > x.clientWidth + 1); } }); }
+  // the card keeps the page's width and its models scroll sideways: the header row, the rows and the bar at the bottom
+  // move together, while the suite names (left), the header (under the nav) and the bar (screen bottom) stay in view
+  const grid = (html) => `<div class="sx-grid sx-${set.id} sx-frac" style="--n:${runs.length}">${html}</div>`;
+  const left = $('.lu-body', el)?.scrollLeft || 0;
+  el.innerHTML = `<div class="lu-hold"><div class="lu-x">${grid(head)}</div></div><div class="lu-x lu-body" tabindex="0" role="region" aria-label="Success rate by suite and model">${grid(rows + total)}</div><div class="lu-x lu-bar" aria-hidden="true" tabindex="-1">${grid('')}</div>`;
+  const parts = $$('.lu-x', el);
+  const move = (x) => parts.forEach((q) => { if (Math.abs(q.scrollLeft - x) > .5) q.scrollLeft = x; });
+  parts.forEach((q) => q.addEventListener('scroll', () => move(q.scrollLeft), { passive: true }));
+  move(left);
 }
 
 /* ---------------------------------------------------------------------------------------------- suites */
