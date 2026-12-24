@@ -435,7 +435,8 @@ main { min-height: 70vh; }
    and the header scrolls with it. */
 @media (min-width: 1000px) {
   .sd-scroll { overflow-x: visible; }
-  .sx-head > * { position: sticky; top: 62px; z-index: 4; background: var(--surface); box-shadow: 0 0 0 4px var(--surface); }
+  /* the row is held as one box (a subgrid), so its cells stay in line; the strip above it covers rows beside the nav */
+  .sd-scroll:not(.wide) .sx-head { position: sticky; top: 62px; z-index: 4; display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; background: var(--surface); }
   .sx-head > .sx-col { padding-top: 18px; }
 }
 .sd-grid { min-width: calc(200px + var(--n) * 88px); }
@@ -2003,7 +2004,6 @@ button.rw-tr:hover { background: var(--bg-2); }
 .lbh-val em small.tot, .sx-cell em small.tot, .lbh-pair b small.tot { font: inherit; }
 @media (max-width: 760px) { .lbh-val em small.tot, .sx-cell em small.tot, .lbh-pair b small.tot { font-size: .82em; } }
 .sd-scroll.wide { overflow-x: auto; }
-.sd-scroll.wide .sx-head > * { position: static; box-shadow: none; }
 /* the leaderboard's suite-by-suite table: on a desktop its card is wider than the page column (up to 1600px, centred),
    and its columns a little tighter, so today's models fit without scrolling and the header stays under the nav; more
    models scroll inside the card (app.js lbSuites) */
@@ -2011,8 +2011,11 @@ button.rw-tr:hover { background: var(--bg-2); }
 @media (min-width: 1000px) {
   #lb-suites.sdots { --bw: min(calc(100vw - 48px), 1600px); width: var(--bw); max-width: none; margin-left: calc((100% - var(--bw)) / 2); }
 }
-/* the key under the held header gets the header's full height of background, so rows never show through above it */
-@media (min-width: 1000px) { #lb-suites .sd-scroll:not(.wide) .sx-head .sx-key::before { content: ""; position: absolute; inset: -72px 0 -20px; z-index: -1; background: var(--surface); } }
+/* the held header's background reaches the card's edges and up behind the nav, cut off at the card's own outline */
+@media (min-width: 1000px) {
+  #lb-suites.sdots { clip-path: inset(0 round 24px); }
+  #lb-suites .sd-scroll:not(.wide) .sx-head::before { content: ""; position: absolute; inset: -62px 0 0; z-index: -1; background: var(--surface); box-shadow: -26px 0 var(--surface), 26px 0 var(--surface); }
+}
 
 /* board rows: the harness and effort under the model's name, so neither is cut short; the share to a tenth */
 .lbh-row.lb1 .lbh-nl { flex-direction: column; align-items: flex-start; gap: 1px; }
