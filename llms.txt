@@ -66,7 +66,7 @@ What is the Embodied First Exam? It is the first exam for coding agents before t
 
 - Embodied Agent Interface (NeurIPS 2024 Oral), fine-grained embodied evaluation of LLMs for embodied decision making: https://embodied-agent-interface.github.io/
 - EmbodiedBench (ICML 2025 Oral), evaluating multimodal LLMs as vision-driven embodied agents: https://embodiedbench.github.io/
-- Manling Li's homepage: https://limanling.github.io/
+- Manling Li's homepage: https://manlingli.com/
 - MLL Lab, Northwestern University: https://www.mll.lab.northwestern.edu/
 
 ## Citation
