@@ -48,8 +48,12 @@ dextoolbench,marker_sharpie_marker_write_c,1,3755019,3533064,70256,5.1534507,128
 dextoolbench,marker_staples_marker_write_c,0,18122797,17326368,199331,19.9190632,3527
 dextoolbench,screwdriver_long_screwdriver_spin_horizontal,0,13914786,13318501,176691,15.5465798,3481
 dextoolbench,screwdriver_long_screwdriver_spin_vertical,0,12047877,11514868,178803,14.251453,3526
+dextoolbench,screwdriver_short_screwdriver_spin_horizontal,0,10079011,9605509,141701,11.805392,2451
 dextoolbench,screwdriver_short_screwdriver_spin_vertical,0,10205740,9818089,149148,11.5536868,3477
 dextoolbench,spatula_flat_spatula_flip_over,0,7926883,7561312,176159,10.9408685,3340
+dextoolbench,spatula_flat_spatula_serve_plate,0,6028676,5693372,98629,7.817508,1943
+dextoolbench,spatula_spoon_spatula_flip_over,0,15767272,15080100,214806,18.1769072,3432
+dextoolbench,spatula_spoon_spatula_serve_plate,0,13466913,12735683,201308,17.0313578,3568
 embodied-olympics-fun,alpine_slalom,0,13591448,13105291,178988,14.773277,6118
 embodied-olympics-fun,backflip,1,4505738,4375473,46357,4.1607103,1617
 embodied-olympics-fun,badminton_serve,1,4598337,4420574,53005,4.8585187,1013
