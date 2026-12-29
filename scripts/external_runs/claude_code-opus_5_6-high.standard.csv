@@ -46,6 +46,8 @@ dextoolbench,hammer_mallet_hammer_swing_side,1,7699258,7324068,98285,8.9337438,2
 dextoolbench,marker_sharpie_marker_draw_smile,0,11549032,10930451,178323,14.8277952,3578
 dextoolbench,marker_sharpie_marker_write_c,1,3755019,3533064,70256,5.1534507,1285
 dextoolbench,marker_staples_marker_write_c,0,18122797,17326368,199331,19.9190632,3527
+dextoolbench,screwdriver_long_screwdriver_spin_horizontal,0,13914786,13318501,176691,15.5465798,3481
+dextoolbench,screwdriver_long_screwdriver_spin_vertical,0,12047877,11514868,178803,14.251453,3526
 dextoolbench,screwdriver_short_screwdriver_spin_vertical,0,10205740,9818089,149148,11.5536868,3477
 dextoolbench,spatula_flat_spatula_flip_over,0,7926883,7561312,176159,10.9408685,3340
 embodied-olympics-fun,alpine_slalom,0,13591448,13105291,178988,14.773277,6118

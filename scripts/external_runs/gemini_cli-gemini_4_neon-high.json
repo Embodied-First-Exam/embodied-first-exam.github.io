@@ -9,10 +9,10 @@
   "default": true,
   "expect": {
     "privileged": {
-      "tasks": 407,
-      "solved": 261,
-      "input_tokens_n": 407,
-      "agent_seconds_n": 407
+      "tasks": 410,
+      "solved": 264,
+      "input_tokens_n": 410,
+      "agent_seconds_n": 410
     },
     "standard": {
       "tasks": 479,
