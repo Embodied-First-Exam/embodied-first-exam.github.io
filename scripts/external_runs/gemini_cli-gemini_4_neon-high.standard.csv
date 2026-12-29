@@ -255,6 +255,7 @@ embodiedswe,cutting_dice_franka_osc,1,69083406,30034725,404319,6394
 embodiedswe,packing_egg_carton_g1_pink_ik,0,147760376,104408492,750867,11928
 embodiedswe,packing_tool_packing_franka_osc,0,43254025,21488038,289399,5967
 embodiedswe,puzzle_coffee_franka_osc,0,204444557,61000217,615484,13785
+embodiedswe,puzzle_spatula_franka_osc,0,216343793,153979612,920475,13365
 embodiedswe,puzzle_stack_blocks_g1_pink_ik,1,7329581,4542729,123103,1959
 embodiedswe,puzzle_syringe_bimanual_franka_osc,0,68637957,35144137,437558,6245
 humanoidbench,loco_balance_hard,0,33862464,32214150,318157,3556

@@ -5,20 +5,20 @@
   "effort": "high",
   "kind": "agent",
   "label": "Gemini CLI + Gemini 4 Neon, reasoning high",
-  "partial": true,
+  "partial": false,
   "default": true,
   "expect": {
     "privileged": {
-      "tasks": 415,
-      "solved": 268,
-      "input_tokens_n": 415,
-      "agent_seconds_n": 415
+      "tasks": 416,
+      "solved": 269,
+      "input_tokens_n": 416,
+      "agent_seconds_n": 416
     },
     "standard": {
-      "tasks": 480,
+      "tasks": 481,
       "solved": 157,
-      "input_tokens_n": 476,
-      "agent_seconds_n": 480
+      "input_tokens_n": 477,
+      "agent_seconds_n": 481
     },
     "realtime": {
       "tasks": 54,
