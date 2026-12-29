@@ -1,0 +1,30 @@
+{
+  "id": "gemini_cli-gemini_4_neon-high",
+  "model": "Gemini 4 Neon",
+  "harness": "Gemini CLI",
+  "effort": "high",
+  "kind": "agent",
+  "label": "Gemini CLI + Gemini 4 Neon, reasoning high",
+  "partial": true,
+  "default": true,
+  "expect": {
+    "privileged": {
+      "tasks": 407,
+      "solved": 261,
+      "input_tokens_n": 407,
+      "agent_seconds_n": 407
+    },
+    "standard": {
+      "tasks": 476,
+      "solved": 155,
+      "input_tokens_n": 472,
+      "agent_seconds_n": 476
+    },
+    "realtime": {
+      "tasks": 54,
+      "solved": 10,
+      "input_tokens_n": 54,
+      "agent_seconds_n": 54
+    }
+  }
+}

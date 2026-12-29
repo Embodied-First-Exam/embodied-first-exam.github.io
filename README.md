@@ -61,7 +61,8 @@ make runs                                     # merge every registered run again
 
 `scripts/import_external_run.py` describes both files. The run gets its results in `data/tasks.json` and its scores in
 the views of the modes it has; it shows in Overall only if it has every core mode, and the All task set keeps showing
-the exam's own runs. A table with per-task usage (tokens, estimated cost, seconds) also gives `usage` in tasks.json and
+the exam's own runs. A run still going on (`"partial": true`) is scored on its finished tests and listed under Updating,
+not ranked; `"default": true` makes it its model's default run. A table with per-task usage (tokens, estimated cost, seconds) also gives `usage` in tasks.json and
 `views[<mode>].usage` in exam.json; a run already on the site can get the same from a usage-only table
 (`"usage_only": true`), whose solved column must agree with its results.
 `make release` merges the registered runs again first, and `scripts/check.py` fails if data/ is not what

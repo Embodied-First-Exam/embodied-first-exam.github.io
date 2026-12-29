@@ -38,6 +38,13 @@ What the merge writes, the same every time (it replaces what an earlier merge wr
     every run on the Overall board (overall_usage: per trial over all core modes, trial-weighted); shown_sets[<id>] (every suite
     current); and the id in alt_runs.
 
+A run still going on (run.json "partial": true) may miss core tasks of its tables: it is scored on the tests it has
+finished (views[<mode>].scores[<id>] = [solved, tested, tested]; Overall counts a task once all its core modes are
+finished), its unfinished suites are -1 in shown_sets, and the id goes to leaderboard.shared.updating, so the boards list
+it under Updating, not ranked. With "partial": false again,
+every core task is needed and the run leaves Updating.
+A model's own default run (run.json "default": true) goes to leaderboard.shared.runs instead of alt_runs.
+
 A usage-only table (run.json "usage_only") is for a run the generator already puts on the site: its solved column must
 agree with that run's results on every task, and the merge writes only tasks.json usage and views[<mode>].usage, leaving
 the run's results, record and scores as the generator wrote them.
@@ -69,7 +76,7 @@ MODE_KEY = {"standard": "s", "privileged": "p", "realtime": "t"}
 COLS = ["suite", "task_id", "solved", "input_tokens", "cached_input_tokens", "output_tokens", "estimated_cost_usd", "agent_seconds"]
 SUMS = {"estimated_cost_usd": ("est_usd", "est_n"), "agent_seconds": ("agent_s", "agent_n"),
         "input_tokens": ("input_tokens", "tok_n"), "output_tokens": ("output_tokens", "tok_n")}
-NAME_KEYS = ("id", "model", "harness", "effort", "kind", "label", "usage_only", "usage_from", "expect")
+NAME_KEYS = ("id", "model", "harness", "effort", "kind", "label", "partial", "default", "usage_only", "usage_from", "expect")
 
 
 def num(d: Decimal):
@@ -112,7 +119,7 @@ def check(meta: dict, mode: str, rows: list[dict], tasks: list[dict], exam: dict
         errs.append(f"{rid} {mode}: duplicate (suite, task_id) rows")
     core = {(t["suite"], t["id"]) for t in tasks if key in (t.get("core") or "")}
     extra, missing = sorted(set(pairs) - core), sorted(core - set(pairs))
-    if extra or missing:
+    if extra or (missing and not meta.get("partial")):
         errs.append(f"{rid} {mode}: the table ({len(set(pairs))} tasks) and the site's core {mode} set ({len(core)}) differ")
         errs += [f"  only in the table: {s}/{i}" for s, i in extra]
         errs += [f"  only on the site:  {s}/{i}" for s, i in missing]
@@ -215,6 +222,7 @@ def merge(meta: dict, tables: dict[str, list[dict]], exam: dict, tasks: list[dic
     sort_suites = lambda d: {s: d[s] for s in sorted(d, key=lambda s: order.index(s) if s in order else len(order))}
     views = {}                                  # view id -> {suite: [solved, tests]}
     covers_all = True
+    open_suites = set()                         # suites with a core test this run has not finished
     for t in tasks:
         res = t.get("results") or {}
         res.pop(rid, None)
@@ -234,11 +242,12 @@ def merge(meta: dict, tables: dict[str, list[dict]], exam: dict, tasks: list[dic
                 v[1] += 1
             else:
                 covers_all = False
+                open_suites.add(t["suite"])
         if cell:
             res[rid] = cell
         if res or "results" in t:
             t["results"] = res
-    if not covers_all:
+    if not covers_all and not meta.get("partial"):
         views.pop("overall", None)
     rec = {"id": rid, **{k: meta[k] for k in ("model", "harness", "effort", "label") if k in meta}, "kind": meta.get("kind", "agent"),
            "done": {m: len(rows) for m, rows in tables.items()},
@@ -257,9 +266,16 @@ def merge(meta: dict, tables: dict[str, list[dict]], exam: dict, tasks: list[dic
         vw.get("suites", {}).pop(rid, None)
     for vid, suites in views.items():
         vw = sh["views"][vid]
-        vw["scores"][rid] = [sum(v[0] for v in suites.values()), vw["tests"], vw["tests"]]
+        tested = sum(v[1] for v in suites.values()) if meta.get("partial") else vw["tests"]
+        vw["scores"][rid] = [sum(v[0] for v in suites.values()), tested, tested]
         vw["suites"][rid] = sort_suites(suites)
-    sh.setdefault("shown_sets", {})[rid] = {s: 0 for s in rec["suites"]}
+    sh.setdefault("shown_sets", {})[rid] = {s: -1 if meta.get("partial") and s in open_suites else 0 for s in rec["suites"]}
+    upd = [x for x in sh.get("updating") or [] if x != rid] + ([rid] if meta.get("partial") else [])
+    if upd or "updating" in sh:
+        sh["updating"] = upd
+    if meta.get("default") and rid not in sh["runs"]:
+        sh["runs"].append(rid)
+        sh["alt_runs"] = [x for x in sh.get("alt_runs") or [] if x != rid]
     if rid not in sh["runs"]:
         sh["alt_runs"] = [x for x in sh.get("alt_runs") or [] if x != rid] + [rid]
     merge_usage(rid, tables, exam, tasks)

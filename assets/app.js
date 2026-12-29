@@ -802,7 +802,9 @@ function lbSuites(el, ex, runs, scores, set, totals = {}, allTests = 0) {
   // no small effort line under a model's name (owner, 2026-10-19): the harness joins the name only where a model appears twice
   const twice = (r) => runs.filter((x) => x.model === r.model).length > 1;
   const colName = (r) => `${esc(r.model)}${twice(r) && r.harness ? ` · ${esc(r.harness)}` : ''}`;
-  const head = `<div class="sx-row sx-head"><span class="sx-key" title="Success rate, then solved / tested, and / total where fewer tests were run than the suite has"><span><b>SR</b> % · solved / tested</span></span>${runs.map((r) => `<span class="sx-col" title="${esc([r.harness, r.effort].filter(Boolean).join(' · '))}"><b>${colName(r)}</b>${!set.all && updatingIn(r.id, totals) ? '<small class="upd-tag">Updating</small>' : ''}</span>`).join('')}</div>`;
+  // the key names what the cells show: the total too as soon as one cell has it (owner, 2026-12-29)
+  const three = suites.some((s) => runs.some((r) => { const v = scores[r.id]?.suites?.[s.id]; return v?.[1] && rowTotal(v, totals[s.id]); }));
+  const head = `<div class="sx-row sx-head"><span class="sx-key" title="Success rate, then solved / tested${three ? ', and / total where fewer tests were run than the suite has' : ''}"><span><b>SR</b> % · solved / tested${three ? ' / total' : ''}</span></span>${runs.map((r) => `<span class="sx-col" title="${esc([r.harness, r.effort].filter(Boolean).join(' · '))}"><b>${colName(r)}</b>${!set.all && updatingIn(r.id, totals) ? '<small class="upd-tag">Updating</small>' : ''}</span>`).join('')}</div>`;
   const row = (s) => {
     const vals = runs.map((r) => value(r, s));
     const top = Math.max(...vals.filter((v) => v != null).map((v) => Math.round(v)));
@@ -2286,7 +2288,9 @@ function homeBoard(el, ex) {
     const vw = sh.views[set.id] || { scores: {}, suites: {} };
     const P = (id) => pctOf(vw.scores?.[id]) ?? -1;
     // the boards' runs with a score in this setting's view, the All lens keeping its rows (lensView)
-    const cand = [...sh.runs, ...(sh.alt_runs || [])].map((id) => runs[id] || { id, model: id }).filter((r) => vw.scores?.[r.id] && runIn(ex, r, set));
+    const cand = [...sh.runs, ...(sh.alt_runs || [])].map((id) => runs[id] || { id, model: id })
+      // a run still going on is on the full leaderboard's Updating group only, until it has every test of the setting
+      .filter((r) => vw.scores?.[r.id] && runIn(ex, r, set) && !(UPDATING.has(r.id) && (vw.scores[r.id][2] || 0) < vw.tests));
     const view = lensView(cand, (id) => vw.scores?.[id], 'all', {}, (r) => (vw.scores?.[r.id]?.[2] || 0) >= vw.tests && vw.tests > 0);
     const order = view.runs.map((r) => r.id).sort((a, b) => P(b) - P(a) || (runs[a]?.model || a).localeCompare(runs[b]?.model || b));
     const named = (id) => order.filter((x) => runs[x]?.model === runs[id]?.model).length > 1;
