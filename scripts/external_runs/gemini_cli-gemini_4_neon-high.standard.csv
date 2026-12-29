@@ -316,6 +316,9 @@ pandadyn,d07_spring_gate_switchyard,0,8884191,6297887,148297,1776
 pandadyn,d09_lever_launch_catch_reload,0,12907589,11808260,187124,2211
 pandadyn,s01_cup_route_delivery,0,17734869,10415120,157797,2094
 pandadyn,s06_cube_flip_route_recover,0,12472516,10610347,169793,1996
+pandadyn,s09_toss_recatch_delivery,1,13314542,12322942,221438,3303
+pandadyn,s11_cylinder_rescue_route_deliver,1,7172319,6485179,134141,1730
+pandadyn,s12_moving_bridge_puck_relay,0,8370819,6476478,133993,1731
 roboarc,blanket_flatten_02,0,28850742,17001730,267909,10318
 roboarc,blanket_flatten_03,0,20683441,3365786,240425,7430
 roboarc,blanket_flatten_04,0,46361761,21925329,359606,10803

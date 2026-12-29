@@ -15,10 +15,10 @@
       "agent_seconds_n": 407
     },
     "standard": {
-      "tasks": 476,
-      "solved": 155,
-      "input_tokens_n": 472,
-      "agent_seconds_n": 476
+      "tasks": 479,
+      "solved": 157,
+      "input_tokens_n": 475,
+      "agent_seconds_n": 479
     },
     "realtime": {
       "tasks": 54,
