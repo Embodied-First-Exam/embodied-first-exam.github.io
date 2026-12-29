@@ -9,18 +9,18 @@
   "default": true,
   "expect": {
     "privileged": {
-      "tasks": 224,
-      "solved": 208,
-      "input_tokens_n": 224,
-      "cost_n": 224,
-      "agent_seconds_n": 224
+      "tasks": 230,
+      "solved": 214,
+      "input_tokens_n": 230,
+      "cost_n": 230,
+      "agent_seconds_n": 230
     },
     "standard": {
-      "tasks": 263,
-      "solved": 151,
-      "input_tokens_n": 263,
-      "cost_n": 263,
-      "agent_seconds_n": 263
+      "tasks": 267,
+      "solved": 153,
+      "input_tokens_n": 265,
+      "cost_n": 265,
+      "agent_seconds_n": 267
     },
     "realtime": {
       "tasks": 23,

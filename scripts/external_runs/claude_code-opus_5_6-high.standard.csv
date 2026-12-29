@@ -260,5 +260,9 @@ robopaint,xingshu_he,1,2935797,2802990,39929,3.2296763,1954
 robopaint,xingshu_huifenghechang,1,4188726,4022169,67709,4.9585417,2076
 robopaint,xingshu_maolinxiuzhu,1,5292958,5028773,58507,5.6280877,2660
 robopaint,xingshu_xian,1,3496627,3381106,45425,3.5480892,1698
+robopaint,xingshu_yong,0,,,,,1633
+robowits,ball_into_bottle,0,,,,,3473
+robowits,cover_with_lid,1,2858508,2734332,32840,2.964176,1921
+robowits,retrieve_cube,1,3253375,3146131,40572,3.257548,1681
 vlabench,heat_food,1,3217277,3111523,43308,3.2993265,1626
 vlabench,texas_holdem,0,3403959,3268274,54566,3.8462282,1503
