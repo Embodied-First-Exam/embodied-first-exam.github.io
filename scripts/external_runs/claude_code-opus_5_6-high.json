@@ -1,0 +1,33 @@
+{
+  "id": "claude_code-opus_5_6-high",
+  "model": "Claude Opus 5.6",
+  "harness": "Claude Code",
+  "effort": "high",
+  "kind": "agent",
+  "label": "Claude Code + Claude Opus 5.6, reasoning high",
+  "partial": true,
+  "default": true,
+  "expect": {
+    "privileged": {
+      "tasks": 215,
+      "solved": 199,
+      "input_tokens_n": 215,
+      "cost_n": 215,
+      "agent_seconds_n": 215
+    },
+    "standard": {
+      "tasks": 251,
+      "solved": 145,
+      "input_tokens_n": 251,
+      "cost_n": 251,
+      "agent_seconds_n": 251
+    },
+    "realtime": {
+      "tasks": 23,
+      "solved": 19,
+      "input_tokens_n": 23,
+      "cost_n": 23,
+      "agent_seconds_n": 23
+    }
+  }
+}
