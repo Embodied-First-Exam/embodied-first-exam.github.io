@@ -9,16 +9,16 @@
   "default": true,
   "expect": {
     "privileged": {
-      "tasks": 413,
-      "solved": 266,
-      "input_tokens_n": 413,
-      "agent_seconds_n": 413
+      "tasks": 415,
+      "solved": 268,
+      "input_tokens_n": 415,
+      "agent_seconds_n": 415
     },
     "standard": {
-      "tasks": 479,
+      "tasks": 480,
       "solved": 157,
-      "input_tokens_n": 475,
-      "agent_seconds_n": 479
+      "input_tokens_n": 476,
+      "agent_seconds_n": 480
     },
     "realtime": {
       "tasks": 54,

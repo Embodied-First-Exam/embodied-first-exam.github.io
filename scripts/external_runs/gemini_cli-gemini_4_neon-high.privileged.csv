@@ -203,7 +203,9 @@ embodiedswe,assembly_pc_gpu_ram_franka_osc,1,43486910,22912961,240324,14405
 embodiedswe,assembly_pc_motherboard_franka_osc,0,14376279,13253013,172724,14356
 embodiedswe,cutting_dice_franka_osc,1,4455735,3816074,81993,6893
 embodiedswe,packing_egg_carton_g1_pink_ik,1,53522799,46335640,296046,14405
+embodiedswe,packing_tool_packing_franka_osc,1,45576926,18788893,325232,7784
 embodiedswe,puzzle_coffee_franka_osc,1,17450644,16348693,153527,4599
+embodiedswe,puzzle_stack_blocks_g1_pink_ik,1,24805026,23290077,168241,5765
 embodiedswe,puzzle_syringe_bimanual_franka_osc,1,17673665,15541970,210771,6565
 humanoidbench,loco_balance_hard,1,15592484,14849960,229002,3597
 humanoidbench,loco_hurdle,1,6119398,5814849,85337,3601
