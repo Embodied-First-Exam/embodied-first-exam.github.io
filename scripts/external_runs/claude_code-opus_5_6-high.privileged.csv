@@ -15,6 +15,15 @@ behavior-1k,chopping_wood,1,2980690,2555352,34485,4.7980835,3009
 behavior-1k,clean_a_patio,1,,,,,3116
 behavior-1k,clean_a_trumpet,1,1947084,1686663,30590,3.2356578,1825
 behavior-1k,clean_boxing_gloves,1,9639334,9197403,96543,10.223732,6056
+behavior-1k,clean_up_your_desk,1,16856604,16254157,173606,17.0758945,6629
+behavior-1k,clean_your_rusty_garden_tools,1,8504146,7918374,88742,9.6967688,4997
+behavior-1k,cleaning_up_branches_and_twigs,1,9183451,8669620,121248,10.4750677,5952
+behavior-1k,cleaning_up_plates_and_food,0,16688747,15911829,233100,19.7971488,7180
+behavior-1k,clearing_food_from_table_into_fridge,1,12144975,11395528,141746,14.4729378,6021
+behavior-1k,collecting_aluminum_cans,1,6025559,5511297,85646,7.5512963,4107
+behavior-1k,collecting_childrens_toys,1,8839689,8180901,86629,8.12545,4060
+behavior-1k,cook_a_brisket,1,8095931,7165884,83592,11.7709317,6260
+behavior-1k,cook_a_frozen_pie,1,9177438,8690117,107302,10.7034342,5185
 bigym2,dishwasher_close,1,759263,684218,15570,1.2003628,451
 bigym2,dishwasher_load_plates,1,2346561,2187577,36132,3.191108,1026
 bigym2,flip_cutlery,1,1046176,974839,22033,1.4840633,746
