@@ -9,11 +9,11 @@
   "default": true,
   "expect": {
     "privileged": {
-      "tasks": 247,
-      "solved": 229,
-      "input_tokens_n": 246,
-      "cost_n": 246,
-      "agent_seconds_n": 247
+      "tasks": 257,
+      "solved": 239,
+      "input_tokens_n": 256,
+      "cost_n": 256,
+      "agent_seconds_n": 257
     },
     "standard": {
       "tasks": 270,
