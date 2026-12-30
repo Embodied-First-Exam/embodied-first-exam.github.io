@@ -264,5 +264,7 @@ robopaint,xingshu_yong,0,,,,,1633
 robowits,ball_into_bottle,0,,,,,3473
 robowits,cover_with_lid,1,2858508,2734332,32840,2.964176,1921
 robowits,retrieve_cube,1,3253375,3146131,40572,3.257548,1681
+robowits,stack_bowls,1,5449172,5274651,58899,5.39118,2721
+robowits,stand_bulb,1,,,,,3627
 vlabench,heat_food,1,3217277,3111523,43308,3.2993265,1626
 vlabench,texas_holdem,0,3403959,3268274,54566,3.8462282,1503
