@@ -16,11 +16,11 @@
       "agent_seconds_n": 262
     },
     "standard": {
-      "tasks": 285,
-      "solved": 166,
-      "input_tokens_n": 282,
-      "cost_n": 282,
-      "agent_seconds_n": 285
+      "tasks": 295,
+      "solved": 172,
+      "input_tokens_n": 292,
+      "cost_n": 292,
+      "agent_seconds_n": 295
     },
     "realtime": {
       "tasks": 23,
