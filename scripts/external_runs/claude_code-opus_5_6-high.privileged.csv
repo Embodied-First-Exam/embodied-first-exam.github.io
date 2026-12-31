@@ -160,6 +160,7 @@ embodied-olympics-match,soccerssl_match_i01,1,13445257,12002820,165773,20.633484
 embodied-olympics-match,tabletennis_duelrl_i01,1,12988726,12049571,162796,18.28158,6806
 embodied-olympics-match,tabletennis_match_i04,1,7044289,6530146,83540,9.0413293,3307
 embodied-olympics-match,tabletennis_matchlow_i01,1,6586495,6103455,76535,9.02098,4157
+embodied-olympics-match,tabletennisg1_matchcpu_i01,1,4256543,3946497,61321,5.736219,1432
 humanoidbench,loco_balance_hard,1,4868394,4633018,76018,5.9625127,3347
 humanoidbench,loco_hurdle,1,3740400,3596888,60746,4.213949,2065
 humanoidbench,manip_bookshelf_simple,0,11017447,10568388,144756,12.5035487,3448
@@ -215,6 +216,7 @@ roboarc,ikea_lack,1,2308331,2000758,34625,3.7882852,1239
 roboarc,ikea_stegesund,1,14022868,13244852,201955,17.193601,7245
 roboarc,ikea_svallet,1,6490422,6094124,96341,8.4252227,2857
 roboarc,ikea_variera,1,2911304,2553415,53066,5.1364513,3810
+roboarc,ikea_vesken,1,12985409,12140766,158631,12.3234823,10020
 robocasa,coffee_setup_mug,1,419550,360203,9094,0.7783503,327
 robocasa,turn_off_sink_faucet,1,484011,380802,6951,1.0092098,447
 robocasa-gr1,potato_to_microwave_close,1,2070430,1891402,27370,2.748816,938
